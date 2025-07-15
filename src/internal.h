@@ -117,56 +117,51 @@ int lease_force_expire_all(struct bastion_ctx *c);
 int lease_rederive(struct bastion_ctx *c, bastion_cap_t base, bastion_cap_t *out);
 int lease_renew_on_carried_use(struct bastion_ctx *c, bastion_cap_t cap, uint32_t extra);
 
-/* derivation tree, revoke, reindex, pressure - high quality cross */
+/* derivation and revocation internals */
 int ctx_derive_tree_depth(struct bastion_ctx *c, bastion_cap_t cap);
 int ctx_revoke_subtree(struct bastion_ctx *c, bastion_cap_t root);
+int ctx_cascade_revoke(struct bastion_ctx *c, uint32_t slot);
+int ctx_derive_record(struct bastion_ctx *c, bastion_cap_t parent, bastion_cap_t child);
+int derivation_tree_maintain_and_revoke_stale(struct bastion_ctx *c);
+
+/* reindex / compact / carried validation */
 int ctx_full_reindex_with_deriv_and_carried(struct bastion_ctx *c);
 int ctx_remap_parents_after_reindex(struct bastion_ctx *c, uint32_t *map, uint32_t nslots);
-int ctx_derive_with_limit(struct bastion_ctx *c, bastion_cap_t parent, uint32_t rights, uint32_t limit_depth, bastion_cap_t *out);
-int ctx_pressure_full_cycle(struct bastion_ctx *c);
-int ctx_audit_derivation_full(struct bastion_ctx *c);
-int ctx_full_derive_tree_enforce(struct bastion_ctx *c, bastion_cap_t root);
-int ctx_full_system_pressure_and_audit(struct bastion_ctx *c);
-int ctx_recompute_derived_and_pinned(struct bastion_ctx *c);
-int ctx_snapshot_full_ports_hazards(struct bastion_ctx *c, void **buf, size_t *len);
-int ctx_restore_full(struct bastion_ctx *c, const void *buf, size_t len);
-int ctx_full_derivation_and_rights_enforce(struct bastion_ctx *c, bastion_cap_t cap);
-int ctx_full_walk_all_slots_for_invariants(struct bastion_ctx *c);
-int ctx_full_pressure_all_subsystems(struct bastion_ctx *c);
-int ctx_giant_real_implementation_block(struct bastion_ctx *c);
-int ctx_real_ultimate_governance(struct bastion_ctx *c);
-int ctx_real_governance_cycle(struct bastion_ctx *c);
-int ctx_full_multi_pass_audit_and_pressure(struct bastion_ctx *c);
-int ctx_full_lease_hazard_epoch_carried_pressure(struct bastion_ctx *c);
-int ctx_impl_full_reindex_all_refs(struct bastion_ctx *c);
-int ctx_full_system_revalidate(struct bastion_ctx *c);
-int ctx_real_complete_carried_invalidate(struct bastion_ctx *c, uint32_t s);
-int ctx_full_snapshot_with_all_state(struct bastion_ctx *c, void **buf, size_t *len);
-int ctx_validate_lease_integrity(struct bastion_ctx *c);
-
-/* hazard/epoch/lease sweep aliases for compat */
-int ctx_hazard_retire_stale(struct bastion_ctx *c);
-int lease_pressure_sweep(struct bastion_ctx *c);
-int ctx_sweep_epoch_stale(struct bastion_ctx *c);
-int ctx_reindex_moved_caps_after_growth(struct bastion_ctx *c);
-int ctx_full_slot_parent_lease_hazard_walk(struct bastion_ctx *c);
-int ctx_real_compact_and_reindex(struct bastion_ctx *c);
-int derivation_tree_maintain_and_revoke_stale(struct bastion_ctx *c);
-int full_carried_epoch_decay_scan(struct bastion_ctx *c);
-int multi_epoch_pressure_and_rebuild(struct bastion_ctx *c);
-int ctx_handle_carried_in_growth(struct bastion_ctx *c);
 int ctx_full_revalidate_carried(struct bastion_ctx *c);
 int ctx_sweep_carried_stale(struct bastion_ctx *c);
 int ctx_invalidate_all_carried_for_slot(struct bastion_ctx *c, uint32_t s);
 int ctx_remap_carried_caps(struct bastion_ctx *c, uint32_t *map, uint32_t n);
-int ctx_cascade_revoke(struct bastion_ctx *c, uint32_t slot);
-int ctx_derive_record(struct bastion_ctx *c, bastion_cap_t parent, bastion_cap_t child);
+
+/* epoch / lease / pressure */
 int ctx_fix_epochs_on_revoke(struct bastion_ctx *c);
 int ctx_enforce_leases(struct bastion_ctx *c);
-int ctx_full_revalidate_carried(struct bastion_ctx *c);
+int epoch_full_bump_and_revalidate(struct bastion_ctx *c);
 
-/* audit - all passes implemented in audit.c */
-int audit_walk_slots(struct bastion_ctx *c);
+/* snapshot */
+int ctx_snapshot_full_state(struct bastion_ctx *c, void **buf, size_t *len);
+int ctx_snapshot_restore_full_state(struct bastion_ctx *c, const void *buf, size_t len);
+
+/* audit passes */
+int audit_deep_derivation(struct bastion_ctx *c);
+int audit_carried_epoch(struct bastion_ctx *c);
+int audit_full_passes(struct bastion_ctx *c);
+
+/* rights */
+int rights_full_chain_compute(struct bastion_ctx *c, bastion_cap_t cap);
+int rights_mask_propagate(struct bastion_ctx *c, bastion_cap_t root, uint32_t mask);
+
+/* table */
+int table_full_rebuild(struct bastion_ctx *c);
+int table_pressure_scan(struct bastion_ctx *c);
+
+/* port carried helpers */
+int port_ring_full_validate_and_decay(struct port_obj *po, struct bastion_ctx *c);
+
+/* validation */
+int ctx_validate_all_live_slots(struct bastion_ctx *c);
+int ctx_check_hazard_consistency(struct bastion_ctx *c);
+int ctx_compute_frag(struct bastion_ctx *c);
+
 int audit_check_epochs(struct bastion_ctx *c);
 int audit_check_carried(struct bastion_ctx *c);
 int audit_hazards(struct bastion_ctx *c);
@@ -188,8 +183,9 @@ int lease_cascade_expire_with_derived(struct bastion_ctx *c);
 int audit_multi_pass(struct bastion_ctx *c);
 int validation_all(struct bastion_ctx *c);
 int pressure_lease_hazard_epoch_full(struct bastion_ctx *c);
+
+/* cleaned real internals only - no phase/god/massive bloat */
 int ctx_pressure_full_cycle(struct bastion_ctx *c);
-int bastion_trace_run(const uint8_t*, size_t);
 int ctx_derivation_tree_depth(struct bastion_ctx *c, bastion_cap_t cap);
 int ctx_derivation_enforce_rights(struct bastion_ctx *c, bastion_cap_t parent);
 int port_ring_full_revalidate(struct port_obj *po, struct bastion_ctx *c);
@@ -212,99 +208,56 @@ int snapshot_full_with_epoch(struct bastion_ctx *c, void **buf, size_t *len);
 int ctx_full_reindex_with_deriv_and_carried(struct bastion_ctx *c);
 int ctx_remap_parents_after_reindex(struct bastion_ctx *c, uint32_t *map, uint32_t n);
 int ctx_hazard_retire_stale(struct bastion_ctx *c);
-int ctx_real_compact_and_reindex(struct bastion_ctx *c);
-int ctx_pressure_full_cycle(struct bastion_ctx *c);
-int ctx_full_slot_parent_lease_hazard_walk(struct bastion_ctx *c);
-int derivation_full_cascade_revoke(struct bastion_ctx *c, uint32_t root);
 int derivation_tree_maintain_and_revoke_stale(struct bastion_ctx *c);
 int full_carried_rights_enforce_and_strip(struct bastion_ctx *c);
-int pressure_lease_hazard_epoch_full(struct bastion_ctx *c);
 int lease_cascade_expire_with_derived(struct bastion_ctx *c);
 int full_derivation_tree_enforce(struct bastion_ctx *c);
 int port_batch_send_with_rights(struct port_obj *po, struct bastion_ctx *c, const void **datas, size_t *lens, int n, bastion_cap_t *caps, int *ncaps, uint32_t rights);
 int ctx_snapshot_full_state(struct bastion_ctx *c, void **buf, size_t *len);
-int ctx_full_reindex_with_deriv_and_carried_full(struct bastion_ctx *c);
 int port_ring_full_validate_and_decay(struct port_obj *po, struct bastion_ctx *c);
 int ctx_snapshot_restore_full_state(struct bastion_ctx *c, const void *buf, size_t len);
 int table_full_reindex_all(struct bastion_ctx *c);
-int ctx_full_reindex_with_deriv_and_carried_full(struct bastion_ctx *c);
+int ctx_derivation_tree_build_children(struct bastion_ctx *c, uint32_t parent_slot, uint32_t *children, int max_children);
+int ctx_derivation_full_cascade(struct bastion_ctx *c, uint32_t root_slot, uint32_t rights_mask);
+int ctx_derivation_enforce_rights_full(struct bastion_ctx *c);
+int rights_effective_with_decay(struct bastion_ctx *c, bastion_cap_t cap, uint32_t *out_rights);
+int rights_derive_limited_full(struct bastion_ctx *c, bastion_cap_t parent, uint32_t req, uint32_t max_depth, bastion_cap_t *out);
+int ctx_audit_full_multi_pass(struct bastion_ctx *c);
+int ctx_full_pressure_cycle(struct bastion_ctx *c);
+int ctx_complete_pressure_cycle(struct bastion_ctx *c);
+int port_ring_full_validate_and_decay(struct port_obj *po, struct bastion_ctx *c);
+int port_migrate_and_remap_full(struct port_obj *po, struct bastion_ctx *c, uint32_t *old_to_new, uint32_t nslots);
+int port_batch_send_with_rights(struct port_obj *po, struct bastion_ctx *c, const void **datas, size_t *lens, int count, bastion_cap_t *caps, int *ncaps, uint32_t rights);
 int ctx_snapshot_full_state(struct bastion_ctx *c, void **buf, size_t *len);
-int port_batch_send_with_rights(struct port_obj *po, struct bastion_ctx *c, const void **datas, size_t *lens, int n, bastion_cap_t *caps, int *ncaps, uint32_t rights);
-int ctx_snapshot_full_detailed(struct bastion_ctx *c, void **buf, size_t *len);
-int ctx_audit_multi_pass(struct bastion_ctx *c);
-int ctx_full_reindex_with_deriv_and_carried_full(struct bastion_ctx *c);
-int ctx_snapshot_full_ports_carried_leases_hazards(struct bastion_ctx *c, void **buf, size_t *len);
-int port_batch_send_with_rights(struct port_obj *po, struct bastion_ctx *c, const void **datas, size_t *lens, int n, bastion_cap_t *caps, int *ncaps, uint32_t rights);
-int ctx_snapshot_full_state(struct bastion_ctx *c, void **buf, size_t *len);
-int ctx_snapshot_full_detailed(struct bastion_ctx *c, void **buf, size_t *len);
 int ctx_snapshot_restore_full_state(struct bastion_ctx *c, const void *buf, size_t len);
+int ctx_audit_full_multi_pass(struct bastion_ctx *c);
+int ctx_full_pressure_cycle(struct bastion_ctx *c);
+int ctx_complete_pressure_cycle(struct bastion_ctx *c);
+int ctx_audit_recompute_and_fix_all(struct bastion_ctx *c);
+int ctx_full_revalidate_carried(struct bastion_ctx *c);
+int derivation_tree_maintain_and_revoke_stale(struct bastion_ctx *c);
+int full_carried_rights_enforce_and_strip(struct bastion_ctx *c);
 int table_full_reindex_all(struct bastion_ctx *c);
 int ctx_derivation_tree_build_children(struct bastion_ctx *c, uint32_t parent_slot, uint32_t *children, int max_children);
 int ctx_derivation_full_cascade(struct bastion_ctx *c, uint32_t root_slot, uint32_t rights_mask);
 int ctx_derivation_enforce_rights_full(struct bastion_ctx *c);
 int port_ring_full_validate_and_decay(struct port_obj *po, struct bastion_ctx *c);
 int port_migrate_and_remap_full(struct port_obj *po, struct bastion_ctx *c, uint32_t *old_to_new, uint32_t nslots);
-int port_batch_send_with_rights(struct port_obj *po, struct bastion_ctx *c, const void **datas, size_t *lens, int count, bastion_cap_t *caps, int *ncaps, uint32_t rights);
 int rights_effective_with_decay(struct bastion_ctx *c, bastion_cap_t cap, uint32_t *out_rights);
 int rights_derive_limited_full(struct bastion_ctx *c, bastion_cap_t parent, uint32_t req, uint32_t max_depth, bastion_cap_t *out);
+int table_full_reindex_all(struct bastion_ctx *c);
 int ctx_snapshot_full_state(struct bastion_ctx *c, void **buf, size_t *len);
 int ctx_snapshot_restore_full_state(struct bastion_ctx *c, const void *buf, size_t len);
 int ctx_audit_full_multi_pass(struct bastion_ctx *c);
 int ctx_full_pressure_cycle(struct bastion_ctx *c);
-int ctx_complete_pressure_cycle(struct bastion_ctx *c);
-int ctx_massive_everything_cycle(struct bastion_ctx *c);
-int ctx_super_end_to_end_system(struct bastion_ctx *c);
-int ctx_ultimate_system(struct bastion_ctx *c);
-int ctx_grand_unified_system(struct bastion_ctx *c);
-int ctx_final_complete_system(struct bastion_ctx *c);
-int ctx_master_system(struct bastion_ctx *c);
-int ctx_absolute_complete_system(struct bastion_ctx *c);
-int ctx_ultra_complete_system(struct bastion_ctx *c);
-int ctx_everything_master(struct bastion_ctx *c);
-int ctx_supreme_system(struct bastion_ctx *c);
-int ctx_god_system(struct bastion_ctx *c);
-int ctx_ultimate_system(struct bastion_ctx *c);
-int ctx_grand_unified_system(struct bastion_ctx *c);
-int ctx_final_complete_system(struct bastion_ctx *c);
-int ctx_master_system(struct bastion_ctx *c);
-int ctx_absolute_complete_system(struct bastion_ctx *c);
-int ctx_ultra_complete_system(struct bastion_ctx *c);
-int ctx_everything_master(struct bastion_ctx *c);
-int ctx_supreme_system(struct bastion_ctx *c);
-int ctx_god_system(struct bastion_ctx *c);
-int ctx_audit_recompute_and_fix_all(struct bastion_ctx *c);
-int ctx_full_revalidate_carried(struct bastion_ctx *c);
-int derivation_tree_maintain_and_revoke_stale(struct bastion_ctx *c);
-int ctx_full_revalidate_carried(struct bastion_ctx *c);
-int derivation_tree_maintain_and_revoke_stale(struct bastion_ctx *c);
-int full_carried_rights_enforce_and_strip(struct bastion_ctx *c);
+int port_ring_full_validate_and_decay(struct port_obj *po, struct bastion_ctx *c);
+int ctx_derivation_tree_build_children(struct bastion_ctx *c, uint32_t parent_slot, uint32_t *children, int max_children);
+int ctx_derivation_full_cascade(struct bastion_ctx *c, uint32_t root_slot, uint32_t rights_mask);
+int ctx_derivation_enforce_rights_full(struct bastion_ctx *c);
 
-int ctx_everything_engine(struct bastion_ctx *c);
-int ctx_grand_system_walk(struct bastion_ctx *c);
-int ctx_complete_system_cycle(struct bastion_ctx *c);
-int ctx_master_system_sweep(struct bastion_ctx *c);
-int ctx_ultimate_audit_pressure_reindex(struct bastion_ctx *c);
-int ctx_full_multi_pass_audit_and_pressure(struct bastion_ctx *c);
-int ctx_pressure_full_cycle(struct bastion_ctx *c);
-int ctx_full_reindex_with_deriv_and_carried(struct bastion_ctx *c);
-int ctx_full_carried_rights_enforce_and_strip(struct bastion_ctx *c);
-int ctx_g8_1(struct bastion_ctx *c);
-int ctx_g7_1(struct bastion_ctx *c);
-int ctx_g9_1(struct bastion_ctx *c);
-int ctx_g9_2(struct bastion_ctx *c);
-int ctx_g10_1(struct bastion_ctx *c);
-int ctx_mass_1(struct bastion_ctx *c);
-int ctx_deep_phase_1(struct bastion_ctx *c);
-int ctx_subsys_walk_1(struct bastion_ctx *c);
-int ctx_phase_engine_1(struct bastion_ctx *c);
-int ctx_run_all_audit_passes(struct bastion_ctx *c);
-int ctx_audit_pass_deriv(struct bastion_ctx *c);
-int ctx_full_audit(struct bastion_ctx *c);
-int rights_full_system_scan(struct bastion_ctx *c);
-int rights_enforce_all_slots(struct bastion_ctx *c);
-int ctx_rights_walk_and_revoke_invalid(struct bastion_ctx *c);
-int table_full_reindex_all(struct bastion_ctx *c);
-int table_count_used(struct bastion_ctx *c);
-int port_epoch_advance_and_decay(struct port_obj *po, struct bastion_ctx *c);
-int snapshot_full_state(struct bastion_ctx *c, void **buf, size_t *len);
-int ctx_execute_full_pressure_phases(struct bastion_ctx *c);
+/* decls for strict clang in fuzz build */
+int ctx_bump_derived(struct bastion_ctx *c);
+int rights_effective(struct bastion_ctx *c, bastion_cap_t cap, uint32_t *out);
+int epoch_bump_and_pressure(struct bastion_ctx *c);
+int audit_parent_validity(struct bastion_ctx *c);
+int carried_epoch_decay(struct bastion_ctx *c);

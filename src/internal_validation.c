@@ -2,26 +2,8 @@
 #include <string.h>
 
 int ctx_full_revalidate_carried(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int fixed = 0;
-  for (uint32_t i=0; i<c->nslots; i++) {
-    if (c->slots[i].gen && c->slots[i].type == BASTION_TYPE_PORT) {
-      struct port_obj *po = (struct port_obj*)c->slots[i].ptr;
-      if (po) {
-        for (size_t k=0; k<po->limit; k++) {
-          for (int j=0; j<po->ring[k].ncap; j++) {
-            uint32_t g,sl,r; cap_unpack(po->ring[k].caps[j],&g,&sl,&r);
-            struct slot *ts; uint32_t ti;
-            if (sl >= c->nslots || table_get_slot(c, po->ring[k].caps[j], &ts, &ti) || ts->gen != g) {
-              po->ring[k].caps[j] = 0;
-              fixed++;
-            }
-          }
-        }
-      }
-    }
-  }
-  return fixed;
+  extern int ctx_full_revalidate_carried(struct bastion_ctx *c);
+  return ctx_full_revalidate_carried(c);
 }
 
 int ctx_sweep_carried_stale(struct bastion_ctx *c) { return ctx_full_revalidate_carried(c); }
@@ -74,3 +56,14 @@ int ctx_cascade_revoke(struct bastion_ctx *c, uint32_t slot) {
   }
   return n;
 }
+
+int ctx_validate_all_carried(struct bastion_ctx *c) {
+  int v = ctx_full_revalidate_carried(c);
+  v += ctx_validate_carried_ports(c);
+  return v;
+}
+
+int ctx_full_carried_and_parent_check(struct bastion_ctx *c) {
+  return ctx_validate_all_carried(c) + ctx_audit_refcounts(c);
+}
+

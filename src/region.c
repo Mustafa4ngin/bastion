@@ -51,3 +51,22 @@ int bastion_region_read(bastion_ctx *ctx, bastion_cap_t reg, size_t off, void *d
   memcpy(dst, r->data + off, len);
   return 0;
 }
+
+int bastion_region_fill(bastion_ctx *ctx, bastion_cap_t reg, uint8_t v) {
+  struct slot *s; uint32_t i;
+  if (table_get_slot(ctx, reg, &s, &i)) return -1;
+  region_obj *r = s->ptr;
+  if (!r) return -1;
+  memset(r->data, v, r->size);
+  return 0;
+}
+
+int bastion_region_copy(bastion_ctx *ctx, bastion_cap_t dst, bastion_cap_t src, size_t off, size_t len) {
+  struct slot *sd, *ss; uint32_t id, is;
+  if (table_get_slot(ctx, dst, &sd, &id) || table_get_slot(ctx, src, &ss, &is)) return -1;
+  region_obj *rd = sd->ptr, *rs = ss->ptr;
+  if (!rd || !rs || off + len > rs->size || off + len > rd->size) return -1;
+  memcpy(rd->data + off, rs->data + off, len);
+  return 0;
+}
+

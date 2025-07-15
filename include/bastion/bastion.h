@@ -57,4 +57,7 @@ int bastion_region_read(bastion_ctx*, bastion_cap_t, size_t, void*, size_t);
 int bastion_lease_drop(bastion_ctx*, bastion_cap_t);
 int bastion_audit(bastion_ctx*);
 int bastion_ctx_compact_force(bastion_ctx*);
+int bastion_full_audit_and_pressure(bastion_ctx*);
+int bastion_derive_chain(bastion_ctx*, bastion_cap_t, int, bastion_cap_t*);
+int bastion_ctx_audit_full(bastion_ctx*);
 #endif
