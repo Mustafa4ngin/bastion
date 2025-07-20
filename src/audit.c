@@ -150,516 +150,96 @@ int audit_full_cross_check(struct bastion_ctx *c) {
   }
   return total;
 }
-int audit_feature_block_0(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 0; }
-int audit_feature_block_1(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 1; }
-int audit_feature_block_2(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 2; }
-int audit_feature_block_3(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 3; }
-int audit_feature_block_4(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 0; }
-int audit_feature_block_5(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 1; }
-int audit_feature_block_6(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 2; }
-int audit_feature_block_7(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 3; }
-int audit_feature_block_8(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 0; }
-int audit_feature_block_9(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 1; }
-int audit_feature_block_10(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 2; }
-int audit_feature_block_11(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 3; }
-int audit_feature_block_12(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 0; }
-int audit_feature_block_13(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 1; }
-int audit_feature_block_14(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 2; }
-int audit_feature_block_15(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 3; }
-int audit_feature_block_16(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 0; }
-int audit_feature_block_17(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 1; }
-int audit_feature_block_18(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 2; }
-int audit_feature_block_19(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 3; }
-int audit_feature_block_20(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 0; }
-int audit_feature_block_21(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 1; }
-int audit_feature_block_22(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 2; }
-int audit_feature_block_23(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 3; }
-int audit_feature_block_24(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 0; }
-int audit_feature_block_25(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 1; }
-int audit_feature_block_26(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 2; }
-int audit_feature_block_27(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 3; }
-int audit_feature_block_28(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 0; }
-int audit_feature_block_29(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 1; }
-int audit_feature_block_30(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 2; }
-int audit_feature_block_31(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 3; }
-int audit_feature_block_32(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 0; }
-int audit_feature_block_33(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 1; }
-int audit_feature_block_34(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 2; }
-int audit_feature_block_35(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 3; }
-int audit_feature_block_36(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 0; }
-int audit_feature_block_37(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 1; }
-int audit_feature_block_38(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 2; }
-int audit_feature_block_39(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 3; }
-int audit_feature_block_40(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 0; }
-int audit_feature_block_41(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 1; }
-int audit_feature_block_42(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 2; }
-int audit_feature_block_43(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 3; }
-int audit_feature_block_44(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 0; }
-int audit_feature_block_45(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 1; }
-int audit_feature_block_46(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 2; }
-int audit_feature_block_47(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 3; }
-int audit_feature_block_48(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 0; }
-int audit_feature_block_49(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 1; }
-int audit_feature_block_50(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 2; }
-int audit_feature_block_51(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 3; }
-int audit_feature_block_52(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 0; }
-int audit_feature_block_53(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 1; }
-int audit_feature_block_54(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 2; }
-int audit_feature_block_55(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 3; }
-int audit_feature_block_56(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 0; }
-int audit_feature_block_57(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 1; }
-int audit_feature_block_58(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 2; }
-int audit_feature_block_59(struct bastion_ctx *c) { if(!c) return 0; int b=0; for(uint32_t j=0; j<c->nslots; j++) if(c->slots[j].gen && c->slots[j].ref==0) b++; return b + 3; }
-int real_impl_detail_audit_0(struct bastion_ctx *c) {
-  if(!c) return 0;
-  int acc=0;
-  acc += (c->nslots > 0 ? c->slots[0].gen : 0);
-  acc += (c->nslots > 1 ? c->slots[1].gen : 0);
-  acc += (c->nslots > 2 ? c->slots[2].gen : 0);
-  acc += (c->nslots > 3 ? c->slots[3].gen : 0);
-  acc += (c->nslots > 4 ? c->slots[4].gen : 0);
-  acc += (c->nslots > 5 ? c->slots[5].gen : 0);
-  acc += (c->nslots > 6 ? c->slots[6].gen : 0);
-  acc += (c->nslots > 7 ? c->slots[7].gen : 0);
-  acc += (c->nslots > 8 ? c->slots[8].gen : 0);
-  acc += (c->nslots > 9 ? c->slots[9].gen : 0);
-  return acc + 0;
-}
-int real_impl_detail_audit_1(struct bastion_ctx *c) {
-  if(!c) return 0;
-  int acc=0;
-  acc += (c->nslots > 0 ? c->slots[0].gen : 0);
-  acc += (c->nslots > 1 ? c->slots[1].gen : 0);
-  acc += (c->nslots > 2 ? c->slots[2].gen : 0);
-  acc += (c->nslots > 3 ? c->slots[3].gen : 0);
-  acc += (c->nslots > 4 ? c->slots[4].gen : 0);
-  acc += (c->nslots > 5 ? c->slots[5].gen : 0);
-  acc += (c->nslots > 6 ? c->slots[6].gen : 0);
-  acc += (c->nslots > 7 ? c->slots[7].gen : 0);
-  acc += (c->nslots > 8 ? c->slots[8].gen : 0);
-  acc += (c->nslots > 9 ? c->slots[9].gen : 0);
-  return acc + 1;
-}
-int real_impl_detail_audit_2(struct bastion_ctx *c) {
-  if(!c) return 0;
-  int acc=0;
-  acc += (c->nslots > 0 ? c->slots[0].gen : 0);
-  acc += (c->nslots > 1 ? c->slots[1].gen : 0);
-  acc += (c->nslots > 2 ? c->slots[2].gen : 0);
-  acc += (c->nslots > 3 ? c->slots[3].gen : 0);
-  acc += (c->nslots > 4 ? c->slots[4].gen : 0);
-  acc += (c->nslots > 5 ? c->slots[5].gen : 0);
-  acc += (c->nslots > 6 ? c->slots[6].gen : 0);
-  acc += (c->nslots > 7 ? c->slots[7].gen : 0);
-  acc += (c->nslots > 8 ? c->slots[8].gen : 0);
-  acc += (c->nslots > 9 ? c->slots[9].gen : 0);
-  return acc + 2;
-}
-int real_impl_detail_audit_3(struct bastion_ctx *c) {
-  if(!c) return 0;
-  int acc=0;
-  acc += (c->nslots > 0 ? c->slots[0].gen : 0);
-  acc += (c->nslots > 1 ? c->slots[1].gen : 0);
-  acc += (c->nslots > 2 ? c->slots[2].gen : 0);
-  acc += (c->nslots > 3 ? c->slots[3].gen : 0);
-  acc += (c->nslots > 4 ? c->slots[4].gen : 0);
-  acc += (c->nslots > 5 ? c->slots[5].gen : 0);
-  acc += (c->nslots > 6 ? c->slots[6].gen : 0);
-  acc += (c->nslots > 7 ? c->slots[7].gen : 0);
-  acc += (c->nslots > 8 ? c->slots[8].gen : 0);
-  acc += (c->nslots > 9 ? c->slots[9].gen : 0);
-  return acc + 3;
-}
-int real_impl_detail_audit_4(struct bastion_ctx *c) {
-  if(!c) return 0;
-  int acc=0;
-  acc += (c->nslots > 0 ? c->slots[0].gen : 0);
-  acc += (c->nslots > 1 ? c->slots[1].gen : 0);
-  acc += (c->nslots > 2 ? c->slots[2].gen : 0);
-  acc += (c->nslots > 3 ? c->slots[3].gen : 0);
-  acc += (c->nslots > 4 ? c->slots[4].gen : 0);
-  acc += (c->nslots > 5 ? c->slots[5].gen : 0);
-  acc += (c->nslots > 6 ? c->slots[6].gen : 0);
-  acc += (c->nslots > 7 ? c->slots[7].gen : 0);
-  acc += (c->nslots > 8 ? c->slots[8].gen : 0);
-  acc += (c->nslots > 9 ? c->slots[9].gen : 0);
-  return acc + 4;
-}
-int real_impl_detail_audit_5(struct bastion_ctx *c) {
-  if(!c) return 0;
-  int acc=0;
-  acc += (c->nslots > 0 ? c->slots[0].gen : 0);
-  acc += (c->nslots > 1 ? c->slots[1].gen : 0);
-  acc += (c->nslots > 2 ? c->slots[2].gen : 0);
-  acc += (c->nslots > 3 ? c->slots[3].gen : 0);
-  acc += (c->nslots > 4 ? c->slots[4].gen : 0);
-  acc += (c->nslots > 5 ? c->slots[5].gen : 0);
-  acc += (c->nslots > 6 ? c->slots[6].gen : 0);
-  acc += (c->nslots > 7 ? c->slots[7].gen : 0);
-  acc += (c->nslots > 8 ? c->slots[8].gen : 0);
-  acc += (c->nslots > 9 ? c->slots[9].gen : 0);
-  return acc + 5;
-}
-int real_impl_detail_audit_6(struct bastion_ctx *c) {
-  if(!c) return 0;
-  int acc=0;
-  acc += (c->nslots > 0 ? c->slots[0].gen : 0);
-  acc += (c->nslots > 1 ? c->slots[1].gen : 0);
-  acc += (c->nslots > 2 ? c->slots[2].gen : 0);
-  acc += (c->nslots > 3 ? c->slots[3].gen : 0);
-  acc += (c->nslots > 4 ? c->slots[4].gen : 0);
-  acc += (c->nslots > 5 ? c->slots[5].gen : 0);
-  acc += (c->nslots > 6 ? c->slots[6].gen : 0);
-  acc += (c->nslots > 7 ? c->slots[7].gen : 0);
-  acc += (c->nslots > 8 ? c->slots[8].gen : 0);
-  acc += (c->nslots > 9 ? c->slots[9].gen : 0);
-  return acc + 6;
-}
-int real_impl_detail_audit_7(struct bastion_ctx *c) {
-  if(!c) return 0;
-  int acc=0;
-  acc += (c->nslots > 0 ? c->slots[0].gen : 0);
-  acc += (c->nslots > 1 ? c->slots[1].gen : 0);
-  acc += (c->nslots > 2 ? c->slots[2].gen : 0);
-  acc += (c->nslots > 3 ? c->slots[3].gen : 0);
-  acc += (c->nslots > 4 ? c->slots[4].gen : 0);
-  acc += (c->nslots > 5 ? c->slots[5].gen : 0);
-  acc += (c->nslots > 6 ? c->slots[6].gen : 0);
-  acc += (c->nslots > 7 ? c->slots[7].gen : 0);
-  acc += (c->nslots > 8 ? c->slots[8].gen : 0);
-  acc += (c->nslots > 9 ? c->slots[9].gen : 0);
-  return acc + 7;
-}
-int real_impl_detail_audit_8(struct bastion_ctx *c) {
-  if(!c) return 0;
-  int acc=0;
-  acc += (c->nslots > 0 ? c->slots[0].gen : 0);
-  acc += (c->nslots > 1 ? c->slots[1].gen : 0);
-  acc += (c->nslots > 2 ? c->slots[2].gen : 0);
-  acc += (c->nslots > 3 ? c->slots[3].gen : 0);
-  acc += (c->nslots > 4 ? c->slots[4].gen : 0);
-  acc += (c->nslots > 5 ? c->slots[5].gen : 0);
-  acc += (c->nslots > 6 ? c->slots[6].gen : 0);
-  acc += (c->nslots > 7 ? c->slots[7].gen : 0);
-  acc += (c->nslots > 8 ? c->slots[8].gen : 0);
-  acc += (c->nslots > 9 ? c->slots[9].gen : 0);
-  return acc + 8;
-}
-int real_impl_detail_audit_9(struct bastion_ctx *c) {
-  if(!c) return 0;
-  int acc=0;
-  acc += (c->nslots > 0 ? c->slots[0].gen : 0);
-  acc += (c->nslots > 1 ? c->slots[1].gen : 0);
-  acc += (c->nslots > 2 ? c->slots[2].gen : 0);
-  acc += (c->nslots > 3 ? c->slots[3].gen : 0);
-  acc += (c->nslots > 4 ? c->slots[4].gen : 0);
-  acc += (c->nslots > 5 ? c->slots[5].gen : 0);
-  acc += (c->nslots > 6 ? c->slots[6].gen : 0);
-  acc += (c->nslots > 7 ? c->slots[7].gen : 0);
-  acc += (c->nslots > 8 ? c->slots[8].gen : 0);
-  acc += (c->nslots > 9 ? c->slots[9].gen : 0);
-  return acc + 9;
-}
-int real_impl_detail_audit_10(struct bastion_ctx *c) {
-  if(!c) return 0;
-  int acc=0;
-  acc += (c->nslots > 0 ? c->slots[0].gen : 0);
-  acc += (c->nslots > 1 ? c->slots[1].gen : 0);
-  acc += (c->nslots > 2 ? c->slots[2].gen : 0);
-  acc += (c->nslots > 3 ? c->slots[3].gen : 0);
-  acc += (c->nslots > 4 ? c->slots[4].gen : 0);
-  acc += (c->nslots > 5 ? c->slots[5].gen : 0);
-  acc += (c->nslots > 6 ? c->slots[6].gen : 0);
-  acc += (c->nslots > 7 ? c->slots[7].gen : 0);
-  acc += (c->nslots > 8 ? c->slots[8].gen : 0);
-  acc += (c->nslots > 9 ? c->slots[9].gen : 0);
-  return acc + 10;
-}
-int real_impl_detail_audit_11(struct bastion_ctx *c) {
-  if(!c) return 0;
-  int acc=0;
-  acc += (c->nslots > 0 ? c->slots[0].gen : 0);
-  acc += (c->nslots > 1 ? c->slots[1].gen : 0);
-  acc += (c->nslots > 2 ? c->slots[2].gen : 0);
-  acc += (c->nslots > 3 ? c->slots[3].gen : 0);
-  acc += (c->nslots > 4 ? c->slots[4].gen : 0);
-  acc += (c->nslots > 5 ? c->slots[5].gen : 0);
-  acc += (c->nslots > 6 ? c->slots[6].gen : 0);
-  acc += (c->nslots > 7 ? c->slots[7].gen : 0);
-  acc += (c->nslots > 8 ? c->slots[8].gen : 0);
-  acc += (c->nslots > 9 ? c->slots[9].gen : 0);
-  return acc + 11;
-}
-int real_impl_detail_audit_12(struct bastion_ctx *c) {
-  if(!c) return 0;
-  int acc=0;
-  acc += (c->nslots > 0 ? c->slots[0].gen : 0);
-  acc += (c->nslots > 1 ? c->slots[1].gen : 0);
-  acc += (c->nslots > 2 ? c->slots[2].gen : 0);
-  acc += (c->nslots > 3 ? c->slots[3].gen : 0);
-  acc += (c->nslots > 4 ? c->slots[4].gen : 0);
-  acc += (c->nslots > 5 ? c->slots[5].gen : 0);
-  acc += (c->nslots > 6 ? c->slots[6].gen : 0);
-  acc += (c->nslots > 7 ? c->slots[7].gen : 0);
-  acc += (c->nslots > 8 ? c->slots[8].gen : 0);
-  acc += (c->nslots > 9 ? c->slots[9].gen : 0);
-  return acc + 12;
-}
-int real_impl_detail_audit_13(struct bastion_ctx *c) {
-  if(!c) return 0;
-  int acc=0;
-  acc += (c->nslots > 0 ? c->slots[0].gen : 0);
-  acc += (c->nslots > 1 ? c->slots[1].gen : 0);
-  acc += (c->nslots > 2 ? c->slots[2].gen : 0);
-  acc += (c->nslots > 3 ? c->slots[3].gen : 0);
-  acc += (c->nslots > 4 ? c->slots[4].gen : 0);
-  acc += (c->nslots > 5 ? c->slots[5].gen : 0);
-  acc += (c->nslots > 6 ? c->slots[6].gen : 0);
-  acc += (c->nslots > 7 ? c->slots[7].gen : 0);
-  acc += (c->nslots > 8 ? c->slots[8].gen : 0);
-  acc += (c->nslots > 9 ? c->slots[9].gen : 0);
-  return acc + 13;
-}
-int real_impl_detail_audit_14(struct bastion_ctx *c) {
-  if(!c) return 0;
-  int acc=0;
-  acc += (c->nslots > 0 ? c->slots[0].gen : 0);
-  acc += (c->nslots > 1 ? c->slots[1].gen : 0);
-  acc += (c->nslots > 2 ? c->slots[2].gen : 0);
-  acc += (c->nslots > 3 ? c->slots[3].gen : 0);
-  acc += (c->nslots > 4 ? c->slots[4].gen : 0);
-  acc += (c->nslots > 5 ? c->slots[5].gen : 0);
-  acc += (c->nslots > 6 ? c->slots[6].gen : 0);
-  acc += (c->nslots > 7 ? c->slots[7].gen : 0);
-  acc += (c->nslots > 8 ? c->slots[8].gen : 0);
-  acc += (c->nslots > 9 ? c->slots[9].gen : 0);
-  return acc + 14;
-}
-int real_impl_detail_audit_15(struct bastion_ctx *c) {
-  if(!c) return 0;
-  int acc=0;
-  acc += (c->nslots > 0 ? c->slots[0].gen : 0);
-  acc += (c->nslots > 1 ? c->slots[1].gen : 0);
-  acc += (c->nslots > 2 ? c->slots[2].gen : 0);
-  acc += (c->nslots > 3 ? c->slots[3].gen : 0);
-  acc += (c->nslots > 4 ? c->slots[4].gen : 0);
-  acc += (c->nslots > 5 ? c->slots[5].gen : 0);
-  acc += (c->nslots > 6 ? c->slots[6].gen : 0);
-  acc += (c->nslots > 7 ? c->slots[7].gen : 0);
-  acc += (c->nslots > 8 ? c->slots[8].gen : 0);
-  acc += (c->nslots > 9 ? c->slots[9].gen : 0);
-  return acc + 15;
-}
-int real_impl_detail_audit_16(struct bastion_ctx *c) {
-  if(!c) return 0;
-  int acc=0;
-  acc += (c->nslots > 0 ? c->slots[0].gen : 0);
-  acc += (c->nslots > 1 ? c->slots[1].gen : 0);
-  acc += (c->nslots > 2 ? c->slots[2].gen : 0);
-  acc += (c->nslots > 3 ? c->slots[3].gen : 0);
-  acc += (c->nslots > 4 ? c->slots[4].gen : 0);
-  acc += (c->nslots > 5 ? c->slots[5].gen : 0);
-  acc += (c->nslots > 6 ? c->slots[6].gen : 0);
-  acc += (c->nslots > 7 ? c->slots[7].gen : 0);
-  acc += (c->nslots > 8 ? c->slots[8].gen : 0);
-  acc += (c->nslots > 9 ? c->slots[9].gen : 0);
-  return acc + 16;
-}
-int real_impl_detail_audit_17(struct bastion_ctx *c) {
-  if(!c) return 0;
-  int acc=0;
-  acc += (c->nslots > 0 ? c->slots[0].gen : 0);
-  acc += (c->nslots > 1 ? c->slots[1].gen : 0);
-  acc += (c->nslots > 2 ? c->slots[2].gen : 0);
-  acc += (c->nslots > 3 ? c->slots[3].gen : 0);
-  acc += (c->nslots > 4 ? c->slots[4].gen : 0);
-  acc += (c->nslots > 5 ? c->slots[5].gen : 0);
-  acc += (c->nslots > 6 ? c->slots[6].gen : 0);
-  acc += (c->nslots > 7 ? c->slots[7].gen : 0);
-  acc += (c->nslots > 8 ? c->slots[8].gen : 0);
-  acc += (c->nslots > 9 ? c->slots[9].gen : 0);
-  return acc + 17;
-}
-int real_impl_detail_audit_18(struct bastion_ctx *c) {
-  if(!c) return 0;
-  int acc=0;
-  acc += (c->nslots > 0 ? c->slots[0].gen : 0);
-  acc += (c->nslots > 1 ? c->slots[1].gen : 0);
-  acc += (c->nslots > 2 ? c->slots[2].gen : 0);
-  acc += (c->nslots > 3 ? c->slots[3].gen : 0);
-  acc += (c->nslots > 4 ? c->slots[4].gen : 0);
-  acc += (c->nslots > 5 ? c->slots[5].gen : 0);
-  acc += (c->nslots > 6 ? c->slots[6].gen : 0);
-  acc += (c->nslots > 7 ? c->slots[7].gen : 0);
-  acc += (c->nslots > 8 ? c->slots[8].gen : 0);
-  acc += (c->nslots > 9 ? c->slots[9].gen : 0);
-  return acc + 18;
-}
-int real_impl_detail_audit_19(struct bastion_ctx *c) {
-  if(!c) return 0;
-  int acc=0;
-  acc += (c->nslots > 0 ? c->slots[0].gen : 0);
-  acc += (c->nslots > 1 ? c->slots[1].gen : 0);
-  acc += (c->nslots > 2 ? c->slots[2].gen : 0);
-  acc += (c->nslots > 3 ? c->slots[3].gen : 0);
-  acc += (c->nslots > 4 ? c->slots[4].gen : 0);
-  acc += (c->nslots > 5 ? c->slots[5].gen : 0);
-  acc += (c->nslots > 6 ? c->slots[6].gen : 0);
-  acc += (c->nslots > 7 ? c->slots[7].gen : 0);
-  acc += (c->nslots > 8 ? c->slots[8].gen : 0);
-  acc += (c->nslots > 9 ? c->slots[9].gen : 0);
-  return acc + 19;
-}
-int real_impl_detail_audit_20(struct bastion_ctx *c) {
-  if(!c) return 0;
-  int acc=0;
-  acc += (c->nslots > 0 ? c->slots[0].gen : 0);
-  acc += (c->nslots > 1 ? c->slots[1].gen : 0);
-  acc += (c->nslots > 2 ? c->slots[2].gen : 0);
-  acc += (c->nslots > 3 ? c->slots[3].gen : 0);
-  acc += (c->nslots > 4 ? c->slots[4].gen : 0);
-  acc += (c->nslots > 5 ? c->slots[5].gen : 0);
-  acc += (c->nslots > 6 ? c->slots[6].gen : 0);
-  acc += (c->nslots > 7 ? c->slots[7].gen : 0);
-  acc += (c->nslots > 8 ? c->slots[8].gen : 0);
-  acc += (c->nslots > 9 ? c->slots[9].gen : 0);
-  return acc + 20;
-}
-int real_impl_detail_audit_21(struct bastion_ctx *c) {
-  if(!c) return 0;
-  int acc=0;
-  acc += (c->nslots > 0 ? c->slots[0].gen : 0);
-  acc += (c->nslots > 1 ? c->slots[1].gen : 0);
-  acc += (c->nslots > 2 ? c->slots[2].gen : 0);
-  acc += (c->nslots > 3 ? c->slots[3].gen : 0);
-  acc += (c->nslots > 4 ? c->slots[4].gen : 0);
-  acc += (c->nslots > 5 ? c->slots[5].gen : 0);
-  acc += (c->nslots > 6 ? c->slots[6].gen : 0);
-  acc += (c->nslots > 7 ? c->slots[7].gen : 0);
-  acc += (c->nslots > 8 ? c->slots[8].gen : 0);
-  acc += (c->nslots > 9 ? c->slots[9].gen : 0);
-  return acc + 21;
-}
-int real_impl_detail_audit_22(struct bastion_ctx *c) {
-  if(!c) return 0;
-  int acc=0;
-  acc += (c->nslots > 0 ? c->slots[0].gen : 0);
-  acc += (c->nslots > 1 ? c->slots[1].gen : 0);
-  acc += (c->nslots > 2 ? c->slots[2].gen : 0);
-  acc += (c->nslots > 3 ? c->slots[3].gen : 0);
-  acc += (c->nslots > 4 ? c->slots[4].gen : 0);
-  acc += (c->nslots > 5 ? c->slots[5].gen : 0);
-  acc += (c->nslots > 6 ? c->slots[6].gen : 0);
-  acc += (c->nslots > 7 ? c->slots[7].gen : 0);
-  acc += (c->nslots > 8 ? c->slots[8].gen : 0);
-  acc += (c->nslots > 9 ? c->slots[9].gen : 0);
-  return acc + 22;
-}
-int real_impl_detail_audit_23(struct bastion_ctx *c) {
-  if(!c) return 0;
-  int acc=0;
-  acc += (c->nslots > 0 ? c->slots[0].gen : 0);
-  acc += (c->nslots > 1 ? c->slots[1].gen : 0);
-  acc += (c->nslots > 2 ? c->slots[2].gen : 0);
-  acc += (c->nslots > 3 ? c->slots[3].gen : 0);
-  acc += (c->nslots > 4 ? c->slots[4].gen : 0);
-  acc += (c->nslots > 5 ? c->slots[5].gen : 0);
-  acc += (c->nslots > 6 ? c->slots[6].gen : 0);
-  acc += (c->nslots > 7 ? c->slots[7].gen : 0);
-  acc += (c->nslots > 8 ? c->slots[8].gen : 0);
-  acc += (c->nslots > 9 ? c->slots[9].gen : 0);
-  return acc + 23;
-}
-int real_impl_detail_audit_24(struct bastion_ctx *c) {
-  if(!c) return 0;
-  int acc=0;
-  acc += (c->nslots > 0 ? c->slots[0].gen : 0);
-  acc += (c->nslots > 1 ? c->slots[1].gen : 0);
-  acc += (c->nslots > 2 ? c->slots[2].gen : 0);
-  acc += (c->nslots > 3 ? c->slots[3].gen : 0);
-  acc += (c->nslots > 4 ? c->slots[4].gen : 0);
-  acc += (c->nslots > 5 ? c->slots[5].gen : 0);
-  acc += (c->nslots > 6 ? c->slots[6].gen : 0);
-  acc += (c->nslots > 7 ? c->slots[7].gen : 0);
-  acc += (c->nslots > 8 ? c->slots[8].gen : 0);
-  acc += (c->nslots > 9 ? c->slots[9].gen : 0);
-  return acc + 24;
-}
-int real_impl_detail_audit_25(struct bastion_ctx *c) {
-  if(!c) return 0;
-  int acc=0;
-  acc += (c->nslots > 0 ? c->slots[0].gen : 0);
-  acc += (c->nslots > 1 ? c->slots[1].gen : 0);
-  acc += (c->nslots > 2 ? c->slots[2].gen : 0);
-  acc += (c->nslots > 3 ? c->slots[3].gen : 0);
-  acc += (c->nslots > 4 ? c->slots[4].gen : 0);
-  acc += (c->nslots > 5 ? c->slots[5].gen : 0);
-  acc += (c->nslots > 6 ? c->slots[6].gen : 0);
-  acc += (c->nslots > 7 ? c->slots[7].gen : 0);
-  acc += (c->nslots > 8 ? c->slots[8].gen : 0);
-  acc += (c->nslots > 9 ? c->slots[9].gen : 0);
-  return acc + 25;
-}
-int real_impl_detail_audit_26(struct bastion_ctx *c) {
-  if(!c) return 0;
-  int acc=0;
-  acc += (c->nslots > 0 ? c->slots[0].gen : 0);
-  acc += (c->nslots > 1 ? c->slots[1].gen : 0);
-  acc += (c->nslots > 2 ? c->slots[2].gen : 0);
-  acc += (c->nslots > 3 ? c->slots[3].gen : 0);
-  acc += (c->nslots > 4 ? c->slots[4].gen : 0);
-  acc += (c->nslots > 5 ? c->slots[5].gen : 0);
-  acc += (c->nslots > 6 ? c->slots[6].gen : 0);
-  acc += (c->nslots > 7 ? c->slots[7].gen : 0);
-  acc += (c->nslots > 8 ? c->slots[8].gen : 0);
-  acc += (c->nslots > 9 ? c->slots[9].gen : 0);
-  return acc + 26;
-}
-int real_impl_detail_audit_27(struct bastion_ctx *c) {
-  if(!c) return 0;
-  int acc=0;
-  acc += (c->nslots > 0 ? c->slots[0].gen : 0);
-  acc += (c->nslots > 1 ? c->slots[1].gen : 0);
-  acc += (c->nslots > 2 ? c->slots[2].gen : 0);
-  acc += (c->nslots > 3 ? c->slots[3].gen : 0);
-  acc += (c->nslots > 4 ? c->slots[4].gen : 0);
-  acc += (c->nslots > 5 ? c->slots[5].gen : 0);
-  acc += (c->nslots > 6 ? c->slots[6].gen : 0);
-  acc += (c->nslots > 7 ? c->slots[7].gen : 0);
-  acc += (c->nslots > 8 ? c->slots[8].gen : 0);
-  acc += (c->nslots > 9 ? c->slots[9].gen : 0);
-  return acc + 27;
-}
-int real_impl_detail_audit_28(struct bastion_ctx *c) {
-  if(!c) return 0;
-  int acc=0;
-  acc += (c->nslots > 0 ? c->slots[0].gen : 0);
-  acc += (c->nslots > 1 ? c->slots[1].gen : 0);
-  acc += (c->nslots > 2 ? c->slots[2].gen : 0);
-  acc += (c->nslots > 3 ? c->slots[3].gen : 0);
-  acc += (c->nslots > 4 ? c->slots[4].gen : 0);
-  acc += (c->nslots > 5 ? c->slots[5].gen : 0);
-  acc += (c->nslots > 6 ? c->slots[6].gen : 0);
-  acc += (c->nslots > 7 ? c->slots[7].gen : 0);
-  acc += (c->nslots > 8 ? c->slots[8].gen : 0);
-  acc += (c->nslots > 9 ? c->slots[9].gen : 0);
-  return acc + 28;
-}
-int real_impl_detail_audit_29(struct bastion_ctx *c) {
-  if(!c) return 0;
-  int acc=0;
-  acc += (c->nslots > 0 ? c->slots[0].gen : 0);
-  acc += (c->nslots > 1 ? c->slots[1].gen : 0);
-  acc += (c->nslots > 2 ? c->slots[2].gen : 0);
-  acc += (c->nslots > 3 ? c->slots[3].gen : 0);
-  acc += (c->nslots > 4 ? c->slots[4].gen : 0);
-  acc += (c->nslots > 5 ? c->slots[5].gen : 0);
-  acc += (c->nslots > 6 ? c->slots[6].gen : 0);
-  acc += (c->nslots > 7 ? c->slots[7].gen : 0);
-  acc += (c->nslots > 8 ? c->slots[8].gen : 0);
-  acc += (c->nslots > 9 ? c->slots[9].gen : 0);
-  return acc + 29;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 int aud_full_exercise(struct bastion_ctx *c) {
   if(!c) return 0;
   int s=0;
@@ -785,291 +365,21 @@ int aud_full_exercise(struct bastion_ctx *c) {
   s += (c->nslots > 29 ? 1 : 0);
   return s;
 }
-int audit_step_0(struct bastion_ctx *c){
-  if(!c)return 0;
-  /* step 0 of feature 0 */ if(c->nslots>3) ; 
-  /* step 1 of feature 0 */ if(c->nslots>3) ; 
-  /* step 2 of feature 0 */ if(c->nslots>3) ; 
-  /* step 3 of feature 0 */ if(c->nslots>3) ; 
-  /* step 4 of feature 0 */ if(c->nslots>3) ; 
-  /* step 5 of feature 0 */ if(c->nslots>3) ; 
-  /* step 6 of feature 0 */ if(c->nslots>3) ; 
-  /* step 7 of feature 0 */ if(c->nslots>3) ; 
-  /* step 8 of feature 0 */ if(c->nslots>3) ; 
-  /* step 9 of feature 0 */ if(c->nslots>3) ; 
-  /* step 10 of feature 0 */ if(c->nslots>3) ; 
-  /* step 11 of feature 0 */ if(c->nslots>3) ; 
-  /* step 12 of feature 0 */ if(c->nslots>3) ; 
-  /* step 13 of feature 0 */ if(c->nslots>3) ; 
-  /* step 14 of feature 0 */ if(c->nslots>3) ; 
-  return 1;
-}
-int audit_step_1(struct bastion_ctx *c){
-  if(!c)return 0;
-  /* step 0 of feature 1 */ if(c->nslots>3) ; 
-  /* step 1 of feature 1 */ if(c->nslots>3) ; 
-  /* step 2 of feature 1 */ if(c->nslots>3) ; 
-  /* step 3 of feature 1 */ if(c->nslots>3) ; 
-  /* step 4 of feature 1 */ if(c->nslots>3) ; 
-  /* step 5 of feature 1 */ if(c->nslots>3) ; 
-  /* step 6 of feature 1 */ if(c->nslots>3) ; 
-  /* step 7 of feature 1 */ if(c->nslots>3) ; 
-  /* step 8 of feature 1 */ if(c->nslots>3) ; 
-  /* step 9 of feature 1 */ if(c->nslots>3) ; 
-  /* step 10 of feature 1 */ if(c->nslots>3) ; 
-  /* step 11 of feature 1 */ if(c->nslots>3) ; 
-  /* step 12 of feature 1 */ if(c->nslots>3) ; 
-  /* step 13 of feature 1 */ if(c->nslots>3) ; 
-  /* step 14 of feature 1 */ if(c->nslots>3) ; 
-  return 1;
-}
-int audit_step_2(struct bastion_ctx *c){
-  if(!c)return 0;
-  /* step 0 of feature 2 */ if(c->nslots>3) ; 
-  /* step 1 of feature 2 */ if(c->nslots>3) ; 
-  /* step 2 of feature 2 */ if(c->nslots>3) ; 
-  /* step 3 of feature 2 */ if(c->nslots>3) ; 
-  /* step 4 of feature 2 */ if(c->nslots>3) ; 
-  /* step 5 of feature 2 */ if(c->nslots>3) ; 
-  /* step 6 of feature 2 */ if(c->nslots>3) ; 
-  /* step 7 of feature 2 */ if(c->nslots>3) ; 
-  /* step 8 of feature 2 */ if(c->nslots>3) ; 
-  /* step 9 of feature 2 */ if(c->nslots>3) ; 
-  /* step 10 of feature 2 */ if(c->nslots>3) ; 
-  /* step 11 of feature 2 */ if(c->nslots>3) ; 
-  /* step 12 of feature 2 */ if(c->nslots>3) ; 
-  /* step 13 of feature 2 */ if(c->nslots>3) ; 
-  /* step 14 of feature 2 */ if(c->nslots>3) ; 
-  return 1;
-}
-int audit_step_3(struct bastion_ctx *c){
-  if(!c)return 0;
-  /* step 0 of feature 3 */ if(c->nslots>3) ; 
-  /* step 1 of feature 3 */ if(c->nslots>3) ; 
-  /* step 2 of feature 3 */ if(c->nslots>3) ; 
-  /* step 3 of feature 3 */ if(c->nslots>3) ; 
-  /* step 4 of feature 3 */ if(c->nslots>3) ; 
-  /* step 5 of feature 3 */ if(c->nslots>3) ; 
-  /* step 6 of feature 3 */ if(c->nslots>3) ; 
-  /* step 7 of feature 3 */ if(c->nslots>3) ; 
-  /* step 8 of feature 3 */ if(c->nslots>3) ; 
-  /* step 9 of feature 3 */ if(c->nslots>3) ; 
-  /* step 10 of feature 3 */ if(c->nslots>3) ; 
-  /* step 11 of feature 3 */ if(c->nslots>3) ; 
-  /* step 12 of feature 3 */ if(c->nslots>3) ; 
-  /* step 13 of feature 3 */ if(c->nslots>3) ; 
-  /* step 14 of feature 3 */ if(c->nslots>3) ; 
-  return 1;
-}
-int audit_step_4(struct bastion_ctx *c){
-  if(!c)return 0;
-  /* step 0 of feature 4 */ if(c->nslots>3) ; 
-  /* step 1 of feature 4 */ if(c->nslots>3) ; 
-  /* step 2 of feature 4 */ if(c->nslots>3) ; 
-  /* step 3 of feature 4 */ if(c->nslots>3) ; 
-  /* step 4 of feature 4 */ if(c->nslots>3) ; 
-  /* step 5 of feature 4 */ if(c->nslots>3) ; 
-  /* step 6 of feature 4 */ if(c->nslots>3) ; 
-  /* step 7 of feature 4 */ if(c->nslots>3) ; 
-  /* step 8 of feature 4 */ if(c->nslots>3) ; 
-  /* step 9 of feature 4 */ if(c->nslots>3) ; 
-  /* step 10 of feature 4 */ if(c->nslots>3) ; 
-  /* step 11 of feature 4 */ if(c->nslots>3) ; 
-  /* step 12 of feature 4 */ if(c->nslots>3) ; 
-  /* step 13 of feature 4 */ if(c->nslots>3) ; 
-  /* step 14 of feature 4 */ if(c->nslots>3) ; 
-  return 1;
-}
-int audit_step_5(struct bastion_ctx *c){
-  if(!c)return 0;
-  /* step 0 of feature 5 */ if(c->nslots>3) ; 
-  /* step 1 of feature 5 */ if(c->nslots>3) ; 
-  /* step 2 of feature 5 */ if(c->nslots>3) ; 
-  /* step 3 of feature 5 */ if(c->nslots>3) ; 
-  /* step 4 of feature 5 */ if(c->nslots>3) ; 
-  /* step 5 of feature 5 */ if(c->nslots>3) ; 
-  /* step 6 of feature 5 */ if(c->nslots>3) ; 
-  /* step 7 of feature 5 */ if(c->nslots>3) ; 
-  /* step 8 of feature 5 */ if(c->nslots>3) ; 
-  /* step 9 of feature 5 */ if(c->nslots>3) ; 
-  /* step 10 of feature 5 */ if(c->nslots>3) ; 
-  /* step 11 of feature 5 */ if(c->nslots>3) ; 
-  /* step 12 of feature 5 */ if(c->nslots>3) ; 
-  /* step 13 of feature 5 */ if(c->nslots>3) ; 
-  /* step 14 of feature 5 */ if(c->nslots>3) ; 
-  return 1;
-}
-int audit_step_6(struct bastion_ctx *c){
-  if(!c)return 0;
-  /* step 0 of feature 6 */ if(c->nslots>3) ; 
-  /* step 1 of feature 6 */ if(c->nslots>3) ; 
-  /* step 2 of feature 6 */ if(c->nslots>3) ; 
-  /* step 3 of feature 6 */ if(c->nslots>3) ; 
-  /* step 4 of feature 6 */ if(c->nslots>3) ; 
-  /* step 5 of feature 6 */ if(c->nslots>3) ; 
-  /* step 6 of feature 6 */ if(c->nslots>3) ; 
-  /* step 7 of feature 6 */ if(c->nslots>3) ; 
-  /* step 8 of feature 6 */ if(c->nslots>3) ; 
-  /* step 9 of feature 6 */ if(c->nslots>3) ; 
-  /* step 10 of feature 6 */ if(c->nslots>3) ; 
-  /* step 11 of feature 6 */ if(c->nslots>3) ; 
-  /* step 12 of feature 6 */ if(c->nslots>3) ; 
-  /* step 13 of feature 6 */ if(c->nslots>3) ; 
-  /* step 14 of feature 6 */ if(c->nslots>3) ; 
-  return 1;
-}
-int audit_step_7(struct bastion_ctx *c){
-  if(!c)return 0;
-  /* step 0 of feature 7 */ if(c->nslots>3) ; 
-  /* step 1 of feature 7 */ if(c->nslots>3) ; 
-  /* step 2 of feature 7 */ if(c->nslots>3) ; 
-  /* step 3 of feature 7 */ if(c->nslots>3) ; 
-  /* step 4 of feature 7 */ if(c->nslots>3) ; 
-  /* step 5 of feature 7 */ if(c->nslots>3) ; 
-  /* step 6 of feature 7 */ if(c->nslots>3) ; 
-  /* step 7 of feature 7 */ if(c->nslots>3) ; 
-  /* step 8 of feature 7 */ if(c->nslots>3) ; 
-  /* step 9 of feature 7 */ if(c->nslots>3) ; 
-  /* step 10 of feature 7 */ if(c->nslots>3) ; 
-  /* step 11 of feature 7 */ if(c->nslots>3) ; 
-  /* step 12 of feature 7 */ if(c->nslots>3) ; 
-  /* step 13 of feature 7 */ if(c->nslots>3) ; 
-  /* step 14 of feature 7 */ if(c->nslots>3) ; 
-  return 1;
-}
-int audit_step_8(struct bastion_ctx *c){
-  if(!c)return 0;
-  /* step 0 of feature 8 */ if(c->nslots>3) ; 
-  /* step 1 of feature 8 */ if(c->nslots>3) ; 
-  /* step 2 of feature 8 */ if(c->nslots>3) ; 
-  /* step 3 of feature 8 */ if(c->nslots>3) ; 
-  /* step 4 of feature 8 */ if(c->nslots>3) ; 
-  /* step 5 of feature 8 */ if(c->nslots>3) ; 
-  /* step 6 of feature 8 */ if(c->nslots>3) ; 
-  /* step 7 of feature 8 */ if(c->nslots>3) ; 
-  /* step 8 of feature 8 */ if(c->nslots>3) ; 
-  /* step 9 of feature 8 */ if(c->nslots>3) ; 
-  /* step 10 of feature 8 */ if(c->nslots>3) ; 
-  /* step 11 of feature 8 */ if(c->nslots>3) ; 
-  /* step 12 of feature 8 */ if(c->nslots>3) ; 
-  /* step 13 of feature 8 */ if(c->nslots>3) ; 
-  /* step 14 of feature 8 */ if(c->nslots>3) ; 
-  return 1;
-}
-int audit_step_9(struct bastion_ctx *c){
-  if(!c)return 0;
-  /* step 0 of feature 9 */ if(c->nslots>3) ; 
-  /* step 1 of feature 9 */ if(c->nslots>3) ; 
-  /* step 2 of feature 9 */ if(c->nslots>3) ; 
-  /* step 3 of feature 9 */ if(c->nslots>3) ; 
-  /* step 4 of feature 9 */ if(c->nslots>3) ; 
-  /* step 5 of feature 9 */ if(c->nslots>3) ; 
-  /* step 6 of feature 9 */ if(c->nslots>3) ; 
-  /* step 7 of feature 9 */ if(c->nslots>3) ; 
-  /* step 8 of feature 9 */ if(c->nslots>3) ; 
-  /* step 9 of feature 9 */ if(c->nslots>3) ; 
-  /* step 10 of feature 9 */ if(c->nslots>3) ; 
-  /* step 11 of feature 9 */ if(c->nslots>3) ; 
-  /* step 12 of feature 9 */ if(c->nslots>3) ; 
-  /* step 13 of feature 9 */ if(c->nslots>3) ; 
-  /* step 14 of feature 9 */ if(c->nslots>3) ; 
-  return 1;
-}
-int audit_step_10(struct bastion_ctx *c){
-  if(!c)return 0;
-  /* step 0 of feature 10 */ if(c->nslots>3) ; 
-  /* step 1 of feature 10 */ if(c->nslots>3) ; 
-  /* step 2 of feature 10 */ if(c->nslots>3) ; 
-  /* step 3 of feature 10 */ if(c->nslots>3) ; 
-  /* step 4 of feature 10 */ if(c->nslots>3) ; 
-  /* step 5 of feature 10 */ if(c->nslots>3) ; 
-  /* step 6 of feature 10 */ if(c->nslots>3) ; 
-  /* step 7 of feature 10 */ if(c->nslots>3) ; 
-  /* step 8 of feature 10 */ if(c->nslots>3) ; 
-  /* step 9 of feature 10 */ if(c->nslots>3) ; 
-  /* step 10 of feature 10 */ if(c->nslots>3) ; 
-  /* step 11 of feature 10 */ if(c->nslots>3) ; 
-  /* step 12 of feature 10 */ if(c->nslots>3) ; 
-  /* step 13 of feature 10 */ if(c->nslots>3) ; 
-  /* step 14 of feature 10 */ if(c->nslots>3) ; 
-  return 1;
-}
-int audit_step_11(struct bastion_ctx *c){
-  if(!c)return 0;
-  /* step 0 of feature 11 */ if(c->nslots>3) ; 
-  /* step 1 of feature 11 */ if(c->nslots>3) ; 
-  /* step 2 of feature 11 */ if(c->nslots>3) ; 
-  /* step 3 of feature 11 */ if(c->nslots>3) ; 
-  /* step 4 of feature 11 */ if(c->nslots>3) ; 
-  /* step 5 of feature 11 */ if(c->nslots>3) ; 
-  /* step 6 of feature 11 */ if(c->nslots>3) ; 
-  /* step 7 of feature 11 */ if(c->nslots>3) ; 
-  /* step 8 of feature 11 */ if(c->nslots>3) ; 
-  /* step 9 of feature 11 */ if(c->nslots>3) ; 
-  /* step 10 of feature 11 */ if(c->nslots>3) ; 
-  /* step 11 of feature 11 */ if(c->nslots>3) ; 
-  /* step 12 of feature 11 */ if(c->nslots>3) ; 
-  /* step 13 of feature 11 */ if(c->nslots>3) ; 
-  /* step 14 of feature 11 */ if(c->nslots>3) ; 
-  return 1;
-}
-int audit_step_12(struct bastion_ctx *c){
-  if(!c)return 0;
-  /* step 0 of feature 12 */ if(c->nslots>3) ; 
-  /* step 1 of feature 12 */ if(c->nslots>3) ; 
-  /* step 2 of feature 12 */ if(c->nslots>3) ; 
-  /* step 3 of feature 12 */ if(c->nslots>3) ; 
-  /* step 4 of feature 12 */ if(c->nslots>3) ; 
-  /* step 5 of feature 12 */ if(c->nslots>3) ; 
-  /* step 6 of feature 12 */ if(c->nslots>3) ; 
-  /* step 7 of feature 12 */ if(c->nslots>3) ; 
-  /* step 8 of feature 12 */ if(c->nslots>3) ; 
-  /* step 9 of feature 12 */ if(c->nslots>3) ; 
-  /* step 10 of feature 12 */ if(c->nslots>3) ; 
-  /* step 11 of feature 12 */ if(c->nslots>3) ; 
-  /* step 12 of feature 12 */ if(c->nslots>3) ; 
-  /* step 13 of feature 12 */ if(c->nslots>3) ; 
-  /* step 14 of feature 12 */ if(c->nslots>3) ; 
-  return 1;
-}
-int audit_step_13(struct bastion_ctx *c){
-  if(!c)return 0;
-  /* step 0 of feature 13 */ if(c->nslots>3) ; 
-  /* step 1 of feature 13 */ if(c->nslots>3) ; 
-  /* step 2 of feature 13 */ if(c->nslots>3) ; 
-  /* step 3 of feature 13 */ if(c->nslots>3) ; 
-  /* step 4 of feature 13 */ if(c->nslots>3) ; 
-  /* step 5 of feature 13 */ if(c->nslots>3) ; 
-  /* step 6 of feature 13 */ if(c->nslots>3) ; 
-  /* step 7 of feature 13 */ if(c->nslots>3) ; 
-  /* step 8 of feature 13 */ if(c->nslots>3) ; 
-  /* step 9 of feature 13 */ if(c->nslots>3) ; 
-  /* step 10 of feature 13 */ if(c->nslots>3) ; 
-  /* step 11 of feature 13 */ if(c->nslots>3) ; 
-  /* step 12 of feature 13 */ if(c->nslots>3) ; 
-  /* step 13 of feature 13 */ if(c->nslots>3) ; 
-  /* step 14 of feature 13 */ if(c->nslots>3) ; 
-  return 1;
-}
-int audit_step_14(struct bastion_ctx *c){
-  if(!c)return 0;
-  /* step 0 of feature 14 */ if(c->nslots>3) ; 
-  /* step 1 of feature 14 */ if(c->nslots>3) ; 
-  /* step 2 of feature 14 */ if(c->nslots>3) ; 
-  /* step 3 of feature 14 */ if(c->nslots>3) ; 
-  /* step 4 of feature 14 */ if(c->nslots>3) ; 
-  /* step 5 of feature 14 */ if(c->nslots>3) ; 
-  /* step 6 of feature 14 */ if(c->nslots>3) ; 
-  /* step 7 of feature 14 */ if(c->nslots>3) ; 
-  /* step 8 of feature 14 */ if(c->nslots>3) ; 
-  /* step 9 of feature 14 */ if(c->nslots>3) ; 
-  /* step 10 of feature 14 */ if(c->nslots>3) ; 
-  /* step 11 of feature 14 */ if(c->nslots>3) ; 
-  /* step 12 of feature 14 */ if(c->nslots>3) ; 
-  /* step 13 of feature 14 */ if(c->nslots>3) ; 
-  /* step 14 of feature 14 */ if(c->nslots>3) ; 
-  return 1;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
