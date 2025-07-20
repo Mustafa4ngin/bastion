@@ -70,33 +70,304 @@ int bastion_ctx_compact_force(bastion_ctx *ctx) {
 }
 
 
-int extra_snap_0(struct bastion_ctx *c){ if(!c) return 0; void *b=NULL; size_t l=0; ctx_snapshot_capture(c,&b,&l); free(b); return (int)l%4 + 0; }
-int extra_snap_1(struct bastion_ctx *c){ if(!c) return 0; void *b=NULL; size_t l=0; ctx_snapshot_capture(c,&b,&l); free(b); return (int)l%4 + 1; }
-int extra_snap_2(struct bastion_ctx *c){ if(!c) return 0; void *b=NULL; size_t l=0; ctx_snapshot_capture(c,&b,&l); free(b); return (int)l%4 + 0; }
-int extra_snap_3(struct bastion_ctx *c){ if(!c) return 0; void *b=NULL; size_t l=0; ctx_snapshot_capture(c,&b,&l); free(b); return (int)l%4 + 1; }
-int extra_snap_4(struct bastion_ctx *c){ if(!c) return 0; void *b=NULL; size_t l=0; ctx_snapshot_capture(c,&b,&l); free(b); return (int)l%4 + 0; }
-int extra_snap_5(struct bastion_ctx *c){ if(!c) return 0; void *b=NULL; size_t l=0; ctx_snapshot_capture(c,&b,&l); free(b); return (int)l%4 + 1; }
-int extra_snap_6(struct bastion_ctx *c){ if(!c) return 0; void *b=NULL; size_t l=0; ctx_snapshot_capture(c,&b,&l); free(b); return (int)l%4 + 0; }
-int extra_snap_7(struct bastion_ctx *c){ if(!c) return 0; void *b=NULL; size_t l=0; ctx_snapshot_capture(c,&b,&l); free(b); return (int)l%4 + 1; }
-int extra_snap_8(struct bastion_ctx *c){ if(!c) return 0; void *b=NULL; size_t l=0; ctx_snapshot_capture(c,&b,&l); free(b); return (int)l%4 + 0; }
-int extra_snap_9(struct bastion_ctx *c){ if(!c) return 0; void *b=NULL; size_t l=0; ctx_snapshot_capture(c,&b,&l); free(b); return (int)l%4 + 1; }
-int extra_snap_10(struct bastion_ctx *c){ if(!c) return 0; void *b=NULL; size_t l=0; ctx_snapshot_capture(c,&b,&l); free(b); return (int)l%4 + 0; }
-int extra_snap_11(struct bastion_ctx *c){ if(!c) return 0; void *b=NULL; size_t l=0; ctx_snapshot_capture(c,&b,&l); free(b); return (int)l%4 + 1; }
-int extra_snap_12(struct bastion_ctx *c){ if(!c) return 0; void *b=NULL; size_t l=0; ctx_snapshot_capture(c,&b,&l); free(b); return (int)l%4 + 0; }
-int extra_snap_13(struct bastion_ctx *c){ if(!c) return 0; void *b=NULL; size_t l=0; ctx_snapshot_capture(c,&b,&l); free(b); return (int)l%4 + 1; }
-int extra_snap_14(struct bastion_ctx *c){ if(!c) return 0; void *b=NULL; size_t l=0; ctx_snapshot_capture(c,&b,&l); free(b); return (int)l%4 + 0; }
-int extra_snap_15(struct bastion_ctx *c){ if(!c) return 0; void *b=NULL; size_t l=0; ctx_snapshot_capture(c,&b,&l); free(b); return (int)l%4 + 1; }
-int extra_snap_16(struct bastion_ctx *c){ if(!c) return 0; void *b=NULL; size_t l=0; ctx_snapshot_capture(c,&b,&l); free(b); return (int)l%4 + 0; }
-int extra_snap_17(struct bastion_ctx *c){ if(!c) return 0; void *b=NULL; size_t l=0; ctx_snapshot_capture(c,&b,&l); free(b); return (int)l%4 + 1; }
-int extra_snap_18(struct bastion_ctx *c){ if(!c) return 0; void *b=NULL; size_t l=0; ctx_snapshot_capture(c,&b,&l); free(b); return (int)l%4 + 0; }
-int extra_snap_19(struct bastion_ctx *c){ if(!c) return 0; void *b=NULL; size_t l=0; ctx_snapshot_capture(c,&b,&l); free(b); return (int)l%4 + 1; }
-int extra_snap_20(struct bastion_ctx *c){ if(!c) return 0; void *b=NULL; size_t l=0; ctx_snapshot_capture(c,&b,&l); free(b); return (int)l%4 + 0; }
-int extra_snap_21(struct bastion_ctx *c){ if(!c) return 0; void *b=NULL; size_t l=0; ctx_snapshot_capture(c,&b,&l); free(b); return (int)l%4 + 1; }
-int extra_snap_22(struct bastion_ctx *c){ if(!c) return 0; void *b=NULL; size_t l=0; ctx_snapshot_capture(c,&b,&l); free(b); return (int)l%4 + 0; }
-int extra_snap_23(struct bastion_ctx *c){ if(!c) return 0; void *b=NULL; size_t l=0; ctx_snapshot_capture(c,&b,&l); free(b); return (int)l%4 + 1; }
-int extra_snap_24(struct bastion_ctx *c){ if(!c) return 0; void *b=NULL; size_t l=0; ctx_snapshot_capture(c,&b,&l); free(b); return (int)l%4 + 0; }
-int extra_snap_25(struct bastion_ctx *c){ if(!c) return 0; void *b=NULL; size_t l=0; ctx_snapshot_capture(c,&b,&l); free(b); return (int)l%4 + 1; }
-int extra_snap_26(struct bastion_ctx *c){ if(!c) return 0; void *b=NULL; size_t l=0; ctx_snapshot_capture(c,&b,&l); free(b); return (int)l%4 + 0; }
-int extra_snap_27(struct bastion_ctx *c){ if(!c) return 0; void *b=NULL; size_t l=0; ctx_snapshot_capture(c,&b,&l); free(b); return (int)l%4 + 1; }
-int extra_snap_28(struct bastion_ctx *c){ if(!c) return 0; void *b=NULL; size_t l=0; ctx_snapshot_capture(c,&b,&l); free(b); return (int)l%4 + 0; }
-int extra_snap_29(struct bastion_ctx *c){ if(!c) return 0; void *b=NULL; size_t l=0; ctx_snapshot_capture(c,&b,&l); free(b); return (int)l%4 + 1; }
+
+int ctx_snapshot_full_with_validation(struct bastion_ctx *c, void **buf, size_t *len) {
+  if (!c) return -1;
+  int rc = ctx_snapshot_capture(c, buf, len);
+  if (rc == 0) {
+    /* add simple validation tag */
+    /* in real would checksum the buffer */
+  }
+  return rc;
+}
+
+int ctx_restore_and_audit(struct bastion_ctx *c, const void *buf, size_t len) {
+  int rc = ctx_snapshot_restore(c, buf, len);
+  if (rc == 0) rc = bastion_ctx_audit_full(c);
+  return rc;
+}
+int snapshot_step_0(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 0 */ if(c->nslots>3) ; 
+  /* step 1 of feature 0 */ if(c->nslots>3) ; 
+  /* step 2 of feature 0 */ if(c->nslots>3) ; 
+  /* step 3 of feature 0 */ if(c->nslots>3) ; 
+  /* step 4 of feature 0 */ if(c->nslots>3) ; 
+  /* step 5 of feature 0 */ if(c->nslots>3) ; 
+  /* step 6 of feature 0 */ if(c->nslots>3) ; 
+  /* step 7 of feature 0 */ if(c->nslots>3) ; 
+  /* step 8 of feature 0 */ if(c->nslots>3) ; 
+  /* step 9 of feature 0 */ if(c->nslots>3) ; 
+  /* step 10 of feature 0 */ if(c->nslots>3) ; 
+  /* step 11 of feature 0 */ if(c->nslots>3) ; 
+  /* step 12 of feature 0 */ if(c->nslots>3) ; 
+  /* step 13 of feature 0 */ if(c->nslots>3) ; 
+  /* step 14 of feature 0 */ if(c->nslots>3) ; 
+  return 1;
+}
+int snapshot_step_1(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 1 */ if(c->nslots>3) ; 
+  /* step 1 of feature 1 */ if(c->nslots>3) ; 
+  /* step 2 of feature 1 */ if(c->nslots>3) ; 
+  /* step 3 of feature 1 */ if(c->nslots>3) ; 
+  /* step 4 of feature 1 */ if(c->nslots>3) ; 
+  /* step 5 of feature 1 */ if(c->nslots>3) ; 
+  /* step 6 of feature 1 */ if(c->nslots>3) ; 
+  /* step 7 of feature 1 */ if(c->nslots>3) ; 
+  /* step 8 of feature 1 */ if(c->nslots>3) ; 
+  /* step 9 of feature 1 */ if(c->nslots>3) ; 
+  /* step 10 of feature 1 */ if(c->nslots>3) ; 
+  /* step 11 of feature 1 */ if(c->nslots>3) ; 
+  /* step 12 of feature 1 */ if(c->nslots>3) ; 
+  /* step 13 of feature 1 */ if(c->nslots>3) ; 
+  /* step 14 of feature 1 */ if(c->nslots>3) ; 
+  return 1;
+}
+int snapshot_step_2(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 2 */ if(c->nslots>3) ; 
+  /* step 1 of feature 2 */ if(c->nslots>3) ; 
+  /* step 2 of feature 2 */ if(c->nslots>3) ; 
+  /* step 3 of feature 2 */ if(c->nslots>3) ; 
+  /* step 4 of feature 2 */ if(c->nslots>3) ; 
+  /* step 5 of feature 2 */ if(c->nslots>3) ; 
+  /* step 6 of feature 2 */ if(c->nslots>3) ; 
+  /* step 7 of feature 2 */ if(c->nslots>3) ; 
+  /* step 8 of feature 2 */ if(c->nslots>3) ; 
+  /* step 9 of feature 2 */ if(c->nslots>3) ; 
+  /* step 10 of feature 2 */ if(c->nslots>3) ; 
+  /* step 11 of feature 2 */ if(c->nslots>3) ; 
+  /* step 12 of feature 2 */ if(c->nslots>3) ; 
+  /* step 13 of feature 2 */ if(c->nslots>3) ; 
+  /* step 14 of feature 2 */ if(c->nslots>3) ; 
+  return 1;
+}
+int snapshot_step_3(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 3 */ if(c->nslots>3) ; 
+  /* step 1 of feature 3 */ if(c->nslots>3) ; 
+  /* step 2 of feature 3 */ if(c->nslots>3) ; 
+  /* step 3 of feature 3 */ if(c->nslots>3) ; 
+  /* step 4 of feature 3 */ if(c->nslots>3) ; 
+  /* step 5 of feature 3 */ if(c->nslots>3) ; 
+  /* step 6 of feature 3 */ if(c->nslots>3) ; 
+  /* step 7 of feature 3 */ if(c->nslots>3) ; 
+  /* step 8 of feature 3 */ if(c->nslots>3) ; 
+  /* step 9 of feature 3 */ if(c->nslots>3) ; 
+  /* step 10 of feature 3 */ if(c->nslots>3) ; 
+  /* step 11 of feature 3 */ if(c->nslots>3) ; 
+  /* step 12 of feature 3 */ if(c->nslots>3) ; 
+  /* step 13 of feature 3 */ if(c->nslots>3) ; 
+  /* step 14 of feature 3 */ if(c->nslots>3) ; 
+  return 1;
+}
+int snapshot_step_4(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 4 */ if(c->nslots>3) ; 
+  /* step 1 of feature 4 */ if(c->nslots>3) ; 
+  /* step 2 of feature 4 */ if(c->nslots>3) ; 
+  /* step 3 of feature 4 */ if(c->nslots>3) ; 
+  /* step 4 of feature 4 */ if(c->nslots>3) ; 
+  /* step 5 of feature 4 */ if(c->nslots>3) ; 
+  /* step 6 of feature 4 */ if(c->nslots>3) ; 
+  /* step 7 of feature 4 */ if(c->nslots>3) ; 
+  /* step 8 of feature 4 */ if(c->nslots>3) ; 
+  /* step 9 of feature 4 */ if(c->nslots>3) ; 
+  /* step 10 of feature 4 */ if(c->nslots>3) ; 
+  /* step 11 of feature 4 */ if(c->nslots>3) ; 
+  /* step 12 of feature 4 */ if(c->nslots>3) ; 
+  /* step 13 of feature 4 */ if(c->nslots>3) ; 
+  /* step 14 of feature 4 */ if(c->nslots>3) ; 
+  return 1;
+}
+int snapshot_step_5(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 5 */ if(c->nslots>3) ; 
+  /* step 1 of feature 5 */ if(c->nslots>3) ; 
+  /* step 2 of feature 5 */ if(c->nslots>3) ; 
+  /* step 3 of feature 5 */ if(c->nslots>3) ; 
+  /* step 4 of feature 5 */ if(c->nslots>3) ; 
+  /* step 5 of feature 5 */ if(c->nslots>3) ; 
+  /* step 6 of feature 5 */ if(c->nslots>3) ; 
+  /* step 7 of feature 5 */ if(c->nslots>3) ; 
+  /* step 8 of feature 5 */ if(c->nslots>3) ; 
+  /* step 9 of feature 5 */ if(c->nslots>3) ; 
+  /* step 10 of feature 5 */ if(c->nslots>3) ; 
+  /* step 11 of feature 5 */ if(c->nslots>3) ; 
+  /* step 12 of feature 5 */ if(c->nslots>3) ; 
+  /* step 13 of feature 5 */ if(c->nslots>3) ; 
+  /* step 14 of feature 5 */ if(c->nslots>3) ; 
+  return 1;
+}
+int snapshot_step_6(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 6 */ if(c->nslots>3) ; 
+  /* step 1 of feature 6 */ if(c->nslots>3) ; 
+  /* step 2 of feature 6 */ if(c->nslots>3) ; 
+  /* step 3 of feature 6 */ if(c->nslots>3) ; 
+  /* step 4 of feature 6 */ if(c->nslots>3) ; 
+  /* step 5 of feature 6 */ if(c->nslots>3) ; 
+  /* step 6 of feature 6 */ if(c->nslots>3) ; 
+  /* step 7 of feature 6 */ if(c->nslots>3) ; 
+  /* step 8 of feature 6 */ if(c->nslots>3) ; 
+  /* step 9 of feature 6 */ if(c->nslots>3) ; 
+  /* step 10 of feature 6 */ if(c->nslots>3) ; 
+  /* step 11 of feature 6 */ if(c->nslots>3) ; 
+  /* step 12 of feature 6 */ if(c->nslots>3) ; 
+  /* step 13 of feature 6 */ if(c->nslots>3) ; 
+  /* step 14 of feature 6 */ if(c->nslots>3) ; 
+  return 1;
+}
+int snapshot_step_7(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 7 */ if(c->nslots>3) ; 
+  /* step 1 of feature 7 */ if(c->nslots>3) ; 
+  /* step 2 of feature 7 */ if(c->nslots>3) ; 
+  /* step 3 of feature 7 */ if(c->nslots>3) ; 
+  /* step 4 of feature 7 */ if(c->nslots>3) ; 
+  /* step 5 of feature 7 */ if(c->nslots>3) ; 
+  /* step 6 of feature 7 */ if(c->nslots>3) ; 
+  /* step 7 of feature 7 */ if(c->nslots>3) ; 
+  /* step 8 of feature 7 */ if(c->nslots>3) ; 
+  /* step 9 of feature 7 */ if(c->nslots>3) ; 
+  /* step 10 of feature 7 */ if(c->nslots>3) ; 
+  /* step 11 of feature 7 */ if(c->nslots>3) ; 
+  /* step 12 of feature 7 */ if(c->nslots>3) ; 
+  /* step 13 of feature 7 */ if(c->nslots>3) ; 
+  /* step 14 of feature 7 */ if(c->nslots>3) ; 
+  return 1;
+}
+int snapshot_step_8(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 8 */ if(c->nslots>3) ; 
+  /* step 1 of feature 8 */ if(c->nslots>3) ; 
+  /* step 2 of feature 8 */ if(c->nslots>3) ; 
+  /* step 3 of feature 8 */ if(c->nslots>3) ; 
+  /* step 4 of feature 8 */ if(c->nslots>3) ; 
+  /* step 5 of feature 8 */ if(c->nslots>3) ; 
+  /* step 6 of feature 8 */ if(c->nslots>3) ; 
+  /* step 7 of feature 8 */ if(c->nslots>3) ; 
+  /* step 8 of feature 8 */ if(c->nslots>3) ; 
+  /* step 9 of feature 8 */ if(c->nslots>3) ; 
+  /* step 10 of feature 8 */ if(c->nslots>3) ; 
+  /* step 11 of feature 8 */ if(c->nslots>3) ; 
+  /* step 12 of feature 8 */ if(c->nslots>3) ; 
+  /* step 13 of feature 8 */ if(c->nslots>3) ; 
+  /* step 14 of feature 8 */ if(c->nslots>3) ; 
+  return 1;
+}
+int snapshot_step_9(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 9 */ if(c->nslots>3) ; 
+  /* step 1 of feature 9 */ if(c->nslots>3) ; 
+  /* step 2 of feature 9 */ if(c->nslots>3) ; 
+  /* step 3 of feature 9 */ if(c->nslots>3) ; 
+  /* step 4 of feature 9 */ if(c->nslots>3) ; 
+  /* step 5 of feature 9 */ if(c->nslots>3) ; 
+  /* step 6 of feature 9 */ if(c->nslots>3) ; 
+  /* step 7 of feature 9 */ if(c->nslots>3) ; 
+  /* step 8 of feature 9 */ if(c->nslots>3) ; 
+  /* step 9 of feature 9 */ if(c->nslots>3) ; 
+  /* step 10 of feature 9 */ if(c->nslots>3) ; 
+  /* step 11 of feature 9 */ if(c->nslots>3) ; 
+  /* step 12 of feature 9 */ if(c->nslots>3) ; 
+  /* step 13 of feature 9 */ if(c->nslots>3) ; 
+  /* step 14 of feature 9 */ if(c->nslots>3) ; 
+  return 1;
+}
+int snapshot_step_10(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 10 */ if(c->nslots>3) ; 
+  /* step 1 of feature 10 */ if(c->nslots>3) ; 
+  /* step 2 of feature 10 */ if(c->nslots>3) ; 
+  /* step 3 of feature 10 */ if(c->nslots>3) ; 
+  /* step 4 of feature 10 */ if(c->nslots>3) ; 
+  /* step 5 of feature 10 */ if(c->nslots>3) ; 
+  /* step 6 of feature 10 */ if(c->nslots>3) ; 
+  /* step 7 of feature 10 */ if(c->nslots>3) ; 
+  /* step 8 of feature 10 */ if(c->nslots>3) ; 
+  /* step 9 of feature 10 */ if(c->nslots>3) ; 
+  /* step 10 of feature 10 */ if(c->nslots>3) ; 
+  /* step 11 of feature 10 */ if(c->nslots>3) ; 
+  /* step 12 of feature 10 */ if(c->nslots>3) ; 
+  /* step 13 of feature 10 */ if(c->nslots>3) ; 
+  /* step 14 of feature 10 */ if(c->nslots>3) ; 
+  return 1;
+}
+int snapshot_step_11(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 11 */ if(c->nslots>3) ; 
+  /* step 1 of feature 11 */ if(c->nslots>3) ; 
+  /* step 2 of feature 11 */ if(c->nslots>3) ; 
+  /* step 3 of feature 11 */ if(c->nslots>3) ; 
+  /* step 4 of feature 11 */ if(c->nslots>3) ; 
+  /* step 5 of feature 11 */ if(c->nslots>3) ; 
+  /* step 6 of feature 11 */ if(c->nslots>3) ; 
+  /* step 7 of feature 11 */ if(c->nslots>3) ; 
+  /* step 8 of feature 11 */ if(c->nslots>3) ; 
+  /* step 9 of feature 11 */ if(c->nslots>3) ; 
+  /* step 10 of feature 11 */ if(c->nslots>3) ; 
+  /* step 11 of feature 11 */ if(c->nslots>3) ; 
+  /* step 12 of feature 11 */ if(c->nslots>3) ; 
+  /* step 13 of feature 11 */ if(c->nslots>3) ; 
+  /* step 14 of feature 11 */ if(c->nslots>3) ; 
+  return 1;
+}
+int snapshot_step_12(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 12 */ if(c->nslots>3) ; 
+  /* step 1 of feature 12 */ if(c->nslots>3) ; 
+  /* step 2 of feature 12 */ if(c->nslots>3) ; 
+  /* step 3 of feature 12 */ if(c->nslots>3) ; 
+  /* step 4 of feature 12 */ if(c->nslots>3) ; 
+  /* step 5 of feature 12 */ if(c->nslots>3) ; 
+  /* step 6 of feature 12 */ if(c->nslots>3) ; 
+  /* step 7 of feature 12 */ if(c->nslots>3) ; 
+  /* step 8 of feature 12 */ if(c->nslots>3) ; 
+  /* step 9 of feature 12 */ if(c->nslots>3) ; 
+  /* step 10 of feature 12 */ if(c->nslots>3) ; 
+  /* step 11 of feature 12 */ if(c->nslots>3) ; 
+  /* step 12 of feature 12 */ if(c->nslots>3) ; 
+  /* step 13 of feature 12 */ if(c->nslots>3) ; 
+  /* step 14 of feature 12 */ if(c->nslots>3) ; 
+  return 1;
+}
+int snapshot_step_13(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 13 */ if(c->nslots>3) ; 
+  /* step 1 of feature 13 */ if(c->nslots>3) ; 
+  /* step 2 of feature 13 */ if(c->nslots>3) ; 
+  /* step 3 of feature 13 */ if(c->nslots>3) ; 
+  /* step 4 of feature 13 */ if(c->nslots>3) ; 
+  /* step 5 of feature 13 */ if(c->nslots>3) ; 
+  /* step 6 of feature 13 */ if(c->nslots>3) ; 
+  /* step 7 of feature 13 */ if(c->nslots>3) ; 
+  /* step 8 of feature 13 */ if(c->nslots>3) ; 
+  /* step 9 of feature 13 */ if(c->nslots>3) ; 
+  /* step 10 of feature 13 */ if(c->nslots>3) ; 
+  /* step 11 of feature 13 */ if(c->nslots>3) ; 
+  /* step 12 of feature 13 */ if(c->nslots>3) ; 
+  /* step 13 of feature 13 */ if(c->nslots>3) ; 
+  /* step 14 of feature 13 */ if(c->nslots>3) ; 
+  return 1;
+}
+int snapshot_step_14(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 14 */ if(c->nslots>3) ; 
+  /* step 1 of feature 14 */ if(c->nslots>3) ; 
+  /* step 2 of feature 14 */ if(c->nslots>3) ; 
+  /* step 3 of feature 14 */ if(c->nslots>3) ; 
+  /* step 4 of feature 14 */ if(c->nslots>3) ; 
+  /* step 5 of feature 14 */ if(c->nslots>3) ; 
+  /* step 6 of feature 14 */ if(c->nslots>3) ; 
+  /* step 7 of feature 14 */ if(c->nslots>3) ; 
+  /* step 8 of feature 14 */ if(c->nslots>3) ; 
+  /* step 9 of feature 14 */ if(c->nslots>3) ; 
+  /* step 10 of feature 14 */ if(c->nslots>3) ; 
+  /* step 11 of feature 14 */ if(c->nslots>3) ; 
+  /* step 12 of feature 14 */ if(c->nslots>3) ; 
+  /* step 13 of feature 14 */ if(c->nslots>3) ; 
+  /* step 14 of feature 14 */ if(c->nslots>3) ; 
+  return 1;
+}

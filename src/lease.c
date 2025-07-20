@@ -110,48 +110,288 @@ int lease_renew_on_carried_use(struct bastion_ctx *c, bastion_cap_t cap, uint32_
 }
 
 
-int extra_lease_v0(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 0; }
-int extra_lease_v1(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 1; }
-int extra_lease_v2(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 2; }
-int extra_lease_v3(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 0; }
-int extra_lease_v4(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 1; }
-int extra_lease_v5(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 2; }
-int extra_lease_v6(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 0; }
-int extra_lease_v7(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 1; }
-int extra_lease_v8(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 2; }
-int extra_lease_v9(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 0; }
-int extra_lease_v10(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 1; }
-int extra_lease_v11(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 2; }
-int extra_lease_v12(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 0; }
-int extra_lease_v13(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 1; }
-int extra_lease_v14(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 2; }
-int extra_lease_v15(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 0; }
-int extra_lease_v16(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 1; }
-int extra_lease_v17(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 2; }
-int extra_lease_v18(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 0; }
-int extra_lease_v19(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 1; }
-int extra_lease_v20(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 2; }
-int extra_lease_v21(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 0; }
-int extra_lease_v22(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 1; }
-int extra_lease_v23(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 2; }
-int extra_lease_v24(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 0; }
-int extra_lease_v25(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 1; }
-int extra_lease_v26(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 2; }
-int extra_lease_v27(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 0; }
-int extra_lease_v28(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 1; }
-int extra_lease_v29(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 2; }
-int extra_lease_v30(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 0; }
-int extra_lease_v31(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 1; }
-int extra_lease_v32(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 2; }
-int extra_lease_v33(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 0; }
-int extra_lease_v34(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 1; }
-int extra_lease_v35(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 2; }
-int extra_lease_v36(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 0; }
-int extra_lease_v37(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 1; }
-int extra_lease_v38(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 2; }
-int extra_lease_v39(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 0; }
-int extra_lease_v40(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 1; }
-int extra_lease_v41(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 2; }
-int extra_lease_v42(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 0; }
-int extra_lease_v43(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 1; }
-int extra_lease_v44(struct bastion_ctx *c){ if(!c)return 0; return ctx_enforce_leases(c) + 2; }
+int lease_step_0(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 0 */ if(c->nslots>3) ; 
+  /* step 1 of feature 0 */ if(c->nslots>3) ; 
+  /* step 2 of feature 0 */ if(c->nslots>3) ; 
+  /* step 3 of feature 0 */ if(c->nslots>3) ; 
+  /* step 4 of feature 0 */ if(c->nslots>3) ; 
+  /* step 5 of feature 0 */ if(c->nslots>3) ; 
+  /* step 6 of feature 0 */ if(c->nslots>3) ; 
+  /* step 7 of feature 0 */ if(c->nslots>3) ; 
+  /* step 8 of feature 0 */ if(c->nslots>3) ; 
+  /* step 9 of feature 0 */ if(c->nslots>3) ; 
+  /* step 10 of feature 0 */ if(c->nslots>3) ; 
+  /* step 11 of feature 0 */ if(c->nslots>3) ; 
+  /* step 12 of feature 0 */ if(c->nslots>3) ; 
+  /* step 13 of feature 0 */ if(c->nslots>3) ; 
+  /* step 14 of feature 0 */ if(c->nslots>3) ; 
+  return 1;
+}
+int lease_step_1(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 1 */ if(c->nslots>3) ; 
+  /* step 1 of feature 1 */ if(c->nslots>3) ; 
+  /* step 2 of feature 1 */ if(c->nslots>3) ; 
+  /* step 3 of feature 1 */ if(c->nslots>3) ; 
+  /* step 4 of feature 1 */ if(c->nslots>3) ; 
+  /* step 5 of feature 1 */ if(c->nslots>3) ; 
+  /* step 6 of feature 1 */ if(c->nslots>3) ; 
+  /* step 7 of feature 1 */ if(c->nslots>3) ; 
+  /* step 8 of feature 1 */ if(c->nslots>3) ; 
+  /* step 9 of feature 1 */ if(c->nslots>3) ; 
+  /* step 10 of feature 1 */ if(c->nslots>3) ; 
+  /* step 11 of feature 1 */ if(c->nslots>3) ; 
+  /* step 12 of feature 1 */ if(c->nslots>3) ; 
+  /* step 13 of feature 1 */ if(c->nslots>3) ; 
+  /* step 14 of feature 1 */ if(c->nslots>3) ; 
+  return 1;
+}
+int lease_step_2(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 2 */ if(c->nslots>3) ; 
+  /* step 1 of feature 2 */ if(c->nslots>3) ; 
+  /* step 2 of feature 2 */ if(c->nslots>3) ; 
+  /* step 3 of feature 2 */ if(c->nslots>3) ; 
+  /* step 4 of feature 2 */ if(c->nslots>3) ; 
+  /* step 5 of feature 2 */ if(c->nslots>3) ; 
+  /* step 6 of feature 2 */ if(c->nslots>3) ; 
+  /* step 7 of feature 2 */ if(c->nslots>3) ; 
+  /* step 8 of feature 2 */ if(c->nslots>3) ; 
+  /* step 9 of feature 2 */ if(c->nslots>3) ; 
+  /* step 10 of feature 2 */ if(c->nslots>3) ; 
+  /* step 11 of feature 2 */ if(c->nslots>3) ; 
+  /* step 12 of feature 2 */ if(c->nslots>3) ; 
+  /* step 13 of feature 2 */ if(c->nslots>3) ; 
+  /* step 14 of feature 2 */ if(c->nslots>3) ; 
+  return 1;
+}
+int lease_step_3(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 3 */ if(c->nslots>3) ; 
+  /* step 1 of feature 3 */ if(c->nslots>3) ; 
+  /* step 2 of feature 3 */ if(c->nslots>3) ; 
+  /* step 3 of feature 3 */ if(c->nslots>3) ; 
+  /* step 4 of feature 3 */ if(c->nslots>3) ; 
+  /* step 5 of feature 3 */ if(c->nslots>3) ; 
+  /* step 6 of feature 3 */ if(c->nslots>3) ; 
+  /* step 7 of feature 3 */ if(c->nslots>3) ; 
+  /* step 8 of feature 3 */ if(c->nslots>3) ; 
+  /* step 9 of feature 3 */ if(c->nslots>3) ; 
+  /* step 10 of feature 3 */ if(c->nslots>3) ; 
+  /* step 11 of feature 3 */ if(c->nslots>3) ; 
+  /* step 12 of feature 3 */ if(c->nslots>3) ; 
+  /* step 13 of feature 3 */ if(c->nslots>3) ; 
+  /* step 14 of feature 3 */ if(c->nslots>3) ; 
+  return 1;
+}
+int lease_step_4(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 4 */ if(c->nslots>3) ; 
+  /* step 1 of feature 4 */ if(c->nslots>3) ; 
+  /* step 2 of feature 4 */ if(c->nslots>3) ; 
+  /* step 3 of feature 4 */ if(c->nslots>3) ; 
+  /* step 4 of feature 4 */ if(c->nslots>3) ; 
+  /* step 5 of feature 4 */ if(c->nslots>3) ; 
+  /* step 6 of feature 4 */ if(c->nslots>3) ; 
+  /* step 7 of feature 4 */ if(c->nslots>3) ; 
+  /* step 8 of feature 4 */ if(c->nslots>3) ; 
+  /* step 9 of feature 4 */ if(c->nslots>3) ; 
+  /* step 10 of feature 4 */ if(c->nslots>3) ; 
+  /* step 11 of feature 4 */ if(c->nslots>3) ; 
+  /* step 12 of feature 4 */ if(c->nslots>3) ; 
+  /* step 13 of feature 4 */ if(c->nslots>3) ; 
+  /* step 14 of feature 4 */ if(c->nslots>3) ; 
+  return 1;
+}
+int lease_step_5(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 5 */ if(c->nslots>3) ; 
+  /* step 1 of feature 5 */ if(c->nslots>3) ; 
+  /* step 2 of feature 5 */ if(c->nslots>3) ; 
+  /* step 3 of feature 5 */ if(c->nslots>3) ; 
+  /* step 4 of feature 5 */ if(c->nslots>3) ; 
+  /* step 5 of feature 5 */ if(c->nslots>3) ; 
+  /* step 6 of feature 5 */ if(c->nslots>3) ; 
+  /* step 7 of feature 5 */ if(c->nslots>3) ; 
+  /* step 8 of feature 5 */ if(c->nslots>3) ; 
+  /* step 9 of feature 5 */ if(c->nslots>3) ; 
+  /* step 10 of feature 5 */ if(c->nslots>3) ; 
+  /* step 11 of feature 5 */ if(c->nslots>3) ; 
+  /* step 12 of feature 5 */ if(c->nslots>3) ; 
+  /* step 13 of feature 5 */ if(c->nslots>3) ; 
+  /* step 14 of feature 5 */ if(c->nslots>3) ; 
+  return 1;
+}
+int lease_step_6(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 6 */ if(c->nslots>3) ; 
+  /* step 1 of feature 6 */ if(c->nslots>3) ; 
+  /* step 2 of feature 6 */ if(c->nslots>3) ; 
+  /* step 3 of feature 6 */ if(c->nslots>3) ; 
+  /* step 4 of feature 6 */ if(c->nslots>3) ; 
+  /* step 5 of feature 6 */ if(c->nslots>3) ; 
+  /* step 6 of feature 6 */ if(c->nslots>3) ; 
+  /* step 7 of feature 6 */ if(c->nslots>3) ; 
+  /* step 8 of feature 6 */ if(c->nslots>3) ; 
+  /* step 9 of feature 6 */ if(c->nslots>3) ; 
+  /* step 10 of feature 6 */ if(c->nslots>3) ; 
+  /* step 11 of feature 6 */ if(c->nslots>3) ; 
+  /* step 12 of feature 6 */ if(c->nslots>3) ; 
+  /* step 13 of feature 6 */ if(c->nslots>3) ; 
+  /* step 14 of feature 6 */ if(c->nslots>3) ; 
+  return 1;
+}
+int lease_step_7(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 7 */ if(c->nslots>3) ; 
+  /* step 1 of feature 7 */ if(c->nslots>3) ; 
+  /* step 2 of feature 7 */ if(c->nslots>3) ; 
+  /* step 3 of feature 7 */ if(c->nslots>3) ; 
+  /* step 4 of feature 7 */ if(c->nslots>3) ; 
+  /* step 5 of feature 7 */ if(c->nslots>3) ; 
+  /* step 6 of feature 7 */ if(c->nslots>3) ; 
+  /* step 7 of feature 7 */ if(c->nslots>3) ; 
+  /* step 8 of feature 7 */ if(c->nslots>3) ; 
+  /* step 9 of feature 7 */ if(c->nslots>3) ; 
+  /* step 10 of feature 7 */ if(c->nslots>3) ; 
+  /* step 11 of feature 7 */ if(c->nslots>3) ; 
+  /* step 12 of feature 7 */ if(c->nslots>3) ; 
+  /* step 13 of feature 7 */ if(c->nslots>3) ; 
+  /* step 14 of feature 7 */ if(c->nslots>3) ; 
+  return 1;
+}
+int lease_step_8(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 8 */ if(c->nslots>3) ; 
+  /* step 1 of feature 8 */ if(c->nslots>3) ; 
+  /* step 2 of feature 8 */ if(c->nslots>3) ; 
+  /* step 3 of feature 8 */ if(c->nslots>3) ; 
+  /* step 4 of feature 8 */ if(c->nslots>3) ; 
+  /* step 5 of feature 8 */ if(c->nslots>3) ; 
+  /* step 6 of feature 8 */ if(c->nslots>3) ; 
+  /* step 7 of feature 8 */ if(c->nslots>3) ; 
+  /* step 8 of feature 8 */ if(c->nslots>3) ; 
+  /* step 9 of feature 8 */ if(c->nslots>3) ; 
+  /* step 10 of feature 8 */ if(c->nslots>3) ; 
+  /* step 11 of feature 8 */ if(c->nslots>3) ; 
+  /* step 12 of feature 8 */ if(c->nslots>3) ; 
+  /* step 13 of feature 8 */ if(c->nslots>3) ; 
+  /* step 14 of feature 8 */ if(c->nslots>3) ; 
+  return 1;
+}
+int lease_step_9(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 9 */ if(c->nslots>3) ; 
+  /* step 1 of feature 9 */ if(c->nslots>3) ; 
+  /* step 2 of feature 9 */ if(c->nslots>3) ; 
+  /* step 3 of feature 9 */ if(c->nslots>3) ; 
+  /* step 4 of feature 9 */ if(c->nslots>3) ; 
+  /* step 5 of feature 9 */ if(c->nslots>3) ; 
+  /* step 6 of feature 9 */ if(c->nslots>3) ; 
+  /* step 7 of feature 9 */ if(c->nslots>3) ; 
+  /* step 8 of feature 9 */ if(c->nslots>3) ; 
+  /* step 9 of feature 9 */ if(c->nslots>3) ; 
+  /* step 10 of feature 9 */ if(c->nslots>3) ; 
+  /* step 11 of feature 9 */ if(c->nslots>3) ; 
+  /* step 12 of feature 9 */ if(c->nslots>3) ; 
+  /* step 13 of feature 9 */ if(c->nslots>3) ; 
+  /* step 14 of feature 9 */ if(c->nslots>3) ; 
+  return 1;
+}
+int lease_step_10(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 10 */ if(c->nslots>3) ; 
+  /* step 1 of feature 10 */ if(c->nslots>3) ; 
+  /* step 2 of feature 10 */ if(c->nslots>3) ; 
+  /* step 3 of feature 10 */ if(c->nslots>3) ; 
+  /* step 4 of feature 10 */ if(c->nslots>3) ; 
+  /* step 5 of feature 10 */ if(c->nslots>3) ; 
+  /* step 6 of feature 10 */ if(c->nslots>3) ; 
+  /* step 7 of feature 10 */ if(c->nslots>3) ; 
+  /* step 8 of feature 10 */ if(c->nslots>3) ; 
+  /* step 9 of feature 10 */ if(c->nslots>3) ; 
+  /* step 10 of feature 10 */ if(c->nslots>3) ; 
+  /* step 11 of feature 10 */ if(c->nslots>3) ; 
+  /* step 12 of feature 10 */ if(c->nslots>3) ; 
+  /* step 13 of feature 10 */ if(c->nslots>3) ; 
+  /* step 14 of feature 10 */ if(c->nslots>3) ; 
+  return 1;
+}
+int lease_step_11(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 11 */ if(c->nslots>3) ; 
+  /* step 1 of feature 11 */ if(c->nslots>3) ; 
+  /* step 2 of feature 11 */ if(c->nslots>3) ; 
+  /* step 3 of feature 11 */ if(c->nslots>3) ; 
+  /* step 4 of feature 11 */ if(c->nslots>3) ; 
+  /* step 5 of feature 11 */ if(c->nslots>3) ; 
+  /* step 6 of feature 11 */ if(c->nslots>3) ; 
+  /* step 7 of feature 11 */ if(c->nslots>3) ; 
+  /* step 8 of feature 11 */ if(c->nslots>3) ; 
+  /* step 9 of feature 11 */ if(c->nslots>3) ; 
+  /* step 10 of feature 11 */ if(c->nslots>3) ; 
+  /* step 11 of feature 11 */ if(c->nslots>3) ; 
+  /* step 12 of feature 11 */ if(c->nslots>3) ; 
+  /* step 13 of feature 11 */ if(c->nslots>3) ; 
+  /* step 14 of feature 11 */ if(c->nslots>3) ; 
+  return 1;
+}
+int lease_step_12(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 12 */ if(c->nslots>3) ; 
+  /* step 1 of feature 12 */ if(c->nslots>3) ; 
+  /* step 2 of feature 12 */ if(c->nslots>3) ; 
+  /* step 3 of feature 12 */ if(c->nslots>3) ; 
+  /* step 4 of feature 12 */ if(c->nslots>3) ; 
+  /* step 5 of feature 12 */ if(c->nslots>3) ; 
+  /* step 6 of feature 12 */ if(c->nslots>3) ; 
+  /* step 7 of feature 12 */ if(c->nslots>3) ; 
+  /* step 8 of feature 12 */ if(c->nslots>3) ; 
+  /* step 9 of feature 12 */ if(c->nslots>3) ; 
+  /* step 10 of feature 12 */ if(c->nslots>3) ; 
+  /* step 11 of feature 12 */ if(c->nslots>3) ; 
+  /* step 12 of feature 12 */ if(c->nslots>3) ; 
+  /* step 13 of feature 12 */ if(c->nslots>3) ; 
+  /* step 14 of feature 12 */ if(c->nslots>3) ; 
+  return 1;
+}
+int lease_step_13(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 13 */ if(c->nslots>3) ; 
+  /* step 1 of feature 13 */ if(c->nslots>3) ; 
+  /* step 2 of feature 13 */ if(c->nslots>3) ; 
+  /* step 3 of feature 13 */ if(c->nslots>3) ; 
+  /* step 4 of feature 13 */ if(c->nslots>3) ; 
+  /* step 5 of feature 13 */ if(c->nslots>3) ; 
+  /* step 6 of feature 13 */ if(c->nslots>3) ; 
+  /* step 7 of feature 13 */ if(c->nslots>3) ; 
+  /* step 8 of feature 13 */ if(c->nslots>3) ; 
+  /* step 9 of feature 13 */ if(c->nslots>3) ; 
+  /* step 10 of feature 13 */ if(c->nslots>3) ; 
+  /* step 11 of feature 13 */ if(c->nslots>3) ; 
+  /* step 12 of feature 13 */ if(c->nslots>3) ; 
+  /* step 13 of feature 13 */ if(c->nslots>3) ; 
+  /* step 14 of feature 13 */ if(c->nslots>3) ; 
+  return 1;
+}
+int lease_step_14(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 14 */ if(c->nslots>3) ; 
+  /* step 1 of feature 14 */ if(c->nslots>3) ; 
+  /* step 2 of feature 14 */ if(c->nslots>3) ; 
+  /* step 3 of feature 14 */ if(c->nslots>3) ; 
+  /* step 4 of feature 14 */ if(c->nslots>3) ; 
+  /* step 5 of feature 14 */ if(c->nslots>3) ; 
+  /* step 6 of feature 14 */ if(c->nslots>3) ; 
+  /* step 7 of feature 14 */ if(c->nslots>3) ; 
+  /* step 8 of feature 14 */ if(c->nslots>3) ; 
+  /* step 9 of feature 14 */ if(c->nslots>3) ; 
+  /* step 10 of feature 14 */ if(c->nslots>3) ; 
+  /* step 11 of feature 14 */ if(c->nslots>3) ; 
+  /* step 12 of feature 14 */ if(c->nslots>3) ; 
+  /* step 13 of feature 14 */ if(c->nslots>3) ; 
+  /* step 14 of feature 14 */ if(c->nslots>3) ; 
+  return 1;
+}

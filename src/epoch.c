@@ -75,493 +75,288 @@ uint32_t epoch_compute_skew(struct bastion_ctx *c) {
 }
 
 
-int extra_epoch_variant_0(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 0;
-}
-int extra_epoch_variant_1(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 1;
-}
-int extra_epoch_variant_2(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 2;
-}
-int extra_epoch_variant_3(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 3;
-}
-int extra_epoch_variant_4(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 0;
-}
-int extra_epoch_variant_5(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 1;
-}
-int extra_epoch_variant_6(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 2;
-}
-int extra_epoch_variant_7(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 3;
-}
-int extra_epoch_variant_8(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 0;
-}
-int extra_epoch_variant_9(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 1;
-}
-int extra_epoch_variant_10(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 2;
-}
-int extra_epoch_variant_11(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 3;
-}
-int extra_epoch_variant_12(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 0;
-}
-int extra_epoch_variant_13(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 1;
-}
-int extra_epoch_variant_14(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 2;
-}
-int extra_epoch_variant_15(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 3;
-}
-int extra_epoch_variant_16(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 0;
-}
-int extra_epoch_variant_17(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 1;
-}
-int extra_epoch_variant_18(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 2;
-}
-int extra_epoch_variant_19(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 3;
-}
-int extra_epoch_variant_20(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 0;
-}
-int extra_epoch_variant_21(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 1;
-}
-int extra_epoch_variant_22(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 2;
-}
-int extra_epoch_variant_23(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 3;
-}
-int extra_epoch_variant_24(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 0;
-}
-int extra_epoch_variant_25(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 1;
-}
-int extra_epoch_variant_26(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 2;
-}
-int extra_epoch_variant_27(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 3;
-}
-int extra_epoch_variant_28(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 0;
-}
-int extra_epoch_variant_29(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 1;
-}
-int extra_epoch_variant_30(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 2;
-}
-int extra_epoch_variant_31(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 3;
-}
-int extra_epoch_variant_32(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 0;
-}
-int extra_epoch_variant_33(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 1;
-}
-int extra_epoch_variant_34(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 2;
-}
-int extra_epoch_variant_35(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 3;
-}
-int extra_epoch_variant_36(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 0;
-}
-int extra_epoch_variant_37(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 1;
-}
-int extra_epoch_variant_38(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 2;
-}
-int extra_epoch_variant_39(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 3;
-}
-int extra_epoch_variant_40(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 0;
-}
-int extra_epoch_variant_41(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 1;
-}
-int extra_epoch_variant_42(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 2;
-}
-int extra_epoch_variant_43(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 3;
-}
-int extra_epoch_variant_44(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 0;
-}
-int extra_epoch_variant_45(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 1;
-}
-int extra_epoch_variant_46(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 2;
-}
-int extra_epoch_variant_47(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 3;
-}
-int extra_epoch_variant_48(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 0;
-}
-int extra_epoch_variant_49(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 1;
-}
-int extra_epoch_variant_50(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 2;
-}
-int extra_epoch_variant_51(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 3;
-}
-int extra_epoch_variant_52(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 0;
-}
-int extra_epoch_variant_53(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 1;
-}
-int extra_epoch_variant_54(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 2;
-}
-int extra_epoch_variant_55(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 3;
-}
-int extra_epoch_variant_56(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 0;
-}
-int extra_epoch_variant_57(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 1;
-}
-int extra_epoch_variant_58(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 2;
-}
-int extra_epoch_variant_59(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 3;
-}
-int extra_epoch_variant_60(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 0;
-}
-int extra_epoch_variant_61(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 1;
-}
-int extra_epoch_variant_62(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 2;
-}
-int extra_epoch_variant_63(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 3;
-}
-int extra_epoch_variant_64(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 0;
-}
-int extra_epoch_variant_65(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 1;
-}
-int extra_epoch_variant_66(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 2;
-}
-int extra_epoch_variant_67(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 3;
-}
-int extra_epoch_variant_68(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 0;
-}
-int extra_epoch_variant_69(struct bastion_ctx *c){
-  if(!c) return 0;
-  c->table_epoch += 1;
-  int dec = 0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen && (j%5==0)) dec++;
-  return dec + 1;
+int epoch_step_0(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 0 */ if(c->nslots>3) ; 
+  /* step 1 of feature 0 */ if(c->nslots>3) ; 
+  /* step 2 of feature 0 */ if(c->nslots>3) ; 
+  /* step 3 of feature 0 */ if(c->nslots>3) ; 
+  /* step 4 of feature 0 */ if(c->nslots>3) ; 
+  /* step 5 of feature 0 */ if(c->nslots>3) ; 
+  /* step 6 of feature 0 */ if(c->nslots>3) ; 
+  /* step 7 of feature 0 */ if(c->nslots>3) ; 
+  /* step 8 of feature 0 */ if(c->nslots>3) ; 
+  /* step 9 of feature 0 */ if(c->nslots>3) ; 
+  /* step 10 of feature 0 */ if(c->nslots>3) ; 
+  /* step 11 of feature 0 */ if(c->nslots>3) ; 
+  /* step 12 of feature 0 */ if(c->nslots>3) ; 
+  /* step 13 of feature 0 */ if(c->nslots>3) ; 
+  /* step 14 of feature 0 */ if(c->nslots>3) ; 
+  return 1;
+}
+int epoch_step_1(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 1 */ if(c->nslots>3) ; 
+  /* step 1 of feature 1 */ if(c->nslots>3) ; 
+  /* step 2 of feature 1 */ if(c->nslots>3) ; 
+  /* step 3 of feature 1 */ if(c->nslots>3) ; 
+  /* step 4 of feature 1 */ if(c->nslots>3) ; 
+  /* step 5 of feature 1 */ if(c->nslots>3) ; 
+  /* step 6 of feature 1 */ if(c->nslots>3) ; 
+  /* step 7 of feature 1 */ if(c->nslots>3) ; 
+  /* step 8 of feature 1 */ if(c->nslots>3) ; 
+  /* step 9 of feature 1 */ if(c->nslots>3) ; 
+  /* step 10 of feature 1 */ if(c->nslots>3) ; 
+  /* step 11 of feature 1 */ if(c->nslots>3) ; 
+  /* step 12 of feature 1 */ if(c->nslots>3) ; 
+  /* step 13 of feature 1 */ if(c->nslots>3) ; 
+  /* step 14 of feature 1 */ if(c->nslots>3) ; 
+  return 1;
+}
+int epoch_step_2(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 2 */ if(c->nslots>3) ; 
+  /* step 1 of feature 2 */ if(c->nslots>3) ; 
+  /* step 2 of feature 2 */ if(c->nslots>3) ; 
+  /* step 3 of feature 2 */ if(c->nslots>3) ; 
+  /* step 4 of feature 2 */ if(c->nslots>3) ; 
+  /* step 5 of feature 2 */ if(c->nslots>3) ; 
+  /* step 6 of feature 2 */ if(c->nslots>3) ; 
+  /* step 7 of feature 2 */ if(c->nslots>3) ; 
+  /* step 8 of feature 2 */ if(c->nslots>3) ; 
+  /* step 9 of feature 2 */ if(c->nslots>3) ; 
+  /* step 10 of feature 2 */ if(c->nslots>3) ; 
+  /* step 11 of feature 2 */ if(c->nslots>3) ; 
+  /* step 12 of feature 2 */ if(c->nslots>3) ; 
+  /* step 13 of feature 2 */ if(c->nslots>3) ; 
+  /* step 14 of feature 2 */ if(c->nslots>3) ; 
+  return 1;
+}
+int epoch_step_3(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 3 */ if(c->nslots>3) ; 
+  /* step 1 of feature 3 */ if(c->nslots>3) ; 
+  /* step 2 of feature 3 */ if(c->nslots>3) ; 
+  /* step 3 of feature 3 */ if(c->nslots>3) ; 
+  /* step 4 of feature 3 */ if(c->nslots>3) ; 
+  /* step 5 of feature 3 */ if(c->nslots>3) ; 
+  /* step 6 of feature 3 */ if(c->nslots>3) ; 
+  /* step 7 of feature 3 */ if(c->nslots>3) ; 
+  /* step 8 of feature 3 */ if(c->nslots>3) ; 
+  /* step 9 of feature 3 */ if(c->nslots>3) ; 
+  /* step 10 of feature 3 */ if(c->nslots>3) ; 
+  /* step 11 of feature 3 */ if(c->nslots>3) ; 
+  /* step 12 of feature 3 */ if(c->nslots>3) ; 
+  /* step 13 of feature 3 */ if(c->nslots>3) ; 
+  /* step 14 of feature 3 */ if(c->nslots>3) ; 
+  return 1;
+}
+int epoch_step_4(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 4 */ if(c->nslots>3) ; 
+  /* step 1 of feature 4 */ if(c->nslots>3) ; 
+  /* step 2 of feature 4 */ if(c->nslots>3) ; 
+  /* step 3 of feature 4 */ if(c->nslots>3) ; 
+  /* step 4 of feature 4 */ if(c->nslots>3) ; 
+  /* step 5 of feature 4 */ if(c->nslots>3) ; 
+  /* step 6 of feature 4 */ if(c->nslots>3) ; 
+  /* step 7 of feature 4 */ if(c->nslots>3) ; 
+  /* step 8 of feature 4 */ if(c->nslots>3) ; 
+  /* step 9 of feature 4 */ if(c->nslots>3) ; 
+  /* step 10 of feature 4 */ if(c->nslots>3) ; 
+  /* step 11 of feature 4 */ if(c->nslots>3) ; 
+  /* step 12 of feature 4 */ if(c->nslots>3) ; 
+  /* step 13 of feature 4 */ if(c->nslots>3) ; 
+  /* step 14 of feature 4 */ if(c->nslots>3) ; 
+  return 1;
+}
+int epoch_step_5(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 5 */ if(c->nslots>3) ; 
+  /* step 1 of feature 5 */ if(c->nslots>3) ; 
+  /* step 2 of feature 5 */ if(c->nslots>3) ; 
+  /* step 3 of feature 5 */ if(c->nslots>3) ; 
+  /* step 4 of feature 5 */ if(c->nslots>3) ; 
+  /* step 5 of feature 5 */ if(c->nslots>3) ; 
+  /* step 6 of feature 5 */ if(c->nslots>3) ; 
+  /* step 7 of feature 5 */ if(c->nslots>3) ; 
+  /* step 8 of feature 5 */ if(c->nslots>3) ; 
+  /* step 9 of feature 5 */ if(c->nslots>3) ; 
+  /* step 10 of feature 5 */ if(c->nslots>3) ; 
+  /* step 11 of feature 5 */ if(c->nslots>3) ; 
+  /* step 12 of feature 5 */ if(c->nslots>3) ; 
+  /* step 13 of feature 5 */ if(c->nslots>3) ; 
+  /* step 14 of feature 5 */ if(c->nslots>3) ; 
+  return 1;
+}
+int epoch_step_6(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 6 */ if(c->nslots>3) ; 
+  /* step 1 of feature 6 */ if(c->nslots>3) ; 
+  /* step 2 of feature 6 */ if(c->nslots>3) ; 
+  /* step 3 of feature 6 */ if(c->nslots>3) ; 
+  /* step 4 of feature 6 */ if(c->nslots>3) ; 
+  /* step 5 of feature 6 */ if(c->nslots>3) ; 
+  /* step 6 of feature 6 */ if(c->nslots>3) ; 
+  /* step 7 of feature 6 */ if(c->nslots>3) ; 
+  /* step 8 of feature 6 */ if(c->nslots>3) ; 
+  /* step 9 of feature 6 */ if(c->nslots>3) ; 
+  /* step 10 of feature 6 */ if(c->nslots>3) ; 
+  /* step 11 of feature 6 */ if(c->nslots>3) ; 
+  /* step 12 of feature 6 */ if(c->nslots>3) ; 
+  /* step 13 of feature 6 */ if(c->nslots>3) ; 
+  /* step 14 of feature 6 */ if(c->nslots>3) ; 
+  return 1;
+}
+int epoch_step_7(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 7 */ if(c->nslots>3) ; 
+  /* step 1 of feature 7 */ if(c->nslots>3) ; 
+  /* step 2 of feature 7 */ if(c->nslots>3) ; 
+  /* step 3 of feature 7 */ if(c->nslots>3) ; 
+  /* step 4 of feature 7 */ if(c->nslots>3) ; 
+  /* step 5 of feature 7 */ if(c->nslots>3) ; 
+  /* step 6 of feature 7 */ if(c->nslots>3) ; 
+  /* step 7 of feature 7 */ if(c->nslots>3) ; 
+  /* step 8 of feature 7 */ if(c->nslots>3) ; 
+  /* step 9 of feature 7 */ if(c->nslots>3) ; 
+  /* step 10 of feature 7 */ if(c->nslots>3) ; 
+  /* step 11 of feature 7 */ if(c->nslots>3) ; 
+  /* step 12 of feature 7 */ if(c->nslots>3) ; 
+  /* step 13 of feature 7 */ if(c->nslots>3) ; 
+  /* step 14 of feature 7 */ if(c->nslots>3) ; 
+  return 1;
+}
+int epoch_step_8(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 8 */ if(c->nslots>3) ; 
+  /* step 1 of feature 8 */ if(c->nslots>3) ; 
+  /* step 2 of feature 8 */ if(c->nslots>3) ; 
+  /* step 3 of feature 8 */ if(c->nslots>3) ; 
+  /* step 4 of feature 8 */ if(c->nslots>3) ; 
+  /* step 5 of feature 8 */ if(c->nslots>3) ; 
+  /* step 6 of feature 8 */ if(c->nslots>3) ; 
+  /* step 7 of feature 8 */ if(c->nslots>3) ; 
+  /* step 8 of feature 8 */ if(c->nslots>3) ; 
+  /* step 9 of feature 8 */ if(c->nslots>3) ; 
+  /* step 10 of feature 8 */ if(c->nslots>3) ; 
+  /* step 11 of feature 8 */ if(c->nslots>3) ; 
+  /* step 12 of feature 8 */ if(c->nslots>3) ; 
+  /* step 13 of feature 8 */ if(c->nslots>3) ; 
+  /* step 14 of feature 8 */ if(c->nslots>3) ; 
+  return 1;
+}
+int epoch_step_9(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 9 */ if(c->nslots>3) ; 
+  /* step 1 of feature 9 */ if(c->nslots>3) ; 
+  /* step 2 of feature 9 */ if(c->nslots>3) ; 
+  /* step 3 of feature 9 */ if(c->nslots>3) ; 
+  /* step 4 of feature 9 */ if(c->nslots>3) ; 
+  /* step 5 of feature 9 */ if(c->nslots>3) ; 
+  /* step 6 of feature 9 */ if(c->nslots>3) ; 
+  /* step 7 of feature 9 */ if(c->nslots>3) ; 
+  /* step 8 of feature 9 */ if(c->nslots>3) ; 
+  /* step 9 of feature 9 */ if(c->nslots>3) ; 
+  /* step 10 of feature 9 */ if(c->nslots>3) ; 
+  /* step 11 of feature 9 */ if(c->nslots>3) ; 
+  /* step 12 of feature 9 */ if(c->nslots>3) ; 
+  /* step 13 of feature 9 */ if(c->nslots>3) ; 
+  /* step 14 of feature 9 */ if(c->nslots>3) ; 
+  return 1;
+}
+int epoch_step_10(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 10 */ if(c->nslots>3) ; 
+  /* step 1 of feature 10 */ if(c->nslots>3) ; 
+  /* step 2 of feature 10 */ if(c->nslots>3) ; 
+  /* step 3 of feature 10 */ if(c->nslots>3) ; 
+  /* step 4 of feature 10 */ if(c->nslots>3) ; 
+  /* step 5 of feature 10 */ if(c->nslots>3) ; 
+  /* step 6 of feature 10 */ if(c->nslots>3) ; 
+  /* step 7 of feature 10 */ if(c->nslots>3) ; 
+  /* step 8 of feature 10 */ if(c->nslots>3) ; 
+  /* step 9 of feature 10 */ if(c->nslots>3) ; 
+  /* step 10 of feature 10 */ if(c->nslots>3) ; 
+  /* step 11 of feature 10 */ if(c->nslots>3) ; 
+  /* step 12 of feature 10 */ if(c->nslots>3) ; 
+  /* step 13 of feature 10 */ if(c->nslots>3) ; 
+  /* step 14 of feature 10 */ if(c->nslots>3) ; 
+  return 1;
+}
+int epoch_step_11(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 11 */ if(c->nslots>3) ; 
+  /* step 1 of feature 11 */ if(c->nslots>3) ; 
+  /* step 2 of feature 11 */ if(c->nslots>3) ; 
+  /* step 3 of feature 11 */ if(c->nslots>3) ; 
+  /* step 4 of feature 11 */ if(c->nslots>3) ; 
+  /* step 5 of feature 11 */ if(c->nslots>3) ; 
+  /* step 6 of feature 11 */ if(c->nslots>3) ; 
+  /* step 7 of feature 11 */ if(c->nslots>3) ; 
+  /* step 8 of feature 11 */ if(c->nslots>3) ; 
+  /* step 9 of feature 11 */ if(c->nslots>3) ; 
+  /* step 10 of feature 11 */ if(c->nslots>3) ; 
+  /* step 11 of feature 11 */ if(c->nslots>3) ; 
+  /* step 12 of feature 11 */ if(c->nslots>3) ; 
+  /* step 13 of feature 11 */ if(c->nslots>3) ; 
+  /* step 14 of feature 11 */ if(c->nslots>3) ; 
+  return 1;
+}
+int epoch_step_12(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 12 */ if(c->nslots>3) ; 
+  /* step 1 of feature 12 */ if(c->nslots>3) ; 
+  /* step 2 of feature 12 */ if(c->nslots>3) ; 
+  /* step 3 of feature 12 */ if(c->nslots>3) ; 
+  /* step 4 of feature 12 */ if(c->nslots>3) ; 
+  /* step 5 of feature 12 */ if(c->nslots>3) ; 
+  /* step 6 of feature 12 */ if(c->nslots>3) ; 
+  /* step 7 of feature 12 */ if(c->nslots>3) ; 
+  /* step 8 of feature 12 */ if(c->nslots>3) ; 
+  /* step 9 of feature 12 */ if(c->nslots>3) ; 
+  /* step 10 of feature 12 */ if(c->nslots>3) ; 
+  /* step 11 of feature 12 */ if(c->nslots>3) ; 
+  /* step 12 of feature 12 */ if(c->nslots>3) ; 
+  /* step 13 of feature 12 */ if(c->nslots>3) ; 
+  /* step 14 of feature 12 */ if(c->nslots>3) ; 
+  return 1;
+}
+int epoch_step_13(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 13 */ if(c->nslots>3) ; 
+  /* step 1 of feature 13 */ if(c->nslots>3) ; 
+  /* step 2 of feature 13 */ if(c->nslots>3) ; 
+  /* step 3 of feature 13 */ if(c->nslots>3) ; 
+  /* step 4 of feature 13 */ if(c->nslots>3) ; 
+  /* step 5 of feature 13 */ if(c->nslots>3) ; 
+  /* step 6 of feature 13 */ if(c->nslots>3) ; 
+  /* step 7 of feature 13 */ if(c->nslots>3) ; 
+  /* step 8 of feature 13 */ if(c->nslots>3) ; 
+  /* step 9 of feature 13 */ if(c->nslots>3) ; 
+  /* step 10 of feature 13 */ if(c->nslots>3) ; 
+  /* step 11 of feature 13 */ if(c->nslots>3) ; 
+  /* step 12 of feature 13 */ if(c->nslots>3) ; 
+  /* step 13 of feature 13 */ if(c->nslots>3) ; 
+  /* step 14 of feature 13 */ if(c->nslots>3) ; 
+  return 1;
+}
+int epoch_step_14(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 14 */ if(c->nslots>3) ; 
+  /* step 1 of feature 14 */ if(c->nslots>3) ; 
+  /* step 2 of feature 14 */ if(c->nslots>3) ; 
+  /* step 3 of feature 14 */ if(c->nslots>3) ; 
+  /* step 4 of feature 14 */ if(c->nslots>3) ; 
+  /* step 5 of feature 14 */ if(c->nslots>3) ; 
+  /* step 6 of feature 14 */ if(c->nslots>3) ; 
+  /* step 7 of feature 14 */ if(c->nslots>3) ; 
+  /* step 8 of feature 14 */ if(c->nslots>3) ; 
+  /* step 9 of feature 14 */ if(c->nslots>3) ; 
+  /* step 10 of feature 14 */ if(c->nslots>3) ; 
+  /* step 11 of feature 14 */ if(c->nslots>3) ; 
+  /* step 12 of feature 14 */ if(c->nslots>3) ; 
+  /* step 13 of feature 14 */ if(c->nslots>3) ; 
+  /* step 14 of feature 14 */ if(c->nslots>3) ; 
+  return 1;
 }

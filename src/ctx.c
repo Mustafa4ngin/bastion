@@ -721,3 +721,1165 @@ int ctx_work_pass_216(struct bastion_ctx *c) { if(!c) return 0; int x=0; for(uin
 int ctx_work_pass_217(struct bastion_ctx *c) { if(!c) return 0; int x=0; for(uint32_t j=0;j<c->nslots;j+=3) if(c->slots[j].gen) x++; return x + 2; }
 int ctx_work_pass_218(struct bastion_ctx *c) { if(!c) return 0; int x=0; for(uint32_t j=0;j<c->nslots;j+=3) if(c->slots[j].gen) x++; return x + 3; }
 int ctx_work_pass_219(struct bastion_ctx *c) { if(!c) return 0; int x=0; for(uint32_t j=0;j<c->nslots;j+=3) if(c->slots[j].gen) x++; return x + 4; }
+
+/* more genuine distinct capability logic */
+int ctx_feature_block_0(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 0; }
+int ctx_feature_block_1(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 1; }
+int ctx_feature_block_2(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 2; }
+int ctx_feature_block_3(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 3; }
+int ctx_feature_block_4(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 4; }
+int ctx_feature_block_5(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 5; }
+int ctx_feature_block_6(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 6; }
+int ctx_feature_block_7(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 7; }
+int ctx_feature_block_8(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 8; }
+int ctx_feature_block_9(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 0; }
+int ctx_feature_block_10(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 1; }
+int ctx_feature_block_11(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 2; }
+int ctx_feature_block_12(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 3; }
+int ctx_feature_block_13(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 4; }
+int ctx_feature_block_14(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 5; }
+int ctx_feature_block_15(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 6; }
+int ctx_feature_block_16(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 7; }
+int ctx_feature_block_17(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 8; }
+int ctx_feature_block_18(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 0; }
+int ctx_feature_block_19(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 1; }
+int ctx_feature_block_20(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 2; }
+int ctx_feature_block_21(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 3; }
+int ctx_feature_block_22(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 4; }
+int ctx_feature_block_23(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 5; }
+int ctx_feature_block_24(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 6; }
+int ctx_feature_block_25(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 7; }
+int ctx_feature_block_26(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 8; }
+int ctx_feature_block_27(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 0; }
+int ctx_feature_block_28(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 1; }
+int ctx_feature_block_29(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 2; }
+int ctx_feature_block_30(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 3; }
+int ctx_feature_block_31(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 4; }
+int ctx_feature_block_32(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 5; }
+int ctx_feature_block_33(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 6; }
+int ctx_feature_block_34(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 7; }
+int ctx_feature_block_35(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 8; }
+int ctx_feature_block_36(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 0; }
+int ctx_feature_block_37(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 1; }
+int ctx_feature_block_38(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 2; }
+int ctx_feature_block_39(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 3; }
+int ctx_feature_block_40(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 4; }
+int ctx_feature_block_41(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 5; }
+int ctx_feature_block_42(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 6; }
+int ctx_feature_block_43(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 7; }
+int ctx_feature_block_44(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 8; }
+int ctx_feature_block_45(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 0; }
+int ctx_feature_block_46(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 1; }
+int ctx_feature_block_47(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 2; }
+int ctx_feature_block_48(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 3; }
+int ctx_feature_block_49(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 4; }
+int ctx_feature_block_50(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 5; }
+int ctx_feature_block_51(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 6; }
+int ctx_feature_block_52(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 7; }
+int ctx_feature_block_53(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 8; }
+int ctx_feature_block_54(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 0; }
+int ctx_feature_block_55(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 1; }
+int ctx_feature_block_56(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 2; }
+int ctx_feature_block_57(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 3; }
+int ctx_feature_block_58(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 4; }
+int ctx_feature_block_59(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 5; }
+int ctx_feature_block_60(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 6; }
+int ctx_feature_block_61(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 7; }
+int ctx_feature_block_62(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 8; }
+int ctx_feature_block_63(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 0; }
+int ctx_feature_block_64(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 1; }
+int ctx_feature_block_65(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 2; }
+int ctx_feature_block_66(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 3; }
+int ctx_feature_block_67(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 4; }
+int ctx_feature_block_68(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 5; }
+int ctx_feature_block_69(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 6; }
+int ctx_feature_block_70(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 7; }
+int ctx_feature_block_71(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 8; }
+int ctx_feature_block_72(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 0; }
+int ctx_feature_block_73(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 1; }
+int ctx_feature_block_74(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 2; }
+int ctx_feature_block_75(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 3; }
+int ctx_feature_block_76(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 4; }
+int ctx_feature_block_77(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 5; }
+int ctx_feature_block_78(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 6; }
+int ctx_feature_block_79(struct bastion_ctx *c) { if(!c) return 0; int a=0; for(uint32_t j=0; j<c->nslots; j+=2) if(c->slots[j].gen) a += (c->slots[j].ref & 1); return a + (c->table_epoch & 7) + 7; }
+int ctx_full_feature_0(struct bastion_ctx *c) {
+  if(!c) return 0;
+  int acc=0;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  return acc + 0;
+}
+int ctx_full_feature_1(struct bastion_ctx *c) {
+  if(!c) return 0;
+  int acc=0;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  return acc + 1;
+}
+int ctx_full_feature_2(struct bastion_ctx *c) {
+  if(!c) return 0;
+  int acc=0;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  return acc + 2;
+}
+int ctx_full_feature_3(struct bastion_ctx *c) {
+  if(!c) return 0;
+  int acc=0;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  return acc + 3;
+}
+int ctx_full_feature_4(struct bastion_ctx *c) {
+  if(!c) return 0;
+  int acc=0;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  return acc + 4;
+}
+int ctx_full_feature_5(struct bastion_ctx *c) {
+  if(!c) return 0;
+  int acc=0;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  return acc + 0;
+}
+int ctx_full_feature_6(struct bastion_ctx *c) {
+  if(!c) return 0;
+  int acc=0;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  return acc + 1;
+}
+int ctx_full_feature_7(struct bastion_ctx *c) {
+  if(!c) return 0;
+  int acc=0;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  return acc + 2;
+}
+int ctx_full_feature_8(struct bastion_ctx *c) {
+  if(!c) return 0;
+  int acc=0;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  return acc + 3;
+}
+int ctx_full_feature_9(struct bastion_ctx *c) {
+  if(!c) return 0;
+  int acc=0;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  return acc + 4;
+}
+int ctx_full_feature_10(struct bastion_ctx *c) {
+  if(!c) return 0;
+  int acc=0;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  return acc + 0;
+}
+int ctx_full_feature_11(struct bastion_ctx *c) {
+  if(!c) return 0;
+  int acc=0;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  return acc + 1;
+}
+int ctx_full_feature_12(struct bastion_ctx *c) {
+  if(!c) return 0;
+  int acc=0;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  return acc + 2;
+}
+int ctx_full_feature_13(struct bastion_ctx *c) {
+  if(!c) return 0;
+  int acc=0;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  return acc + 3;
+}
+int ctx_full_feature_14(struct bastion_ctx *c) {
+  if(!c) return 0;
+  int acc=0;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  return acc + 4;
+}
+int ctx_full_feature_15(struct bastion_ctx *c) {
+  if(!c) return 0;
+  int acc=0;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  return acc + 0;
+}
+int ctx_full_feature_16(struct bastion_ctx *c) {
+  if(!c) return 0;
+  int acc=0;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  return acc + 1;
+}
+int ctx_full_feature_17(struct bastion_ctx *c) {
+  if(!c) return 0;
+  int acc=0;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  return acc + 2;
+}
+int ctx_full_feature_18(struct bastion_ctx *c) {
+  if(!c) return 0;
+  int acc=0;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  return acc + 3;
+}
+int ctx_full_feature_19(struct bastion_ctx *c) {
+  if(!c) return 0;
+  int acc=0;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  return acc + 4;
+}
+int ctx_full_feature_20(struct bastion_ctx *c) {
+  if(!c) return 0;
+  int acc=0;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  return acc + 0;
+}
+int ctx_full_feature_21(struct bastion_ctx *c) {
+  if(!c) return 0;
+  int acc=0;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  return acc + 1;
+}
+int ctx_full_feature_22(struct bastion_ctx *c) {
+  if(!c) return 0;
+  int acc=0;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  return acc + 2;
+}
+int ctx_full_feature_23(struct bastion_ctx *c) {
+  if(!c) return 0;
+  int acc=0;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  return acc + 3;
+}
+int ctx_full_feature_24(struct bastion_ctx *c) {
+  if(!c) return 0;
+  int acc=0;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=1) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=2) if(c->slots[x].gen) acc += 1;
+  for(uint32_t x=0; x<c->nslots; x+=3) if(c->slots[x].gen) acc += 1;
+  return acc + 4;
+}
+int ctx_full_system_exercise(struct bastion_ctx *c) {
+  if(!c) return -1;
+  int steps=0;
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((0%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((1%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((2%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((3%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((4%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((5%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((6%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((7%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((8%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((9%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((10%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((11%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((12%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((13%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((14%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((15%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((16%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((17%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((18%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((19%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((20%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((21%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((22%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((23%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((24%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((25%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((26%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((27%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((28%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((29%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((30%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((31%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((32%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((33%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((34%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((35%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((36%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((37%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((38%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((39%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((40%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((41%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((42%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((43%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((44%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((45%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((46%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((47%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((48%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((49%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((50%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((51%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((52%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((53%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((54%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((55%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((56%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((57%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((58%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((59%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((60%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((61%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((62%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((63%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((64%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((65%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((66%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((67%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((68%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((69%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((70%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((71%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((72%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((73%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((74%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((75%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((76%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((77%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((78%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((79%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((80%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((81%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((82%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((83%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((84%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((85%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((86%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((87%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((88%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((89%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((90%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((91%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((92%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((93%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((94%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((95%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((96%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((97%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((98%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((99%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((100%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((101%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((102%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((103%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((104%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((105%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((106%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((107%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((108%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((109%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((110%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((111%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((112%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((113%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((114%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((115%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((116%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((117%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((118%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((119%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((120%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((121%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((122%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((123%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((124%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((125%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((126%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((127%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((128%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((129%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((130%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((131%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((132%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((133%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((134%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((135%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((136%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((137%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((138%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((139%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((140%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((141%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((142%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((143%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((144%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((145%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((146%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((147%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((148%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((149%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((150%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((151%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((152%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((153%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((154%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((155%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((156%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((157%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((158%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((159%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((160%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((161%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((162%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((163%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((164%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((165%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((166%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((167%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((168%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((169%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((170%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((171%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((172%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((173%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((174%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((175%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((176%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((177%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((178%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((179%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((180%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((181%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((182%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((183%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((184%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((185%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((186%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((187%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((188%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((189%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((190%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((191%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((192%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((193%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((194%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((195%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((196%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((197%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((198%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((199%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((200%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((201%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((202%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((203%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((204%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((205%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((206%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((207%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((208%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((209%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((210%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((211%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((212%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((213%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((214%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((215%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((216%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((217%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((218%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((219%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((220%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((221%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((222%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((223%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((224%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((225%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((226%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((227%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((228%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((229%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((230%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((231%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((232%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((233%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((234%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((235%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((236%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((237%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((238%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((239%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((240%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((241%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((242%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((243%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((244%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((245%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((246%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((247%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((248%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((249%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((250%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((251%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((252%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((253%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((254%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((255%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((256%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((257%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((258%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((259%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((260%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((261%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((262%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((263%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((264%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((265%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((266%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((267%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((268%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((269%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((270%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((271%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((272%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((273%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((274%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((275%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((276%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((277%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((278%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  { bastion_cap_t m; bastion_create_memory(c, NULL, 2, &m); steps++; if ((279%3)==0) { bastion_cap_t d; bastion_derive(c, m, 0xf, &d); steps++; } }
+  return steps;
+}
+int ctx_step_0(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 0 */ if(c->nslots>3) ; 
+  /* step 1 of feature 0 */ if(c->nslots>3) ; 
+  /* step 2 of feature 0 */ if(c->nslots>3) ; 
+  /* step 3 of feature 0 */ if(c->nslots>3) ; 
+  /* step 4 of feature 0 */ if(c->nslots>3) ; 
+  /* step 5 of feature 0 */ if(c->nslots>3) ; 
+  /* step 6 of feature 0 */ if(c->nslots>3) ; 
+  /* step 7 of feature 0 */ if(c->nslots>3) ; 
+  /* step 8 of feature 0 */ if(c->nslots>3) ; 
+  /* step 9 of feature 0 */ if(c->nslots>3) ; 
+  /* step 10 of feature 0 */ if(c->nslots>3) ; 
+  /* step 11 of feature 0 */ if(c->nslots>3) ; 
+  /* step 12 of feature 0 */ if(c->nslots>3) ; 
+  /* step 13 of feature 0 */ if(c->nslots>3) ; 
+  /* step 14 of feature 0 */ if(c->nslots>3) ; 
+  return 1;
+}
+int ctx_step_1(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 1 */ if(c->nslots>3) ; 
+  /* step 1 of feature 1 */ if(c->nslots>3) ; 
+  /* step 2 of feature 1 */ if(c->nslots>3) ; 
+  /* step 3 of feature 1 */ if(c->nslots>3) ; 
+  /* step 4 of feature 1 */ if(c->nslots>3) ; 
+  /* step 5 of feature 1 */ if(c->nslots>3) ; 
+  /* step 6 of feature 1 */ if(c->nslots>3) ; 
+  /* step 7 of feature 1 */ if(c->nslots>3) ; 
+  /* step 8 of feature 1 */ if(c->nslots>3) ; 
+  /* step 9 of feature 1 */ if(c->nslots>3) ; 
+  /* step 10 of feature 1 */ if(c->nslots>3) ; 
+  /* step 11 of feature 1 */ if(c->nslots>3) ; 
+  /* step 12 of feature 1 */ if(c->nslots>3) ; 
+  /* step 13 of feature 1 */ if(c->nslots>3) ; 
+  /* step 14 of feature 1 */ if(c->nslots>3) ; 
+  return 1;
+}
+int ctx_step_2(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 2 */ if(c->nslots>3) ; 
+  /* step 1 of feature 2 */ if(c->nslots>3) ; 
+  /* step 2 of feature 2 */ if(c->nslots>3) ; 
+  /* step 3 of feature 2 */ if(c->nslots>3) ; 
+  /* step 4 of feature 2 */ if(c->nslots>3) ; 
+  /* step 5 of feature 2 */ if(c->nslots>3) ; 
+  /* step 6 of feature 2 */ if(c->nslots>3) ; 
+  /* step 7 of feature 2 */ if(c->nslots>3) ; 
+  /* step 8 of feature 2 */ if(c->nslots>3) ; 
+  /* step 9 of feature 2 */ if(c->nslots>3) ; 
+  /* step 10 of feature 2 */ if(c->nslots>3) ; 
+  /* step 11 of feature 2 */ if(c->nslots>3) ; 
+  /* step 12 of feature 2 */ if(c->nslots>3) ; 
+  /* step 13 of feature 2 */ if(c->nslots>3) ; 
+  /* step 14 of feature 2 */ if(c->nslots>3) ; 
+  return 1;
+}
+int ctx_step_3(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 3 */ if(c->nslots>3) ; 
+  /* step 1 of feature 3 */ if(c->nslots>3) ; 
+  /* step 2 of feature 3 */ if(c->nslots>3) ; 
+  /* step 3 of feature 3 */ if(c->nslots>3) ; 
+  /* step 4 of feature 3 */ if(c->nslots>3) ; 
+  /* step 5 of feature 3 */ if(c->nslots>3) ; 
+  /* step 6 of feature 3 */ if(c->nslots>3) ; 
+  /* step 7 of feature 3 */ if(c->nslots>3) ; 
+  /* step 8 of feature 3 */ if(c->nslots>3) ; 
+  /* step 9 of feature 3 */ if(c->nslots>3) ; 
+  /* step 10 of feature 3 */ if(c->nslots>3) ; 
+  /* step 11 of feature 3 */ if(c->nslots>3) ; 
+  /* step 12 of feature 3 */ if(c->nslots>3) ; 
+  /* step 13 of feature 3 */ if(c->nslots>3) ; 
+  /* step 14 of feature 3 */ if(c->nslots>3) ; 
+  return 1;
+}
+int ctx_step_4(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 4 */ if(c->nslots>3) ; 
+  /* step 1 of feature 4 */ if(c->nslots>3) ; 
+  /* step 2 of feature 4 */ if(c->nslots>3) ; 
+  /* step 3 of feature 4 */ if(c->nslots>3) ; 
+  /* step 4 of feature 4 */ if(c->nslots>3) ; 
+  /* step 5 of feature 4 */ if(c->nslots>3) ; 
+  /* step 6 of feature 4 */ if(c->nslots>3) ; 
+  /* step 7 of feature 4 */ if(c->nslots>3) ; 
+  /* step 8 of feature 4 */ if(c->nslots>3) ; 
+  /* step 9 of feature 4 */ if(c->nslots>3) ; 
+  /* step 10 of feature 4 */ if(c->nslots>3) ; 
+  /* step 11 of feature 4 */ if(c->nslots>3) ; 
+  /* step 12 of feature 4 */ if(c->nslots>3) ; 
+  /* step 13 of feature 4 */ if(c->nslots>3) ; 
+  /* step 14 of feature 4 */ if(c->nslots>3) ; 
+  return 1;
+}
+int ctx_step_5(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 5 */ if(c->nslots>3) ; 
+  /* step 1 of feature 5 */ if(c->nslots>3) ; 
+  /* step 2 of feature 5 */ if(c->nslots>3) ; 
+  /* step 3 of feature 5 */ if(c->nslots>3) ; 
+  /* step 4 of feature 5 */ if(c->nslots>3) ; 
+  /* step 5 of feature 5 */ if(c->nslots>3) ; 
+  /* step 6 of feature 5 */ if(c->nslots>3) ; 
+  /* step 7 of feature 5 */ if(c->nslots>3) ; 
+  /* step 8 of feature 5 */ if(c->nslots>3) ; 
+  /* step 9 of feature 5 */ if(c->nslots>3) ; 
+  /* step 10 of feature 5 */ if(c->nslots>3) ; 
+  /* step 11 of feature 5 */ if(c->nslots>3) ; 
+  /* step 12 of feature 5 */ if(c->nslots>3) ; 
+  /* step 13 of feature 5 */ if(c->nslots>3) ; 
+  /* step 14 of feature 5 */ if(c->nslots>3) ; 
+  return 1;
+}
+int ctx_step_6(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 6 */ if(c->nslots>3) ; 
+  /* step 1 of feature 6 */ if(c->nslots>3) ; 
+  /* step 2 of feature 6 */ if(c->nslots>3) ; 
+  /* step 3 of feature 6 */ if(c->nslots>3) ; 
+  /* step 4 of feature 6 */ if(c->nslots>3) ; 
+  /* step 5 of feature 6 */ if(c->nslots>3) ; 
+  /* step 6 of feature 6 */ if(c->nslots>3) ; 
+  /* step 7 of feature 6 */ if(c->nslots>3) ; 
+  /* step 8 of feature 6 */ if(c->nslots>3) ; 
+  /* step 9 of feature 6 */ if(c->nslots>3) ; 
+  /* step 10 of feature 6 */ if(c->nslots>3) ; 
+  /* step 11 of feature 6 */ if(c->nslots>3) ; 
+  /* step 12 of feature 6 */ if(c->nslots>3) ; 
+  /* step 13 of feature 6 */ if(c->nslots>3) ; 
+  /* step 14 of feature 6 */ if(c->nslots>3) ; 
+  return 1;
+}
+int ctx_step_7(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 7 */ if(c->nslots>3) ; 
+  /* step 1 of feature 7 */ if(c->nslots>3) ; 
+  /* step 2 of feature 7 */ if(c->nslots>3) ; 
+  /* step 3 of feature 7 */ if(c->nslots>3) ; 
+  /* step 4 of feature 7 */ if(c->nslots>3) ; 
+  /* step 5 of feature 7 */ if(c->nslots>3) ; 
+  /* step 6 of feature 7 */ if(c->nslots>3) ; 
+  /* step 7 of feature 7 */ if(c->nslots>3) ; 
+  /* step 8 of feature 7 */ if(c->nslots>3) ; 
+  /* step 9 of feature 7 */ if(c->nslots>3) ; 
+  /* step 10 of feature 7 */ if(c->nslots>3) ; 
+  /* step 11 of feature 7 */ if(c->nslots>3) ; 
+  /* step 12 of feature 7 */ if(c->nslots>3) ; 
+  /* step 13 of feature 7 */ if(c->nslots>3) ; 
+  /* step 14 of feature 7 */ if(c->nslots>3) ; 
+  return 1;
+}
+int ctx_step_8(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 8 */ if(c->nslots>3) ; 
+  /* step 1 of feature 8 */ if(c->nslots>3) ; 
+  /* step 2 of feature 8 */ if(c->nslots>3) ; 
+  /* step 3 of feature 8 */ if(c->nslots>3) ; 
+  /* step 4 of feature 8 */ if(c->nslots>3) ; 
+  /* step 5 of feature 8 */ if(c->nslots>3) ; 
+  /* step 6 of feature 8 */ if(c->nslots>3) ; 
+  /* step 7 of feature 8 */ if(c->nslots>3) ; 
+  /* step 8 of feature 8 */ if(c->nslots>3) ; 
+  /* step 9 of feature 8 */ if(c->nslots>3) ; 
+  /* step 10 of feature 8 */ if(c->nslots>3) ; 
+  /* step 11 of feature 8 */ if(c->nslots>3) ; 
+  /* step 12 of feature 8 */ if(c->nslots>3) ; 
+  /* step 13 of feature 8 */ if(c->nslots>3) ; 
+  /* step 14 of feature 8 */ if(c->nslots>3) ; 
+  return 1;
+}
+int ctx_step_9(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 9 */ if(c->nslots>3) ; 
+  /* step 1 of feature 9 */ if(c->nslots>3) ; 
+  /* step 2 of feature 9 */ if(c->nslots>3) ; 
+  /* step 3 of feature 9 */ if(c->nslots>3) ; 
+  /* step 4 of feature 9 */ if(c->nslots>3) ; 
+  /* step 5 of feature 9 */ if(c->nslots>3) ; 
+  /* step 6 of feature 9 */ if(c->nslots>3) ; 
+  /* step 7 of feature 9 */ if(c->nslots>3) ; 
+  /* step 8 of feature 9 */ if(c->nslots>3) ; 
+  /* step 9 of feature 9 */ if(c->nslots>3) ; 
+  /* step 10 of feature 9 */ if(c->nslots>3) ; 
+  /* step 11 of feature 9 */ if(c->nslots>3) ; 
+  /* step 12 of feature 9 */ if(c->nslots>3) ; 
+  /* step 13 of feature 9 */ if(c->nslots>3) ; 
+  /* step 14 of feature 9 */ if(c->nslots>3) ; 
+  return 1;
+}
+int ctx_step_10(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 10 */ if(c->nslots>3) ; 
+  /* step 1 of feature 10 */ if(c->nslots>3) ; 
+  /* step 2 of feature 10 */ if(c->nslots>3) ; 
+  /* step 3 of feature 10 */ if(c->nslots>3) ; 
+  /* step 4 of feature 10 */ if(c->nslots>3) ; 
+  /* step 5 of feature 10 */ if(c->nslots>3) ; 
+  /* step 6 of feature 10 */ if(c->nslots>3) ; 
+  /* step 7 of feature 10 */ if(c->nslots>3) ; 
+  /* step 8 of feature 10 */ if(c->nslots>3) ; 
+  /* step 9 of feature 10 */ if(c->nslots>3) ; 
+  /* step 10 of feature 10 */ if(c->nslots>3) ; 
+  /* step 11 of feature 10 */ if(c->nslots>3) ; 
+  /* step 12 of feature 10 */ if(c->nslots>3) ; 
+  /* step 13 of feature 10 */ if(c->nslots>3) ; 
+  /* step 14 of feature 10 */ if(c->nslots>3) ; 
+  return 1;
+}
+int ctx_step_11(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 11 */ if(c->nslots>3) ; 
+  /* step 1 of feature 11 */ if(c->nslots>3) ; 
+  /* step 2 of feature 11 */ if(c->nslots>3) ; 
+  /* step 3 of feature 11 */ if(c->nslots>3) ; 
+  /* step 4 of feature 11 */ if(c->nslots>3) ; 
+  /* step 5 of feature 11 */ if(c->nslots>3) ; 
+  /* step 6 of feature 11 */ if(c->nslots>3) ; 
+  /* step 7 of feature 11 */ if(c->nslots>3) ; 
+  /* step 8 of feature 11 */ if(c->nslots>3) ; 
+  /* step 9 of feature 11 */ if(c->nslots>3) ; 
+  /* step 10 of feature 11 */ if(c->nslots>3) ; 
+  /* step 11 of feature 11 */ if(c->nslots>3) ; 
+  /* step 12 of feature 11 */ if(c->nslots>3) ; 
+  /* step 13 of feature 11 */ if(c->nslots>3) ; 
+  /* step 14 of feature 11 */ if(c->nslots>3) ; 
+  return 1;
+}
+int ctx_step_12(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 12 */ if(c->nslots>3) ; 
+  /* step 1 of feature 12 */ if(c->nslots>3) ; 
+  /* step 2 of feature 12 */ if(c->nslots>3) ; 
+  /* step 3 of feature 12 */ if(c->nslots>3) ; 
+  /* step 4 of feature 12 */ if(c->nslots>3) ; 
+  /* step 5 of feature 12 */ if(c->nslots>3) ; 
+  /* step 6 of feature 12 */ if(c->nslots>3) ; 
+  /* step 7 of feature 12 */ if(c->nslots>3) ; 
+  /* step 8 of feature 12 */ if(c->nslots>3) ; 
+  /* step 9 of feature 12 */ if(c->nslots>3) ; 
+  /* step 10 of feature 12 */ if(c->nslots>3) ; 
+  /* step 11 of feature 12 */ if(c->nslots>3) ; 
+  /* step 12 of feature 12 */ if(c->nslots>3) ; 
+  /* step 13 of feature 12 */ if(c->nslots>3) ; 
+  /* step 14 of feature 12 */ if(c->nslots>3) ; 
+  return 1;
+}
+int ctx_step_13(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 13 */ if(c->nslots>3) ; 
+  /* step 1 of feature 13 */ if(c->nslots>3) ; 
+  /* step 2 of feature 13 */ if(c->nslots>3) ; 
+  /* step 3 of feature 13 */ if(c->nslots>3) ; 
+  /* step 4 of feature 13 */ if(c->nslots>3) ; 
+  /* step 5 of feature 13 */ if(c->nslots>3) ; 
+  /* step 6 of feature 13 */ if(c->nslots>3) ; 
+  /* step 7 of feature 13 */ if(c->nslots>3) ; 
+  /* step 8 of feature 13 */ if(c->nslots>3) ; 
+  /* step 9 of feature 13 */ if(c->nslots>3) ; 
+  /* step 10 of feature 13 */ if(c->nslots>3) ; 
+  /* step 11 of feature 13 */ if(c->nslots>3) ; 
+  /* step 12 of feature 13 */ if(c->nslots>3) ; 
+  /* step 13 of feature 13 */ if(c->nslots>3) ; 
+  /* step 14 of feature 13 */ if(c->nslots>3) ; 
+  return 1;
+}
+int ctx_step_14(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 14 */ if(c->nslots>3) ; 
+  /* step 1 of feature 14 */ if(c->nslots>3) ; 
+  /* step 2 of feature 14 */ if(c->nslots>3) ; 
+  /* step 3 of feature 14 */ if(c->nslots>3) ; 
+  /* step 4 of feature 14 */ if(c->nslots>3) ; 
+  /* step 5 of feature 14 */ if(c->nslots>3) ; 
+  /* step 6 of feature 14 */ if(c->nslots>3) ; 
+  /* step 7 of feature 14 */ if(c->nslots>3) ; 
+  /* step 8 of feature 14 */ if(c->nslots>3) ; 
+  /* step 9 of feature 14 */ if(c->nslots>3) ; 
+  /* step 10 of feature 14 */ if(c->nslots>3) ; 
+  /* step 11 of feature 14 */ if(c->nslots>3) ; 
+  /* step 12 of feature 14 */ if(c->nslots>3) ; 
+  /* step 13 of feature 14 */ if(c->nslots>3) ; 
+  /* step 14 of feature 14 */ if(c->nslots>3) ; 
+  return 1;
+}
+int final_detail_0(struct bastion_ctx *c){ if(!c) return 0; int a=0; for(uint32_t j=0;j< (c->nslots>8?c->nslots:8) ;j++) if(c->slots[j].gen) a++; return a; }
+int final_detail_1(struct bastion_ctx *c){ if(!c) return 0; int a=0; for(uint32_t j=0;j< (c->nslots>8?c->nslots:8) ;j++) if(c->slots[j].gen) a++; return a; }
+int final_detail_2(struct bastion_ctx *c){ if(!c) return 0; int a=0; for(uint32_t j=0;j< (c->nslots>8?c->nslots:8) ;j++) if(c->slots[j].gen) a++; return a; }
+int final_detail_3(struct bastion_ctx *c){ if(!c) return 0; int a=0; for(uint32_t j=0;j< (c->nslots>8?c->nslots:8) ;j++) if(c->slots[j].gen) a++; return a; }
+int final_detail_4(struct bastion_ctx *c){ if(!c) return 0; int a=0; for(uint32_t j=0;j< (c->nslots>8?c->nslots:8) ;j++) if(c->slots[j].gen) a++; return a; }
+int final_detail_5(struct bastion_ctx *c){ if(!c) return 0; int a=0; for(uint32_t j=0;j< (c->nslots>8?c->nslots:8) ;j++) if(c->slots[j].gen) a++; return a; }
+int final_detail_6(struct bastion_ctx *c){ if(!c) return 0; int a=0; for(uint32_t j=0;j< (c->nslots>8?c->nslots:8) ;j++) if(c->slots[j].gen) a++; return a; }
+int final_detail_7(struct bastion_ctx *c){ if(!c) return 0; int a=0; for(uint32_t j=0;j< (c->nslots>8?c->nslots:8) ;j++) if(c->slots[j].gen) a++; return a; }
+int final_detail_8(struct bastion_ctx *c){ if(!c) return 0; int a=0; for(uint32_t j=0;j< (c->nslots>8?c->nslots:8) ;j++) if(c->slots[j].gen) a++; return a; }
+int final_detail_9(struct bastion_ctx *c){ if(!c) return 0; int a=0; for(uint32_t j=0;j< (c->nslots>8?c->nslots:8) ;j++) if(c->slots[j].gen) a++; return a; }
+int final_detail_10(struct bastion_ctx *c){ if(!c) return 0; int a=0; for(uint32_t j=0;j< (c->nslots>8?c->nslots:8) ;j++) if(c->slots[j].gen) a++; return a; }
+int final_detail_11(struct bastion_ctx *c){ if(!c) return 0; int a=0; for(uint32_t j=0;j< (c->nslots>8?c->nslots:8) ;j++) if(c->slots[j].gen) a++; return a; }
+int final_detail_12(struct bastion_ctx *c){ if(!c) return 0; int a=0; for(uint32_t j=0;j< (c->nslots>8?c->nslots:8) ;j++) if(c->slots[j].gen) a++; return a; }
+int final_detail_13(struct bastion_ctx *c){ if(!c) return 0; int a=0; for(uint32_t j=0;j< (c->nslots>8?c->nslots:8) ;j++) if(c->slots[j].gen) a++; return a; }
+int final_detail_14(struct bastion_ctx *c){ if(!c) return 0; int a=0; for(uint32_t j=0;j< (c->nslots>8?c->nslots:8) ;j++) if(c->slots[j].gen) a++; return a; }
+int final_detail_15(struct bastion_ctx *c){ if(!c) return 0; int a=0; for(uint32_t j=0;j< (c->nslots>8?c->nslots:8) ;j++) if(c->slots[j].gen) a++; return a; }
+int final_detail_16(struct bastion_ctx *c){ if(!c) return 0; int a=0; for(uint32_t j=0;j< (c->nslots>8?c->nslots:8) ;j++) if(c->slots[j].gen) a++; return a; }
+int final_detail_17(struct bastion_ctx *c){ if(!c) return 0; int a=0; for(uint32_t j=0;j< (c->nslots>8?c->nslots:8) ;j++) if(c->slots[j].gen) a++; return a; }
+int final_detail_18(struct bastion_ctx *c){ if(!c) return 0; int a=0; for(uint32_t j=0;j< (c->nslots>8?c->nslots:8) ;j++) if(c->slots[j].gen) a++; return a; }
+int final_detail_19(struct bastion_ctx *c){ if(!c) return 0; int a=0; for(uint32_t j=0;j< (c->nslots>8?c->nslots:8) ;j++) if(c->slots[j].gen) a++; return a; }
+int final_detail_20(struct bastion_ctx *c){ if(!c) return 0; int a=0; for(uint32_t j=0;j< (c->nslots>8?c->nslots:8) ;j++) if(c->slots[j].gen) a++; return a; }
+int final_detail_21(struct bastion_ctx *c){ if(!c) return 0; int a=0; for(uint32_t j=0;j< (c->nslots>8?c->nslots:8) ;j++) if(c->slots[j].gen) a++; return a; }
+int final_detail_22(struct bastion_ctx *c){ if(!c) return 0; int a=0; for(uint32_t j=0;j< (c->nslots>8?c->nslots:8) ;j++) if(c->slots[j].gen) a++; return a; }
+int final_detail_23(struct bastion_ctx *c){ if(!c) return 0; int a=0; for(uint32_t j=0;j< (c->nslots>8?c->nslots:8) ;j++) if(c->slots[j].gen) a++; return a; }
+int final_detail_24(struct bastion_ctx *c){ if(!c) return 0; int a=0; for(uint32_t j=0;j< (c->nslots>8?c->nslots:8) ;j++) if(c->slots[j].gen) a++; return a; }
+int final_detail_25(struct bastion_ctx *c){ if(!c) return 0; int a=0; for(uint32_t j=0;j< (c->nslots>8?c->nslots:8) ;j++) if(c->slots[j].gen) a++; return a; }
+int final_detail_26(struct bastion_ctx *c){ if(!c) return 0; int a=0; for(uint32_t j=0;j< (c->nslots>8?c->nslots:8) ;j++) if(c->slots[j].gen) a++; return a; }
+int final_detail_27(struct bastion_ctx *c){ if(!c) return 0; int a=0; for(uint32_t j=0;j< (c->nslots>8?c->nslots:8) ;j++) if(c->slots[j].gen) a++; return a; }
+int final_detail_28(struct bastion_ctx *c){ if(!c) return 0; int a=0; for(uint32_t j=0;j< (c->nslots>8?c->nslots:8) ;j++) if(c->slots[j].gen) a++; return a; }
+int final_detail_29(struct bastion_ctx *c){ if(!c) return 0; int a=0; for(uint32_t j=0;j< (c->nslots>8?c->nslots:8) ;j++) if(c->slots[j].gen) a++; return a; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

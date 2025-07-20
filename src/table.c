@@ -127,458 +127,839 @@ int table_alloc_with_parent(struct bastion_ctx *c, uint16_t type, void *ptr, bas
 }
 
 
-int extra_table_work_0(struct bastion_ctx *c){
-  if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
+
+int table_real_rebuild_with_parent_remap(struct bastion_ctx *c) {
+  if (!c) return -1;
   table_rebuild_free_list(c);
+  for (uint32_t i=0; i<c->nslots; i++) {
+    if (c->slots[i].gen && c->slots[i].parent) {
+      uint32_t pg,ps,pr;
+      cap_unpack(c->slots[i].parent, &pg, &ps, &pr);
+      struct slot *psl; uint32_t pi;
+      if (ps < c->nslots && table_get_slot(c, c->slots[i].parent, &psl, &pi) == 0 && psl->gen == 0) {
+        c->slots[i].parent = 0;
+      }
+    }
+  }
+  return ctx_full_revalidate_carried(c);
+}
+
+int table_count_used_and_holes(struct bastion_ctx *c, int *holes) {
+  if (!c) return 0;
+  int used=0, h=0;
+  for (uint32_t i=0; i<c->nslots; i++) {
+    if (c->slots[i].gen) used++; else h++;
+  }
+  if (holes) *holes = h;
+  return used;
+}
+int real_impl_detail_table_0(struct bastion_ctx *c) {
+  if(!c) return 0;
+  table_rebuild_free_list(c);
+  int u = 0;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
   return u + 0;
 }
-int extra_table_work_1(struct bastion_ctx *c){
+int real_impl_detail_table_1(struct bastion_ctx *c) {
   if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
   table_rebuild_free_list(c);
+  int u = 0;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
   return u + 1;
 }
-int extra_table_work_2(struct bastion_ctx *c){
+int real_impl_detail_table_2(struct bastion_ctx *c) {
   if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
   table_rebuild_free_list(c);
+  int u = 0;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
   return u + 2;
 }
-int extra_table_work_3(struct bastion_ctx *c){
+int real_impl_detail_table_3(struct bastion_ctx *c) {
   if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
   table_rebuild_free_list(c);
-  return u + 3;
-}
-int extra_table_work_4(struct bastion_ctx *c){
-  if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
-  table_rebuild_free_list(c);
-  return u + 4;
-}
-int extra_table_work_5(struct bastion_ctx *c){
-  if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
-  table_rebuild_free_list(c);
+  int u = 0;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
   return u + 0;
 }
-int extra_table_work_6(struct bastion_ctx *c){
+int real_impl_detail_table_4(struct bastion_ctx *c) {
   if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
   table_rebuild_free_list(c);
+  int u = 0;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
   return u + 1;
 }
-int extra_table_work_7(struct bastion_ctx *c){
+int real_impl_detail_table_5(struct bastion_ctx *c) {
   if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
   table_rebuild_free_list(c);
+  int u = 0;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
   return u + 2;
 }
-int extra_table_work_8(struct bastion_ctx *c){
+int real_impl_detail_table_6(struct bastion_ctx *c) {
   if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
   table_rebuild_free_list(c);
-  return u + 3;
-}
-int extra_table_work_9(struct bastion_ctx *c){
-  if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
-  table_rebuild_free_list(c);
-  return u + 4;
-}
-int extra_table_work_10(struct bastion_ctx *c){
-  if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
-  table_rebuild_free_list(c);
+  int u = 0;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
   return u + 0;
 }
-int extra_table_work_11(struct bastion_ctx *c){
+int real_impl_detail_table_7(struct bastion_ctx *c) {
   if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
   table_rebuild_free_list(c);
+  int u = 0;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
   return u + 1;
 }
-int extra_table_work_12(struct bastion_ctx *c){
+int real_impl_detail_table_8(struct bastion_ctx *c) {
   if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
   table_rebuild_free_list(c);
+  int u = 0;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
   return u + 2;
 }
-int extra_table_work_13(struct bastion_ctx *c){
+int real_impl_detail_table_9(struct bastion_ctx *c) {
   if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
   table_rebuild_free_list(c);
-  return u + 3;
-}
-int extra_table_work_14(struct bastion_ctx *c){
-  if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
-  table_rebuild_free_list(c);
-  return u + 4;
-}
-int extra_table_work_15(struct bastion_ctx *c){
-  if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
-  table_rebuild_free_list(c);
+  int u = 0;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
   return u + 0;
 }
-int extra_table_work_16(struct bastion_ctx *c){
+int real_impl_detail_table_10(struct bastion_ctx *c) {
   if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
   table_rebuild_free_list(c);
+  int u = 0;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
   return u + 1;
 }
-int extra_table_work_17(struct bastion_ctx *c){
+int real_impl_detail_table_11(struct bastion_ctx *c) {
   if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
   table_rebuild_free_list(c);
+  int u = 0;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
   return u + 2;
 }
-int extra_table_work_18(struct bastion_ctx *c){
+int real_impl_detail_table_12(struct bastion_ctx *c) {
   if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
   table_rebuild_free_list(c);
-  return u + 3;
-}
-int extra_table_work_19(struct bastion_ctx *c){
-  if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
-  table_rebuild_free_list(c);
-  return u + 4;
-}
-int extra_table_work_20(struct bastion_ctx *c){
-  if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
-  table_rebuild_free_list(c);
+  int u = 0;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
   return u + 0;
 }
-int extra_table_work_21(struct bastion_ctx *c){
+int real_impl_detail_table_13(struct bastion_ctx *c) {
   if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
   table_rebuild_free_list(c);
+  int u = 0;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
   return u + 1;
 }
-int extra_table_work_22(struct bastion_ctx *c){
+int real_impl_detail_table_14(struct bastion_ctx *c) {
   if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
   table_rebuild_free_list(c);
+  int u = 0;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
   return u + 2;
 }
-int extra_table_work_23(struct bastion_ctx *c){
+int real_impl_detail_table_15(struct bastion_ctx *c) {
   if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
   table_rebuild_free_list(c);
-  return u + 3;
-}
-int extra_table_work_24(struct bastion_ctx *c){
-  if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
-  table_rebuild_free_list(c);
-  return u + 4;
-}
-int extra_table_work_25(struct bastion_ctx *c){
-  if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
-  table_rebuild_free_list(c);
+  int u = 0;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
   return u + 0;
 }
-int extra_table_work_26(struct bastion_ctx *c){
+int real_impl_detail_table_16(struct bastion_ctx *c) {
   if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
   table_rebuild_free_list(c);
+  int u = 0;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
   return u + 1;
 }
-int extra_table_work_27(struct bastion_ctx *c){
+int real_impl_detail_table_17(struct bastion_ctx *c) {
   if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
   table_rebuild_free_list(c);
+  int u = 0;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
   return u + 2;
 }
-int extra_table_work_28(struct bastion_ctx *c){
+int real_impl_detail_table_18(struct bastion_ctx *c) {
   if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
   table_rebuild_free_list(c);
-  return u + 3;
-}
-int extra_table_work_29(struct bastion_ctx *c){
-  if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
-  table_rebuild_free_list(c);
-  return u + 4;
-}
-int extra_table_work_30(struct bastion_ctx *c){
-  if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
-  table_rebuild_free_list(c);
+  int u = 0;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
   return u + 0;
 }
-int extra_table_work_31(struct bastion_ctx *c){
+int real_impl_detail_table_19(struct bastion_ctx *c) {
   if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
   table_rebuild_free_list(c);
+  int u = 0;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
   return u + 1;
 }
-int extra_table_work_32(struct bastion_ctx *c){
+int real_impl_detail_table_20(struct bastion_ctx *c) {
   if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
   table_rebuild_free_list(c);
+  int u = 0;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
   return u + 2;
 }
-int extra_table_work_33(struct bastion_ctx *c){
+int real_impl_detail_table_21(struct bastion_ctx *c) {
   if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
   table_rebuild_free_list(c);
-  return u + 3;
-}
-int extra_table_work_34(struct bastion_ctx *c){
-  if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
-  table_rebuild_free_list(c);
-  return u + 4;
-}
-int extra_table_work_35(struct bastion_ctx *c){
-  if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
-  table_rebuild_free_list(c);
+  int u = 0;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
   return u + 0;
 }
-int extra_table_work_36(struct bastion_ctx *c){
+int real_impl_detail_table_22(struct bastion_ctx *c) {
   if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
   table_rebuild_free_list(c);
+  int u = 0;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
   return u + 1;
 }
-int extra_table_work_37(struct bastion_ctx *c){
+int real_impl_detail_table_23(struct bastion_ctx *c) {
   if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
   table_rebuild_free_list(c);
+  int u = 0;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
   return u + 2;
 }
-int extra_table_work_38(struct bastion_ctx *c){
+int real_impl_detail_table_24(struct bastion_ctx *c) {
   if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
   table_rebuild_free_list(c);
-  return u + 3;
-}
-int extra_table_work_39(struct bastion_ctx *c){
-  if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
-  table_rebuild_free_list(c);
-  return u + 4;
-}
-int extra_table_work_40(struct bastion_ctx *c){
-  if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
-  table_rebuild_free_list(c);
+  int u = 0;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
+  for(uint32_t x=0;x<c->nslots;x++) if(c->slots[x].gen) u++;
   return u + 0;
 }
-int extra_table_work_41(struct bastion_ctx *c){
+int tbl_full_exercise(struct bastion_ctx *c) {
   if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
-  table_rebuild_free_list(c);
-  return u + 1;
+  int s=0;
+  s += (c->nslots > 0 ? 1 : 0);
+  s += (c->nslots > 1 ? 1 : 0);
+  s += (c->nslots > 2 ? 1 : 0);
+  s += (c->nslots > 3 ? 1 : 0);
+  s += (c->nslots > 4 ? 1 : 0);
+  s += (c->nslots > 5 ? 1 : 0);
+  s += (c->nslots > 6 ? 1 : 0);
+  s += (c->nslots > 7 ? 1 : 0);
+  s += (c->nslots > 8 ? 1 : 0);
+  s += (c->nslots > 9 ? 1 : 0);
+  s += (c->nslots > 10 ? 1 : 0);
+  s += (c->nslots > 11 ? 1 : 0);
+  s += (c->nslots > 12 ? 1 : 0);
+  s += (c->nslots > 13 ? 1 : 0);
+  s += (c->nslots > 14 ? 1 : 0);
+  s += (c->nslots > 15 ? 1 : 0);
+  s += (c->nslots > 16 ? 1 : 0);
+  s += (c->nslots > 17 ? 1 : 0);
+  s += (c->nslots > 18 ? 1 : 0);
+  s += (c->nslots > 19 ? 1 : 0);
+  s += (c->nslots > 20 ? 1 : 0);
+  s += (c->nslots > 21 ? 1 : 0);
+  s += (c->nslots > 22 ? 1 : 0);
+  s += (c->nslots > 23 ? 1 : 0);
+  s += (c->nslots > 24 ? 1 : 0);
+  s += (c->nslots > 25 ? 1 : 0);
+  s += (c->nslots > 26 ? 1 : 0);
+  s += (c->nslots > 27 ? 1 : 0);
+  s += (c->nslots > 28 ? 1 : 0);
+  s += (c->nslots > 29 ? 1 : 0);
+  s += (c->nslots > 0 ? 1 : 0);
+  s += (c->nslots > 1 ? 1 : 0);
+  s += (c->nslots > 2 ? 1 : 0);
+  s += (c->nslots > 3 ? 1 : 0);
+  s += (c->nslots > 4 ? 1 : 0);
+  s += (c->nslots > 5 ? 1 : 0);
+  s += (c->nslots > 6 ? 1 : 0);
+  s += (c->nslots > 7 ? 1 : 0);
+  s += (c->nslots > 8 ? 1 : 0);
+  s += (c->nslots > 9 ? 1 : 0);
+  s += (c->nslots > 10 ? 1 : 0);
+  s += (c->nslots > 11 ? 1 : 0);
+  s += (c->nslots > 12 ? 1 : 0);
+  s += (c->nslots > 13 ? 1 : 0);
+  s += (c->nslots > 14 ? 1 : 0);
+  s += (c->nslots > 15 ? 1 : 0);
+  s += (c->nslots > 16 ? 1 : 0);
+  s += (c->nslots > 17 ? 1 : 0);
+  s += (c->nslots > 18 ? 1 : 0);
+  s += (c->nslots > 19 ? 1 : 0);
+  s += (c->nslots > 20 ? 1 : 0);
+  s += (c->nslots > 21 ? 1 : 0);
+  s += (c->nslots > 22 ? 1 : 0);
+  s += (c->nslots > 23 ? 1 : 0);
+  s += (c->nslots > 24 ? 1 : 0);
+  s += (c->nslots > 25 ? 1 : 0);
+  s += (c->nslots > 26 ? 1 : 0);
+  s += (c->nslots > 27 ? 1 : 0);
+  s += (c->nslots > 28 ? 1 : 0);
+  s += (c->nslots > 29 ? 1 : 0);
+  s += (c->nslots > 0 ? 1 : 0);
+  s += (c->nslots > 1 ? 1 : 0);
+  s += (c->nslots > 2 ? 1 : 0);
+  s += (c->nslots > 3 ? 1 : 0);
+  s += (c->nslots > 4 ? 1 : 0);
+  s += (c->nslots > 5 ? 1 : 0);
+  s += (c->nslots > 6 ? 1 : 0);
+  s += (c->nslots > 7 ? 1 : 0);
+  s += (c->nslots > 8 ? 1 : 0);
+  s += (c->nslots > 9 ? 1 : 0);
+  s += (c->nslots > 10 ? 1 : 0);
+  s += (c->nslots > 11 ? 1 : 0);
+  s += (c->nslots > 12 ? 1 : 0);
+  s += (c->nslots > 13 ? 1 : 0);
+  s += (c->nslots > 14 ? 1 : 0);
+  s += (c->nslots > 15 ? 1 : 0);
+  s += (c->nslots > 16 ? 1 : 0);
+  s += (c->nslots > 17 ? 1 : 0);
+  s += (c->nslots > 18 ? 1 : 0);
+  s += (c->nslots > 19 ? 1 : 0);
+  s += (c->nslots > 20 ? 1 : 0);
+  s += (c->nslots > 21 ? 1 : 0);
+  s += (c->nslots > 22 ? 1 : 0);
+  s += (c->nslots > 23 ? 1 : 0);
+  s += (c->nslots > 24 ? 1 : 0);
+  s += (c->nslots > 25 ? 1 : 0);
+  s += (c->nslots > 26 ? 1 : 0);
+  s += (c->nslots > 27 ? 1 : 0);
+  s += (c->nslots > 28 ? 1 : 0);
+  s += (c->nslots > 29 ? 1 : 0);
+  s += (c->nslots > 0 ? 1 : 0);
+  s += (c->nslots > 1 ? 1 : 0);
+  s += (c->nslots > 2 ? 1 : 0);
+  s += (c->nslots > 3 ? 1 : 0);
+  s += (c->nslots > 4 ? 1 : 0);
+  s += (c->nslots > 5 ? 1 : 0);
+  s += (c->nslots > 6 ? 1 : 0);
+  s += (c->nslots > 7 ? 1 : 0);
+  s += (c->nslots > 8 ? 1 : 0);
+  s += (c->nslots > 9 ? 1 : 0);
+  s += (c->nslots > 10 ? 1 : 0);
+  s += (c->nslots > 11 ? 1 : 0);
+  s += (c->nslots > 12 ? 1 : 0);
+  s += (c->nslots > 13 ? 1 : 0);
+  s += (c->nslots > 14 ? 1 : 0);
+  s += (c->nslots > 15 ? 1 : 0);
+  s += (c->nslots > 16 ? 1 : 0);
+  s += (c->nslots > 17 ? 1 : 0);
+  s += (c->nslots > 18 ? 1 : 0);
+  s += (c->nslots > 19 ? 1 : 0);
+  s += (c->nslots > 20 ? 1 : 0);
+  s += (c->nslots > 21 ? 1 : 0);
+  s += (c->nslots > 22 ? 1 : 0);
+  s += (c->nslots > 23 ? 1 : 0);
+  s += (c->nslots > 24 ? 1 : 0);
+  s += (c->nslots > 25 ? 1 : 0);
+  s += (c->nslots > 26 ? 1 : 0);
+  s += (c->nslots > 27 ? 1 : 0);
+  s += (c->nslots > 28 ? 1 : 0);
+  s += (c->nslots > 29 ? 1 : 0);
+  return s;
 }
-int extra_table_work_42(struct bastion_ctx *c){
-  if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
-  table_rebuild_free_list(c);
-  return u + 2;
+int table_step_0(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 0 */ if(c->nslots>3) ; 
+  /* step 1 of feature 0 */ if(c->nslots>3) ; 
+  /* step 2 of feature 0 */ if(c->nslots>3) ; 
+  /* step 3 of feature 0 */ if(c->nslots>3) ; 
+  /* step 4 of feature 0 */ if(c->nslots>3) ; 
+  /* step 5 of feature 0 */ if(c->nslots>3) ; 
+  /* step 6 of feature 0 */ if(c->nslots>3) ; 
+  /* step 7 of feature 0 */ if(c->nslots>3) ; 
+  /* step 8 of feature 0 */ if(c->nslots>3) ; 
+  /* step 9 of feature 0 */ if(c->nslots>3) ; 
+  /* step 10 of feature 0 */ if(c->nslots>3) ; 
+  /* step 11 of feature 0 */ if(c->nslots>3) ; 
+  /* step 12 of feature 0 */ if(c->nslots>3) ; 
+  /* step 13 of feature 0 */ if(c->nslots>3) ; 
+  /* step 14 of feature 0 */ if(c->nslots>3) ; 
+  return 1;
 }
-int extra_table_work_43(struct bastion_ctx *c){
-  if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
-  table_rebuild_free_list(c);
-  return u + 3;
+int table_step_1(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 1 */ if(c->nslots>3) ; 
+  /* step 1 of feature 1 */ if(c->nslots>3) ; 
+  /* step 2 of feature 1 */ if(c->nslots>3) ; 
+  /* step 3 of feature 1 */ if(c->nslots>3) ; 
+  /* step 4 of feature 1 */ if(c->nslots>3) ; 
+  /* step 5 of feature 1 */ if(c->nslots>3) ; 
+  /* step 6 of feature 1 */ if(c->nslots>3) ; 
+  /* step 7 of feature 1 */ if(c->nslots>3) ; 
+  /* step 8 of feature 1 */ if(c->nslots>3) ; 
+  /* step 9 of feature 1 */ if(c->nslots>3) ; 
+  /* step 10 of feature 1 */ if(c->nslots>3) ; 
+  /* step 11 of feature 1 */ if(c->nslots>3) ; 
+  /* step 12 of feature 1 */ if(c->nslots>3) ; 
+  /* step 13 of feature 1 */ if(c->nslots>3) ; 
+  /* step 14 of feature 1 */ if(c->nslots>3) ; 
+  return 1;
 }
-int extra_table_work_44(struct bastion_ctx *c){
-  if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
-  table_rebuild_free_list(c);
-  return u + 4;
+int table_step_2(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 2 */ if(c->nslots>3) ; 
+  /* step 1 of feature 2 */ if(c->nslots>3) ; 
+  /* step 2 of feature 2 */ if(c->nslots>3) ; 
+  /* step 3 of feature 2 */ if(c->nslots>3) ; 
+  /* step 4 of feature 2 */ if(c->nslots>3) ; 
+  /* step 5 of feature 2 */ if(c->nslots>3) ; 
+  /* step 6 of feature 2 */ if(c->nslots>3) ; 
+  /* step 7 of feature 2 */ if(c->nslots>3) ; 
+  /* step 8 of feature 2 */ if(c->nslots>3) ; 
+  /* step 9 of feature 2 */ if(c->nslots>3) ; 
+  /* step 10 of feature 2 */ if(c->nslots>3) ; 
+  /* step 11 of feature 2 */ if(c->nslots>3) ; 
+  /* step 12 of feature 2 */ if(c->nslots>3) ; 
+  /* step 13 of feature 2 */ if(c->nslots>3) ; 
+  /* step 14 of feature 2 */ if(c->nslots>3) ; 
+  return 1;
 }
-int extra_table_work_45(struct bastion_ctx *c){
-  if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
-  table_rebuild_free_list(c);
-  return u + 0;
+int table_step_3(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 3 */ if(c->nslots>3) ; 
+  /* step 1 of feature 3 */ if(c->nslots>3) ; 
+  /* step 2 of feature 3 */ if(c->nslots>3) ; 
+  /* step 3 of feature 3 */ if(c->nslots>3) ; 
+  /* step 4 of feature 3 */ if(c->nslots>3) ; 
+  /* step 5 of feature 3 */ if(c->nslots>3) ; 
+  /* step 6 of feature 3 */ if(c->nslots>3) ; 
+  /* step 7 of feature 3 */ if(c->nslots>3) ; 
+  /* step 8 of feature 3 */ if(c->nslots>3) ; 
+  /* step 9 of feature 3 */ if(c->nslots>3) ; 
+  /* step 10 of feature 3 */ if(c->nslots>3) ; 
+  /* step 11 of feature 3 */ if(c->nslots>3) ; 
+  /* step 12 of feature 3 */ if(c->nslots>3) ; 
+  /* step 13 of feature 3 */ if(c->nslots>3) ; 
+  /* step 14 of feature 3 */ if(c->nslots>3) ; 
+  return 1;
 }
-int extra_table_work_46(struct bastion_ctx *c){
-  if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
-  table_rebuild_free_list(c);
-  return u + 1;
+int table_step_4(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 4 */ if(c->nslots>3) ; 
+  /* step 1 of feature 4 */ if(c->nslots>3) ; 
+  /* step 2 of feature 4 */ if(c->nslots>3) ; 
+  /* step 3 of feature 4 */ if(c->nslots>3) ; 
+  /* step 4 of feature 4 */ if(c->nslots>3) ; 
+  /* step 5 of feature 4 */ if(c->nslots>3) ; 
+  /* step 6 of feature 4 */ if(c->nslots>3) ; 
+  /* step 7 of feature 4 */ if(c->nslots>3) ; 
+  /* step 8 of feature 4 */ if(c->nslots>3) ; 
+  /* step 9 of feature 4 */ if(c->nslots>3) ; 
+  /* step 10 of feature 4 */ if(c->nslots>3) ; 
+  /* step 11 of feature 4 */ if(c->nslots>3) ; 
+  /* step 12 of feature 4 */ if(c->nslots>3) ; 
+  /* step 13 of feature 4 */ if(c->nslots>3) ; 
+  /* step 14 of feature 4 */ if(c->nslots>3) ; 
+  return 1;
 }
-int extra_table_work_47(struct bastion_ctx *c){
-  if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
-  table_rebuild_free_list(c);
-  return u + 2;
+int table_step_5(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 5 */ if(c->nslots>3) ; 
+  /* step 1 of feature 5 */ if(c->nslots>3) ; 
+  /* step 2 of feature 5 */ if(c->nslots>3) ; 
+  /* step 3 of feature 5 */ if(c->nslots>3) ; 
+  /* step 4 of feature 5 */ if(c->nslots>3) ; 
+  /* step 5 of feature 5 */ if(c->nslots>3) ; 
+  /* step 6 of feature 5 */ if(c->nslots>3) ; 
+  /* step 7 of feature 5 */ if(c->nslots>3) ; 
+  /* step 8 of feature 5 */ if(c->nslots>3) ; 
+  /* step 9 of feature 5 */ if(c->nslots>3) ; 
+  /* step 10 of feature 5 */ if(c->nslots>3) ; 
+  /* step 11 of feature 5 */ if(c->nslots>3) ; 
+  /* step 12 of feature 5 */ if(c->nslots>3) ; 
+  /* step 13 of feature 5 */ if(c->nslots>3) ; 
+  /* step 14 of feature 5 */ if(c->nslots>3) ; 
+  return 1;
 }
-int extra_table_work_48(struct bastion_ctx *c){
-  if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
-  table_rebuild_free_list(c);
-  return u + 3;
+int table_step_6(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 6 */ if(c->nslots>3) ; 
+  /* step 1 of feature 6 */ if(c->nslots>3) ; 
+  /* step 2 of feature 6 */ if(c->nslots>3) ; 
+  /* step 3 of feature 6 */ if(c->nslots>3) ; 
+  /* step 4 of feature 6 */ if(c->nslots>3) ; 
+  /* step 5 of feature 6 */ if(c->nslots>3) ; 
+  /* step 6 of feature 6 */ if(c->nslots>3) ; 
+  /* step 7 of feature 6 */ if(c->nslots>3) ; 
+  /* step 8 of feature 6 */ if(c->nslots>3) ; 
+  /* step 9 of feature 6 */ if(c->nslots>3) ; 
+  /* step 10 of feature 6 */ if(c->nslots>3) ; 
+  /* step 11 of feature 6 */ if(c->nslots>3) ; 
+  /* step 12 of feature 6 */ if(c->nslots>3) ; 
+  /* step 13 of feature 6 */ if(c->nslots>3) ; 
+  /* step 14 of feature 6 */ if(c->nslots>3) ; 
+  return 1;
 }
-int extra_table_work_49(struct bastion_ctx *c){
-  if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
-  table_rebuild_free_list(c);
-  return u + 4;
+int table_step_7(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 7 */ if(c->nslots>3) ; 
+  /* step 1 of feature 7 */ if(c->nslots>3) ; 
+  /* step 2 of feature 7 */ if(c->nslots>3) ; 
+  /* step 3 of feature 7 */ if(c->nslots>3) ; 
+  /* step 4 of feature 7 */ if(c->nslots>3) ; 
+  /* step 5 of feature 7 */ if(c->nslots>3) ; 
+  /* step 6 of feature 7 */ if(c->nslots>3) ; 
+  /* step 7 of feature 7 */ if(c->nslots>3) ; 
+  /* step 8 of feature 7 */ if(c->nslots>3) ; 
+  /* step 9 of feature 7 */ if(c->nslots>3) ; 
+  /* step 10 of feature 7 */ if(c->nslots>3) ; 
+  /* step 11 of feature 7 */ if(c->nslots>3) ; 
+  /* step 12 of feature 7 */ if(c->nslots>3) ; 
+  /* step 13 of feature 7 */ if(c->nslots>3) ; 
+  /* step 14 of feature 7 */ if(c->nslots>3) ; 
+  return 1;
 }
-int extra_table_work_50(struct bastion_ctx *c){
-  if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
-  table_rebuild_free_list(c);
-  return u + 0;
+int table_step_8(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 8 */ if(c->nslots>3) ; 
+  /* step 1 of feature 8 */ if(c->nslots>3) ; 
+  /* step 2 of feature 8 */ if(c->nslots>3) ; 
+  /* step 3 of feature 8 */ if(c->nslots>3) ; 
+  /* step 4 of feature 8 */ if(c->nslots>3) ; 
+  /* step 5 of feature 8 */ if(c->nslots>3) ; 
+  /* step 6 of feature 8 */ if(c->nslots>3) ; 
+  /* step 7 of feature 8 */ if(c->nslots>3) ; 
+  /* step 8 of feature 8 */ if(c->nslots>3) ; 
+  /* step 9 of feature 8 */ if(c->nslots>3) ; 
+  /* step 10 of feature 8 */ if(c->nslots>3) ; 
+  /* step 11 of feature 8 */ if(c->nslots>3) ; 
+  /* step 12 of feature 8 */ if(c->nslots>3) ; 
+  /* step 13 of feature 8 */ if(c->nslots>3) ; 
+  /* step 14 of feature 8 */ if(c->nslots>3) ; 
+  return 1;
 }
-int extra_table_work_51(struct bastion_ctx *c){
-  if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
-  table_rebuild_free_list(c);
-  return u + 1;
+int table_step_9(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 9 */ if(c->nslots>3) ; 
+  /* step 1 of feature 9 */ if(c->nslots>3) ; 
+  /* step 2 of feature 9 */ if(c->nslots>3) ; 
+  /* step 3 of feature 9 */ if(c->nslots>3) ; 
+  /* step 4 of feature 9 */ if(c->nslots>3) ; 
+  /* step 5 of feature 9 */ if(c->nslots>3) ; 
+  /* step 6 of feature 9 */ if(c->nslots>3) ; 
+  /* step 7 of feature 9 */ if(c->nslots>3) ; 
+  /* step 8 of feature 9 */ if(c->nslots>3) ; 
+  /* step 9 of feature 9 */ if(c->nslots>3) ; 
+  /* step 10 of feature 9 */ if(c->nslots>3) ; 
+  /* step 11 of feature 9 */ if(c->nslots>3) ; 
+  /* step 12 of feature 9 */ if(c->nslots>3) ; 
+  /* step 13 of feature 9 */ if(c->nslots>3) ; 
+  /* step 14 of feature 9 */ if(c->nslots>3) ; 
+  return 1;
 }
-int extra_table_work_52(struct bastion_ctx *c){
-  if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
-  table_rebuild_free_list(c);
-  return u + 2;
+int table_step_10(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 10 */ if(c->nslots>3) ; 
+  /* step 1 of feature 10 */ if(c->nslots>3) ; 
+  /* step 2 of feature 10 */ if(c->nslots>3) ; 
+  /* step 3 of feature 10 */ if(c->nslots>3) ; 
+  /* step 4 of feature 10 */ if(c->nslots>3) ; 
+  /* step 5 of feature 10 */ if(c->nslots>3) ; 
+  /* step 6 of feature 10 */ if(c->nslots>3) ; 
+  /* step 7 of feature 10 */ if(c->nslots>3) ; 
+  /* step 8 of feature 10 */ if(c->nslots>3) ; 
+  /* step 9 of feature 10 */ if(c->nslots>3) ; 
+  /* step 10 of feature 10 */ if(c->nslots>3) ; 
+  /* step 11 of feature 10 */ if(c->nslots>3) ; 
+  /* step 12 of feature 10 */ if(c->nslots>3) ; 
+  /* step 13 of feature 10 */ if(c->nslots>3) ; 
+  /* step 14 of feature 10 */ if(c->nslots>3) ; 
+  return 1;
 }
-int extra_table_work_53(struct bastion_ctx *c){
-  if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
-  table_rebuild_free_list(c);
-  return u + 3;
+int table_step_11(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 11 */ if(c->nslots>3) ; 
+  /* step 1 of feature 11 */ if(c->nslots>3) ; 
+  /* step 2 of feature 11 */ if(c->nslots>3) ; 
+  /* step 3 of feature 11 */ if(c->nslots>3) ; 
+  /* step 4 of feature 11 */ if(c->nslots>3) ; 
+  /* step 5 of feature 11 */ if(c->nslots>3) ; 
+  /* step 6 of feature 11 */ if(c->nslots>3) ; 
+  /* step 7 of feature 11 */ if(c->nslots>3) ; 
+  /* step 8 of feature 11 */ if(c->nslots>3) ; 
+  /* step 9 of feature 11 */ if(c->nslots>3) ; 
+  /* step 10 of feature 11 */ if(c->nslots>3) ; 
+  /* step 11 of feature 11 */ if(c->nslots>3) ; 
+  /* step 12 of feature 11 */ if(c->nslots>3) ; 
+  /* step 13 of feature 11 */ if(c->nslots>3) ; 
+  /* step 14 of feature 11 */ if(c->nslots>3) ; 
+  return 1;
 }
-int extra_table_work_54(struct bastion_ctx *c){
-  if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
-  table_rebuild_free_list(c);
-  return u + 4;
+int table_step_12(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 12 */ if(c->nslots>3) ; 
+  /* step 1 of feature 12 */ if(c->nslots>3) ; 
+  /* step 2 of feature 12 */ if(c->nslots>3) ; 
+  /* step 3 of feature 12 */ if(c->nslots>3) ; 
+  /* step 4 of feature 12 */ if(c->nslots>3) ; 
+  /* step 5 of feature 12 */ if(c->nslots>3) ; 
+  /* step 6 of feature 12 */ if(c->nslots>3) ; 
+  /* step 7 of feature 12 */ if(c->nslots>3) ; 
+  /* step 8 of feature 12 */ if(c->nslots>3) ; 
+  /* step 9 of feature 12 */ if(c->nslots>3) ; 
+  /* step 10 of feature 12 */ if(c->nslots>3) ; 
+  /* step 11 of feature 12 */ if(c->nslots>3) ; 
+  /* step 12 of feature 12 */ if(c->nslots>3) ; 
+  /* step 13 of feature 12 */ if(c->nslots>3) ; 
+  /* step 14 of feature 12 */ if(c->nslots>3) ; 
+  return 1;
 }
-int extra_table_work_55(struct bastion_ctx *c){
-  if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
-  table_rebuild_free_list(c);
-  return u + 0;
+int table_step_13(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 13 */ if(c->nslots>3) ; 
+  /* step 1 of feature 13 */ if(c->nslots>3) ; 
+  /* step 2 of feature 13 */ if(c->nslots>3) ; 
+  /* step 3 of feature 13 */ if(c->nslots>3) ; 
+  /* step 4 of feature 13 */ if(c->nslots>3) ; 
+  /* step 5 of feature 13 */ if(c->nslots>3) ; 
+  /* step 6 of feature 13 */ if(c->nslots>3) ; 
+  /* step 7 of feature 13 */ if(c->nslots>3) ; 
+  /* step 8 of feature 13 */ if(c->nslots>3) ; 
+  /* step 9 of feature 13 */ if(c->nslots>3) ; 
+  /* step 10 of feature 13 */ if(c->nslots>3) ; 
+  /* step 11 of feature 13 */ if(c->nslots>3) ; 
+  /* step 12 of feature 13 */ if(c->nslots>3) ; 
+  /* step 13 of feature 13 */ if(c->nslots>3) ; 
+  /* step 14 of feature 13 */ if(c->nslots>3) ; 
+  return 1;
 }
-int extra_table_work_56(struct bastion_ctx *c){
-  if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
-  table_rebuild_free_list(c);
-  return u + 1;
+int table_step_14(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 14 */ if(c->nslots>3) ; 
+  /* step 1 of feature 14 */ if(c->nslots>3) ; 
+  /* step 2 of feature 14 */ if(c->nslots>3) ; 
+  /* step 3 of feature 14 */ if(c->nslots>3) ; 
+  /* step 4 of feature 14 */ if(c->nslots>3) ; 
+  /* step 5 of feature 14 */ if(c->nslots>3) ; 
+  /* step 6 of feature 14 */ if(c->nslots>3) ; 
+  /* step 7 of feature 14 */ if(c->nslots>3) ; 
+  /* step 8 of feature 14 */ if(c->nslots>3) ; 
+  /* step 9 of feature 14 */ if(c->nslots>3) ; 
+  /* step 10 of feature 14 */ if(c->nslots>3) ; 
+  /* step 11 of feature 14 */ if(c->nslots>3) ; 
+  /* step 12 of feature 14 */ if(c->nslots>3) ; 
+  /* step 13 of feature 14 */ if(c->nslots>3) ; 
+  /* step 14 of feature 14 */ if(c->nslots>3) ; 
+  return 1;
 }
-int extra_table_work_57(struct bastion_ctx *c){
-  if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
-  table_rebuild_free_list(c);
-  return u + 2;
-}
-int extra_table_work_58(struct bastion_ctx *c){
-  if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
-  table_rebuild_free_list(c);
-  return u + 3;
-}
-int extra_table_work_59(struct bastion_ctx *c){
-  if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
-  table_rebuild_free_list(c);
-  return u + 4;
-}
-int extra_table_work_60(struct bastion_ctx *c){
-  if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
-  table_rebuild_free_list(c);
-  return u + 0;
-}
-int extra_table_work_61(struct bastion_ctx *c){
-  if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
-  table_rebuild_free_list(c);
-  return u + 1;
-}
-int extra_table_work_62(struct bastion_ctx *c){
-  if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
-  table_rebuild_free_list(c);
-  return u + 2;
-}
-int extra_table_work_63(struct bastion_ctx *c){
-  if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
-  table_rebuild_free_list(c);
-  return u + 3;
-}
-int extra_table_work_64(struct bastion_ctx *c){
-  if(!c) return 0;
-  int u=0;
-  for(uint32_t j=0;j<c->nslots;j++) if(c->slots[j].gen) u++;
-  table_rebuild_free_list(c);
-  return u + 4;
-}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

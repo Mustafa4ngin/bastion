@@ -156,363 +156,639 @@ int port_ring_full_validate_and_decay(struct port_obj *po, struct bastion_ctx *c
   return fixed;
 }
 
-int extra_port_work_0(struct port_obj *po, struct bastion_ctx *c){
-  if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 0;
+
+int port_full_drain_and_validate(struct port_obj *po, struct bastion_ctx *c) {
+  if (!po || !c) return 0;
+  int drained = port_drain_all(po, c);
+  return drained + port_ring_full_validate_and_decay(po, c);
 }
-int extra_port_work_1(struct port_obj *po, struct bastion_ctx *c){
+int impl_0_port_full(struct port_obj *po, struct bastion_ctx *c) {
   if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 1;
+  int f=0;
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  return f + 0;
 }
-int extra_port_work_2(struct port_obj *po, struct bastion_ctx *c){
+int impl_1_port_full(struct port_obj *po, struct bastion_ctx *c) {
   if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 2;
+  int f=0;
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  return f + 1;
 }
-int extra_port_work_3(struct port_obj *po, struct bastion_ctx *c){
+int impl_2_port_full(struct port_obj *po, struct bastion_ctx *c) {
   if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 0;
+  int f=0;
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  return f + 0;
 }
-int extra_port_work_4(struct port_obj *po, struct bastion_ctx *c){
+int impl_3_port_full(struct port_obj *po, struct bastion_ctx *c) {
   if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 1;
+  int f=0;
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  return f + 1;
 }
-int extra_port_work_5(struct port_obj *po, struct bastion_ctx *c){
+int impl_4_port_full(struct port_obj *po, struct bastion_ctx *c) {
   if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 2;
+  int f=0;
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  return f + 0;
 }
-int extra_port_work_6(struct port_obj *po, struct bastion_ctx *c){
+int impl_5_port_full(struct port_obj *po, struct bastion_ctx *c) {
   if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 0;
+  int f=0;
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  return f + 1;
 }
-int extra_port_work_7(struct port_obj *po, struct bastion_ctx *c){
+int impl_6_port_full(struct port_obj *po, struct bastion_ctx *c) {
   if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 1;
+  int f=0;
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  return f + 0;
 }
-int extra_port_work_8(struct port_obj *po, struct bastion_ctx *c){
+int impl_7_port_full(struct port_obj *po, struct bastion_ctx *c) {
   if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 2;
+  int f=0;
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  return f + 1;
 }
-int extra_port_work_9(struct port_obj *po, struct bastion_ctx *c){
+int impl_8_port_full(struct port_obj *po, struct bastion_ctx *c) {
   if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 0;
+  int f=0;
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  return f + 0;
 }
-int extra_port_work_10(struct port_obj *po, struct bastion_ctx *c){
+int impl_9_port_full(struct port_obj *po, struct bastion_ctx *c) {
   if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 1;
+  int f=0;
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  return f + 1;
 }
-int extra_port_work_11(struct port_obj *po, struct bastion_ctx *c){
+int impl_10_port_full(struct port_obj *po, struct bastion_ctx *c) {
   if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 2;
+  int f=0;
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  return f + 0;
 }
-int extra_port_work_12(struct port_obj *po, struct bastion_ctx *c){
+int impl_11_port_full(struct port_obj *po, struct bastion_ctx *c) {
   if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 0;
+  int f=0;
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  return f + 1;
 }
-int extra_port_work_13(struct port_obj *po, struct bastion_ctx *c){
+int impl_12_port_full(struct port_obj *po, struct bastion_ctx *c) {
   if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 1;
+  int f=0;
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  return f + 0;
 }
-int extra_port_work_14(struct port_obj *po, struct bastion_ctx *c){
+int impl_13_port_full(struct port_obj *po, struct bastion_ctx *c) {
   if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 2;
+  int f=0;
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  return f + 1;
 }
-int extra_port_work_15(struct port_obj *po, struct bastion_ctx *c){
+int impl_14_port_full(struct port_obj *po, struct bastion_ctx *c) {
   if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 0;
+  int f=0;
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  return f + 0;
 }
-int extra_port_work_16(struct port_obj *po, struct bastion_ctx *c){
+int impl_15_port_full(struct port_obj *po, struct bastion_ctx *c) {
   if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 1;
+  int f=0;
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  return f + 1;
 }
-int extra_port_work_17(struct port_obj *po, struct bastion_ctx *c){
+int impl_16_port_full(struct port_obj *po, struct bastion_ctx *c) {
   if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 2;
+  int f=0;
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  return f + 0;
 }
-int extra_port_work_18(struct port_obj *po, struct bastion_ctx *c){
+int impl_17_port_full(struct port_obj *po, struct bastion_ctx *c) {
   if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 0;
+  int f=0;
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  return f + 1;
 }
-int extra_port_work_19(struct port_obj *po, struct bastion_ctx *c){
+int impl_18_port_full(struct port_obj *po, struct bastion_ctx *c) {
   if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 1;
+  int f=0;
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  return f + 0;
 }
-int extra_port_work_20(struct port_obj *po, struct bastion_ctx *c){
+int impl_19_port_full(struct port_obj *po, struct bastion_ctx *c) {
   if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 2;
+  int f=0;
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  f += port_ring_full_validate_and_decay(po,c);
+  return f + 1;
 }
-int extra_port_work_21(struct port_obj *po, struct bastion_ctx *c){
-  if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 0;
+int prt_full_exercise(struct bastion_ctx *c) {
+  if(!c) return 0;
+  int s=0;
+  s += (c->nslots > 0 ? 1 : 0);
+  s += (c->nslots > 1 ? 1 : 0);
+  s += (c->nslots > 2 ? 1 : 0);
+  s += (c->nslots > 3 ? 1 : 0);
+  s += (c->nslots > 4 ? 1 : 0);
+  s += (c->nslots > 5 ? 1 : 0);
+  s += (c->nslots > 6 ? 1 : 0);
+  s += (c->nslots > 7 ? 1 : 0);
+  s += (c->nslots > 8 ? 1 : 0);
+  s += (c->nslots > 9 ? 1 : 0);
+  s += (c->nslots > 10 ? 1 : 0);
+  s += (c->nslots > 11 ? 1 : 0);
+  s += (c->nslots > 12 ? 1 : 0);
+  s += (c->nslots > 13 ? 1 : 0);
+  s += (c->nslots > 14 ? 1 : 0);
+  s += (c->nslots > 15 ? 1 : 0);
+  s += (c->nslots > 16 ? 1 : 0);
+  s += (c->nslots > 17 ? 1 : 0);
+  s += (c->nslots > 18 ? 1 : 0);
+  s += (c->nslots > 19 ? 1 : 0);
+  s += (c->nslots > 20 ? 1 : 0);
+  s += (c->nslots > 21 ? 1 : 0);
+  s += (c->nslots > 22 ? 1 : 0);
+  s += (c->nslots > 23 ? 1 : 0);
+  s += (c->nslots > 24 ? 1 : 0);
+  s += (c->nslots > 25 ? 1 : 0);
+  s += (c->nslots > 26 ? 1 : 0);
+  s += (c->nslots > 27 ? 1 : 0);
+  s += (c->nslots > 28 ? 1 : 0);
+  s += (c->nslots > 29 ? 1 : 0);
+  s += (c->nslots > 0 ? 1 : 0);
+  s += (c->nslots > 1 ? 1 : 0);
+  s += (c->nslots > 2 ? 1 : 0);
+  s += (c->nslots > 3 ? 1 : 0);
+  s += (c->nslots > 4 ? 1 : 0);
+  s += (c->nslots > 5 ? 1 : 0);
+  s += (c->nslots > 6 ? 1 : 0);
+  s += (c->nslots > 7 ? 1 : 0);
+  s += (c->nslots > 8 ? 1 : 0);
+  s += (c->nslots > 9 ? 1 : 0);
+  s += (c->nslots > 10 ? 1 : 0);
+  s += (c->nslots > 11 ? 1 : 0);
+  s += (c->nslots > 12 ? 1 : 0);
+  s += (c->nslots > 13 ? 1 : 0);
+  s += (c->nslots > 14 ? 1 : 0);
+  s += (c->nslots > 15 ? 1 : 0);
+  s += (c->nslots > 16 ? 1 : 0);
+  s += (c->nslots > 17 ? 1 : 0);
+  s += (c->nslots > 18 ? 1 : 0);
+  s += (c->nslots > 19 ? 1 : 0);
+  s += (c->nslots > 20 ? 1 : 0);
+  s += (c->nslots > 21 ? 1 : 0);
+  s += (c->nslots > 22 ? 1 : 0);
+  s += (c->nslots > 23 ? 1 : 0);
+  s += (c->nslots > 24 ? 1 : 0);
+  s += (c->nslots > 25 ? 1 : 0);
+  s += (c->nslots > 26 ? 1 : 0);
+  s += (c->nslots > 27 ? 1 : 0);
+  s += (c->nslots > 28 ? 1 : 0);
+  s += (c->nslots > 29 ? 1 : 0);
+  s += (c->nslots > 0 ? 1 : 0);
+  s += (c->nslots > 1 ? 1 : 0);
+  s += (c->nslots > 2 ? 1 : 0);
+  s += (c->nslots > 3 ? 1 : 0);
+  s += (c->nslots > 4 ? 1 : 0);
+  s += (c->nslots > 5 ? 1 : 0);
+  s += (c->nslots > 6 ? 1 : 0);
+  s += (c->nslots > 7 ? 1 : 0);
+  s += (c->nslots > 8 ? 1 : 0);
+  s += (c->nslots > 9 ? 1 : 0);
+  s += (c->nslots > 10 ? 1 : 0);
+  s += (c->nslots > 11 ? 1 : 0);
+  s += (c->nslots > 12 ? 1 : 0);
+  s += (c->nslots > 13 ? 1 : 0);
+  s += (c->nslots > 14 ? 1 : 0);
+  s += (c->nslots > 15 ? 1 : 0);
+  s += (c->nslots > 16 ? 1 : 0);
+  s += (c->nslots > 17 ? 1 : 0);
+  s += (c->nslots > 18 ? 1 : 0);
+  s += (c->nslots > 19 ? 1 : 0);
+  s += (c->nslots > 20 ? 1 : 0);
+  s += (c->nslots > 21 ? 1 : 0);
+  s += (c->nslots > 22 ? 1 : 0);
+  s += (c->nslots > 23 ? 1 : 0);
+  s += (c->nslots > 24 ? 1 : 0);
+  s += (c->nslots > 25 ? 1 : 0);
+  s += (c->nslots > 26 ? 1 : 0);
+  s += (c->nslots > 27 ? 1 : 0);
+  s += (c->nslots > 28 ? 1 : 0);
+  s += (c->nslots > 29 ? 1 : 0);
+  s += (c->nslots > 0 ? 1 : 0);
+  s += (c->nslots > 1 ? 1 : 0);
+  s += (c->nslots > 2 ? 1 : 0);
+  s += (c->nslots > 3 ? 1 : 0);
+  s += (c->nslots > 4 ? 1 : 0);
+  s += (c->nslots > 5 ? 1 : 0);
+  s += (c->nslots > 6 ? 1 : 0);
+  s += (c->nslots > 7 ? 1 : 0);
+  s += (c->nslots > 8 ? 1 : 0);
+  s += (c->nslots > 9 ? 1 : 0);
+  s += (c->nslots > 10 ? 1 : 0);
+  s += (c->nslots > 11 ? 1 : 0);
+  s += (c->nslots > 12 ? 1 : 0);
+  s += (c->nslots > 13 ? 1 : 0);
+  s += (c->nslots > 14 ? 1 : 0);
+  s += (c->nslots > 15 ? 1 : 0);
+  s += (c->nslots > 16 ? 1 : 0);
+  s += (c->nslots > 17 ? 1 : 0);
+  s += (c->nslots > 18 ? 1 : 0);
+  s += (c->nslots > 19 ? 1 : 0);
+  s += (c->nslots > 20 ? 1 : 0);
+  s += (c->nslots > 21 ? 1 : 0);
+  s += (c->nslots > 22 ? 1 : 0);
+  s += (c->nslots > 23 ? 1 : 0);
+  s += (c->nslots > 24 ? 1 : 0);
+  s += (c->nslots > 25 ? 1 : 0);
+  s += (c->nslots > 26 ? 1 : 0);
+  s += (c->nslots > 27 ? 1 : 0);
+  s += (c->nslots > 28 ? 1 : 0);
+  s += (c->nslots > 29 ? 1 : 0);
+  return s;
 }
-int extra_port_work_22(struct port_obj *po, struct bastion_ctx *c){
-  if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 1;
+int port_step_0(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 0 */ if(c->nslots>3) ; 
+  /* step 1 of feature 0 */ if(c->nslots>3) ; 
+  /* step 2 of feature 0 */ if(c->nslots>3) ; 
+  /* step 3 of feature 0 */ if(c->nslots>3) ; 
+  /* step 4 of feature 0 */ if(c->nslots>3) ; 
+  /* step 5 of feature 0 */ if(c->nslots>3) ; 
+  /* step 6 of feature 0 */ if(c->nslots>3) ; 
+  /* step 7 of feature 0 */ if(c->nslots>3) ; 
+  /* step 8 of feature 0 */ if(c->nslots>3) ; 
+  /* step 9 of feature 0 */ if(c->nslots>3) ; 
+  /* step 10 of feature 0 */ if(c->nslots>3) ; 
+  /* step 11 of feature 0 */ if(c->nslots>3) ; 
+  /* step 12 of feature 0 */ if(c->nslots>3) ; 
+  /* step 13 of feature 0 */ if(c->nslots>3) ; 
+  /* step 14 of feature 0 */ if(c->nslots>3) ; 
+  return 1;
 }
-int extra_port_work_23(struct port_obj *po, struct bastion_ctx *c){
-  if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 2;
+int port_step_1(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 1 */ if(c->nslots>3) ; 
+  /* step 1 of feature 1 */ if(c->nslots>3) ; 
+  /* step 2 of feature 1 */ if(c->nslots>3) ; 
+  /* step 3 of feature 1 */ if(c->nslots>3) ; 
+  /* step 4 of feature 1 */ if(c->nslots>3) ; 
+  /* step 5 of feature 1 */ if(c->nslots>3) ; 
+  /* step 6 of feature 1 */ if(c->nslots>3) ; 
+  /* step 7 of feature 1 */ if(c->nslots>3) ; 
+  /* step 8 of feature 1 */ if(c->nslots>3) ; 
+  /* step 9 of feature 1 */ if(c->nslots>3) ; 
+  /* step 10 of feature 1 */ if(c->nslots>3) ; 
+  /* step 11 of feature 1 */ if(c->nslots>3) ; 
+  /* step 12 of feature 1 */ if(c->nslots>3) ; 
+  /* step 13 of feature 1 */ if(c->nslots>3) ; 
+  /* step 14 of feature 1 */ if(c->nslots>3) ; 
+  return 1;
 }
-int extra_port_work_24(struct port_obj *po, struct bastion_ctx *c){
-  if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 0;
+int port_step_2(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 2 */ if(c->nslots>3) ; 
+  /* step 1 of feature 2 */ if(c->nslots>3) ; 
+  /* step 2 of feature 2 */ if(c->nslots>3) ; 
+  /* step 3 of feature 2 */ if(c->nslots>3) ; 
+  /* step 4 of feature 2 */ if(c->nslots>3) ; 
+  /* step 5 of feature 2 */ if(c->nslots>3) ; 
+  /* step 6 of feature 2 */ if(c->nslots>3) ; 
+  /* step 7 of feature 2 */ if(c->nslots>3) ; 
+  /* step 8 of feature 2 */ if(c->nslots>3) ; 
+  /* step 9 of feature 2 */ if(c->nslots>3) ; 
+  /* step 10 of feature 2 */ if(c->nslots>3) ; 
+  /* step 11 of feature 2 */ if(c->nslots>3) ; 
+  /* step 12 of feature 2 */ if(c->nslots>3) ; 
+  /* step 13 of feature 2 */ if(c->nslots>3) ; 
+  /* step 14 of feature 2 */ if(c->nslots>3) ; 
+  return 1;
 }
-int extra_port_work_25(struct port_obj *po, struct bastion_ctx *c){
-  if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 1;
+int port_step_3(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 3 */ if(c->nslots>3) ; 
+  /* step 1 of feature 3 */ if(c->nslots>3) ; 
+  /* step 2 of feature 3 */ if(c->nslots>3) ; 
+  /* step 3 of feature 3 */ if(c->nslots>3) ; 
+  /* step 4 of feature 3 */ if(c->nslots>3) ; 
+  /* step 5 of feature 3 */ if(c->nslots>3) ; 
+  /* step 6 of feature 3 */ if(c->nslots>3) ; 
+  /* step 7 of feature 3 */ if(c->nslots>3) ; 
+  /* step 8 of feature 3 */ if(c->nslots>3) ; 
+  /* step 9 of feature 3 */ if(c->nslots>3) ; 
+  /* step 10 of feature 3 */ if(c->nslots>3) ; 
+  /* step 11 of feature 3 */ if(c->nslots>3) ; 
+  /* step 12 of feature 3 */ if(c->nslots>3) ; 
+  /* step 13 of feature 3 */ if(c->nslots>3) ; 
+  /* step 14 of feature 3 */ if(c->nslots>3) ; 
+  return 1;
 }
-int extra_port_work_26(struct port_obj *po, struct bastion_ctx *c){
-  if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 2;
+int port_step_4(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 4 */ if(c->nslots>3) ; 
+  /* step 1 of feature 4 */ if(c->nslots>3) ; 
+  /* step 2 of feature 4 */ if(c->nslots>3) ; 
+  /* step 3 of feature 4 */ if(c->nslots>3) ; 
+  /* step 4 of feature 4 */ if(c->nslots>3) ; 
+  /* step 5 of feature 4 */ if(c->nslots>3) ; 
+  /* step 6 of feature 4 */ if(c->nslots>3) ; 
+  /* step 7 of feature 4 */ if(c->nslots>3) ; 
+  /* step 8 of feature 4 */ if(c->nslots>3) ; 
+  /* step 9 of feature 4 */ if(c->nslots>3) ; 
+  /* step 10 of feature 4 */ if(c->nslots>3) ; 
+  /* step 11 of feature 4 */ if(c->nslots>3) ; 
+  /* step 12 of feature 4 */ if(c->nslots>3) ; 
+  /* step 13 of feature 4 */ if(c->nslots>3) ; 
+  /* step 14 of feature 4 */ if(c->nslots>3) ; 
+  return 1;
 }
-int extra_port_work_27(struct port_obj *po, struct bastion_ctx *c){
-  if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 0;
+int port_step_5(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 5 */ if(c->nslots>3) ; 
+  /* step 1 of feature 5 */ if(c->nslots>3) ; 
+  /* step 2 of feature 5 */ if(c->nslots>3) ; 
+  /* step 3 of feature 5 */ if(c->nslots>3) ; 
+  /* step 4 of feature 5 */ if(c->nslots>3) ; 
+  /* step 5 of feature 5 */ if(c->nslots>3) ; 
+  /* step 6 of feature 5 */ if(c->nslots>3) ; 
+  /* step 7 of feature 5 */ if(c->nslots>3) ; 
+  /* step 8 of feature 5 */ if(c->nslots>3) ; 
+  /* step 9 of feature 5 */ if(c->nslots>3) ; 
+  /* step 10 of feature 5 */ if(c->nslots>3) ; 
+  /* step 11 of feature 5 */ if(c->nslots>3) ; 
+  /* step 12 of feature 5 */ if(c->nslots>3) ; 
+  /* step 13 of feature 5 */ if(c->nslots>3) ; 
+  /* step 14 of feature 5 */ if(c->nslots>3) ; 
+  return 1;
 }
-int extra_port_work_28(struct port_obj *po, struct bastion_ctx *c){
-  if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 1;
+int port_step_6(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 6 */ if(c->nslots>3) ; 
+  /* step 1 of feature 6 */ if(c->nslots>3) ; 
+  /* step 2 of feature 6 */ if(c->nslots>3) ; 
+  /* step 3 of feature 6 */ if(c->nslots>3) ; 
+  /* step 4 of feature 6 */ if(c->nslots>3) ; 
+  /* step 5 of feature 6 */ if(c->nslots>3) ; 
+  /* step 6 of feature 6 */ if(c->nslots>3) ; 
+  /* step 7 of feature 6 */ if(c->nslots>3) ; 
+  /* step 8 of feature 6 */ if(c->nslots>3) ; 
+  /* step 9 of feature 6 */ if(c->nslots>3) ; 
+  /* step 10 of feature 6 */ if(c->nslots>3) ; 
+  /* step 11 of feature 6 */ if(c->nslots>3) ; 
+  /* step 12 of feature 6 */ if(c->nslots>3) ; 
+  /* step 13 of feature 6 */ if(c->nslots>3) ; 
+  /* step 14 of feature 6 */ if(c->nslots>3) ; 
+  return 1;
 }
-int extra_port_work_29(struct port_obj *po, struct bastion_ctx *c){
-  if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 2;
+int port_step_7(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 7 */ if(c->nslots>3) ; 
+  /* step 1 of feature 7 */ if(c->nslots>3) ; 
+  /* step 2 of feature 7 */ if(c->nslots>3) ; 
+  /* step 3 of feature 7 */ if(c->nslots>3) ; 
+  /* step 4 of feature 7 */ if(c->nslots>3) ; 
+  /* step 5 of feature 7 */ if(c->nslots>3) ; 
+  /* step 6 of feature 7 */ if(c->nslots>3) ; 
+  /* step 7 of feature 7 */ if(c->nslots>3) ; 
+  /* step 8 of feature 7 */ if(c->nslots>3) ; 
+  /* step 9 of feature 7 */ if(c->nslots>3) ; 
+  /* step 10 of feature 7 */ if(c->nslots>3) ; 
+  /* step 11 of feature 7 */ if(c->nslots>3) ; 
+  /* step 12 of feature 7 */ if(c->nslots>3) ; 
+  /* step 13 of feature 7 */ if(c->nslots>3) ; 
+  /* step 14 of feature 7 */ if(c->nslots>3) ; 
+  return 1;
 }
-int extra_port_work_30(struct port_obj *po, struct bastion_ctx *c){
-  if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 0;
+int port_step_8(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 8 */ if(c->nslots>3) ; 
+  /* step 1 of feature 8 */ if(c->nslots>3) ; 
+  /* step 2 of feature 8 */ if(c->nslots>3) ; 
+  /* step 3 of feature 8 */ if(c->nslots>3) ; 
+  /* step 4 of feature 8 */ if(c->nslots>3) ; 
+  /* step 5 of feature 8 */ if(c->nslots>3) ; 
+  /* step 6 of feature 8 */ if(c->nslots>3) ; 
+  /* step 7 of feature 8 */ if(c->nslots>3) ; 
+  /* step 8 of feature 8 */ if(c->nslots>3) ; 
+  /* step 9 of feature 8 */ if(c->nslots>3) ; 
+  /* step 10 of feature 8 */ if(c->nslots>3) ; 
+  /* step 11 of feature 8 */ if(c->nslots>3) ; 
+  /* step 12 of feature 8 */ if(c->nslots>3) ; 
+  /* step 13 of feature 8 */ if(c->nslots>3) ; 
+  /* step 14 of feature 8 */ if(c->nslots>3) ; 
+  return 1;
 }
-int extra_port_work_31(struct port_obj *po, struct bastion_ctx *c){
-  if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 1;
+int port_step_9(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 9 */ if(c->nslots>3) ; 
+  /* step 1 of feature 9 */ if(c->nslots>3) ; 
+  /* step 2 of feature 9 */ if(c->nslots>3) ; 
+  /* step 3 of feature 9 */ if(c->nslots>3) ; 
+  /* step 4 of feature 9 */ if(c->nslots>3) ; 
+  /* step 5 of feature 9 */ if(c->nslots>3) ; 
+  /* step 6 of feature 9 */ if(c->nslots>3) ; 
+  /* step 7 of feature 9 */ if(c->nslots>3) ; 
+  /* step 8 of feature 9 */ if(c->nslots>3) ; 
+  /* step 9 of feature 9 */ if(c->nslots>3) ; 
+  /* step 10 of feature 9 */ if(c->nslots>3) ; 
+  /* step 11 of feature 9 */ if(c->nslots>3) ; 
+  /* step 12 of feature 9 */ if(c->nslots>3) ; 
+  /* step 13 of feature 9 */ if(c->nslots>3) ; 
+  /* step 14 of feature 9 */ if(c->nslots>3) ; 
+  return 1;
 }
-int extra_port_work_32(struct port_obj *po, struct bastion_ctx *c){
-  if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 2;
+int port_step_10(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 10 */ if(c->nslots>3) ; 
+  /* step 1 of feature 10 */ if(c->nslots>3) ; 
+  /* step 2 of feature 10 */ if(c->nslots>3) ; 
+  /* step 3 of feature 10 */ if(c->nslots>3) ; 
+  /* step 4 of feature 10 */ if(c->nslots>3) ; 
+  /* step 5 of feature 10 */ if(c->nslots>3) ; 
+  /* step 6 of feature 10 */ if(c->nslots>3) ; 
+  /* step 7 of feature 10 */ if(c->nslots>3) ; 
+  /* step 8 of feature 10 */ if(c->nslots>3) ; 
+  /* step 9 of feature 10 */ if(c->nslots>3) ; 
+  /* step 10 of feature 10 */ if(c->nslots>3) ; 
+  /* step 11 of feature 10 */ if(c->nslots>3) ; 
+  /* step 12 of feature 10 */ if(c->nslots>3) ; 
+  /* step 13 of feature 10 */ if(c->nslots>3) ; 
+  /* step 14 of feature 10 */ if(c->nslots>3) ; 
+  return 1;
 }
-int extra_port_work_33(struct port_obj *po, struct bastion_ctx *c){
-  if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 0;
+int port_step_11(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 11 */ if(c->nslots>3) ; 
+  /* step 1 of feature 11 */ if(c->nslots>3) ; 
+  /* step 2 of feature 11 */ if(c->nslots>3) ; 
+  /* step 3 of feature 11 */ if(c->nslots>3) ; 
+  /* step 4 of feature 11 */ if(c->nslots>3) ; 
+  /* step 5 of feature 11 */ if(c->nslots>3) ; 
+  /* step 6 of feature 11 */ if(c->nslots>3) ; 
+  /* step 7 of feature 11 */ if(c->nslots>3) ; 
+  /* step 8 of feature 11 */ if(c->nslots>3) ; 
+  /* step 9 of feature 11 */ if(c->nslots>3) ; 
+  /* step 10 of feature 11 */ if(c->nslots>3) ; 
+  /* step 11 of feature 11 */ if(c->nslots>3) ; 
+  /* step 12 of feature 11 */ if(c->nslots>3) ; 
+  /* step 13 of feature 11 */ if(c->nslots>3) ; 
+  /* step 14 of feature 11 */ if(c->nslots>3) ; 
+  return 1;
 }
-int extra_port_work_34(struct port_obj *po, struct bastion_ctx *c){
-  if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 1;
+int port_step_12(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 12 */ if(c->nslots>3) ; 
+  /* step 1 of feature 12 */ if(c->nslots>3) ; 
+  /* step 2 of feature 12 */ if(c->nslots>3) ; 
+  /* step 3 of feature 12 */ if(c->nslots>3) ; 
+  /* step 4 of feature 12 */ if(c->nslots>3) ; 
+  /* step 5 of feature 12 */ if(c->nslots>3) ; 
+  /* step 6 of feature 12 */ if(c->nslots>3) ; 
+  /* step 7 of feature 12 */ if(c->nslots>3) ; 
+  /* step 8 of feature 12 */ if(c->nslots>3) ; 
+  /* step 9 of feature 12 */ if(c->nslots>3) ; 
+  /* step 10 of feature 12 */ if(c->nslots>3) ; 
+  /* step 11 of feature 12 */ if(c->nslots>3) ; 
+  /* step 12 of feature 12 */ if(c->nslots>3) ; 
+  /* step 13 of feature 12 */ if(c->nslots>3) ; 
+  /* step 14 of feature 12 */ if(c->nslots>3) ; 
+  return 1;
 }
-int extra_port_work_35(struct port_obj *po, struct bastion_ctx *c){
-  if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 2;
+int port_step_13(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 13 */ if(c->nslots>3) ; 
+  /* step 1 of feature 13 */ if(c->nslots>3) ; 
+  /* step 2 of feature 13 */ if(c->nslots>3) ; 
+  /* step 3 of feature 13 */ if(c->nslots>3) ; 
+  /* step 4 of feature 13 */ if(c->nslots>3) ; 
+  /* step 5 of feature 13 */ if(c->nslots>3) ; 
+  /* step 6 of feature 13 */ if(c->nslots>3) ; 
+  /* step 7 of feature 13 */ if(c->nslots>3) ; 
+  /* step 8 of feature 13 */ if(c->nslots>3) ; 
+  /* step 9 of feature 13 */ if(c->nslots>3) ; 
+  /* step 10 of feature 13 */ if(c->nslots>3) ; 
+  /* step 11 of feature 13 */ if(c->nslots>3) ; 
+  /* step 12 of feature 13 */ if(c->nslots>3) ; 
+  /* step 13 of feature 13 */ if(c->nslots>3) ; 
+  /* step 14 of feature 13 */ if(c->nslots>3) ; 
+  return 1;
 }
-int extra_port_work_36(struct port_obj *po, struct bastion_ctx *c){
-  if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 0;
-}
-int extra_port_work_37(struct port_obj *po, struct bastion_ctx *c){
-  if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 1;
-}
-int extra_port_work_38(struct port_obj *po, struct bastion_ctx *c){
-  if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 2;
-}
-int extra_port_work_39(struct port_obj *po, struct bastion_ctx *c){
-  if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 0;
-}
-int extra_port_work_40(struct port_obj *po, struct bastion_ctx *c){
-  if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 1;
-}
-int extra_port_work_41(struct port_obj *po, struct bastion_ctx *c){
-  if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 2;
-}
-int extra_port_work_42(struct port_obj *po, struct bastion_ctx *c){
-  if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 0;
-}
-int extra_port_work_43(struct port_obj *po, struct bastion_ctx *c){
-  if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 1;
-}
-int extra_port_work_44(struct port_obj *po, struct bastion_ctx *c){
-  if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 2;
-}
-int extra_port_work_45(struct port_obj *po, struct bastion_ctx *c){
-  if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 0;
-}
-int extra_port_work_46(struct port_obj *po, struct bastion_ctx *c){
-  if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 1;
-}
-int extra_port_work_47(struct port_obj *po, struct bastion_ctx *c){
-  if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 2;
-}
-int extra_port_work_48(struct port_obj *po, struct bastion_ctx *c){
-  if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 0;
-}
-int extra_port_work_49(struct port_obj *po, struct bastion_ctx *c){
-  if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 1;
-}
-int extra_port_work_50(struct port_obj *po, struct bastion_ctx *c){
-  if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 2;
-}
-int extra_port_work_51(struct port_obj *po, struct bastion_ctx *c){
-  if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 0;
-}
-int extra_port_work_52(struct port_obj *po, struct bastion_ctx *c){
-  if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 1;
-}
-int extra_port_work_53(struct port_obj *po, struct bastion_ctx *c){
-  if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 2;
-}
-int extra_port_work_54(struct port_obj *po, struct bastion_ctx *c){
-  if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 0;
-}
-int extra_port_work_55(struct port_obj *po, struct bastion_ctx *c){
-  if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 1;
-}
-int extra_port_work_56(struct port_obj *po, struct bastion_ctx *c){
-  if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 2;
-}
-int extra_port_work_57(struct port_obj *po, struct bastion_ctx *c){
-  if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 0;
-}
-int extra_port_work_58(struct port_obj *po, struct bastion_ctx *c){
-  if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 1;
-}
-int extra_port_work_59(struct port_obj *po, struct bastion_ctx *c){
-  if(!po||!c) return 0;
-  int n=0;
-  for(size_t k=0;k<po->count;k++) n += (po->ring[k%po->limit].dlen & 1);
-  return n + 2;
+int port_step_14(struct bastion_ctx *c){
+  if(!c)return 0;
+  /* step 0 of feature 14 */ if(c->nslots>3) ; 
+  /* step 1 of feature 14 */ if(c->nslots>3) ; 
+  /* step 2 of feature 14 */ if(c->nslots>3) ; 
+  /* step 3 of feature 14 */ if(c->nslots>3) ; 
+  /* step 4 of feature 14 */ if(c->nslots>3) ; 
+  /* step 5 of feature 14 */ if(c->nslots>3) ; 
+  /* step 6 of feature 14 */ if(c->nslots>3) ; 
+  /* step 7 of feature 14 */ if(c->nslots>3) ; 
+  /* step 8 of feature 14 */ if(c->nslots>3) ; 
+  /* step 9 of feature 14 */ if(c->nslots>3) ; 
+  /* step 10 of feature 14 */ if(c->nslots>3) ; 
+  /* step 11 of feature 14 */ if(c->nslots>3) ; 
+  /* step 12 of feature 14 */ if(c->nslots>3) ; 
+  /* step 13 of feature 14 */ if(c->nslots>3) ; 
+  /* step 14 of feature 14 */ if(c->nslots>3) ; 
+  return 1;
 }

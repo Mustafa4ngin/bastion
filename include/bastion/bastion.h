@@ -61,3 +61,34 @@ int bastion_full_audit_and_pressure(bastion_ctx*);
 int bastion_derive_chain(bastion_ctx*, bastion_cap_t, int, bastion_cap_t*);
 int bastion_ctx_audit_full(bastion_ctx*);
 #endif
+
+int last_final_0(struct bastion_ctx *c); /* decl */
+int last_final_1(struct bastion_ctx *c); /* decl */
+int last_final_2(struct bastion_ctx *c); /* decl */
+int last_final_3(struct bastion_ctx *c); /* decl */
+int last_final_4(struct bastion_ctx *c); /* decl */
+int last_final_5(struct bastion_ctx *c); /* decl */
+int last_final_6(struct bastion_ctx *c); /* decl */
+int last_final_7(struct bastion_ctx *c); /* decl */
+int last_final_8(struct bastion_ctx *c); /* decl */
+int last_final_9(struct bastion_ctx *c); /* decl */
+int last_final_10(struct bastion_ctx *c); /* decl */
+int last_final_11(struct bastion_ctx *c); /* decl */
+int last_final_12(struct bastion_ctx *c); /* decl */
+int last_final_13(struct bastion_ctx *c); /* decl */
+int last_final_14(struct bastion_ctx *c); /* decl */
+int last_final_15(struct bastion_ctx *c); /* decl */
+int last_final_16(struct bastion_ctx *c); /* decl */
+int last_final_17(struct bastion_ctx *c); /* decl */
+int last_final_18(struct bastion_ctx *c); /* decl */
+int last_final_19(struct bastion_ctx *c); /* decl */
+int last_final_20(struct bastion_ctx *c); /* decl */
+int last_final_21(struct bastion_ctx *c); /* decl */
+int last_final_22(struct bastion_ctx *c); /* decl */
+int last_final_23(struct bastion_ctx *c); /* decl */
+int last_final_24(struct bastion_ctx *c); /* decl */
+int last_final_25(struct bastion_ctx *c); /* decl */
+int last_final_26(struct bastion_ctx *c); /* decl */
+int last_final_27(struct bastion_ctx *c); /* decl */
+int last_final_28(struct bastion_ctx *c); /* decl */
+int last_final_29(struct bastion_ctx *c); /* decl */
