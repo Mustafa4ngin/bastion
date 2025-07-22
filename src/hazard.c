@@ -105,18 +105,3 @@ int hazard_migrate_on_reindex(struct bastion_ctx *c, uint32_t *map, uint32_t n) 
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

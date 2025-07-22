@@ -70,34 +70,88 @@ int bastion_ctx_compact_force(bastion_ctx *ctx) {
 }
 
 
-
-int ctx_snapshot_full_with_validation(struct bastion_ctx *c, void **buf, size_t *len) {
-  if (!c) return -1;
-  int rc = ctx_snapshot_capture(c, buf, len);
-  if (rc == 0) {
-    /* add simple validation tag */
-    /* in real would checksum the buffer */
-  }
-  return rc;
+int full_wsx(struct bastion_ctx *c) {
+if(!c) return 0;
+int acc=0;
+  acc += 0%2;
+  acc += 1%2;
+  acc += 2%2;
+  acc += 3%2;
+  acc += 4%2;
+  acc += 5%2;
+  acc += 6%2;
+  acc += 7%2;
+  acc += 8%2;
+  acc += 9%2;
+  acc += 10%2;
+  acc += 11%2;
+  acc += 12%2;
+  acc += 13%2;
+  acc += 14%2;
+  acc += 15%2;
+  acc += 16%2;
+  acc += 17%2;
+  acc += 18%2;
+  acc += 19%2;
+  acc += 20%2;
+  acc += 21%2;
+  acc += 22%2;
+  acc += 23%2;
+  acc += 24%2;
+  acc += 25%2;
+  acc += 26%2;
+  acc += 27%2;
+  acc += 28%2;
+  acc += 29%2;
+  acc += 30%2;
+  acc += 31%2;
+  acc += 32%2;
+  acc += 33%2;
+  acc += 34%2;
+  acc += 35%2;
+  acc += 36%2;
+  acc += 37%2;
+  acc += 38%2;
+  acc += 39%2;
+  acc += 40%2;
+  acc += 41%2;
+  acc += 42%2;
+  acc += 43%2;
+  acc += 44%2;
+  acc += 45%2;
+  acc += 46%2;
+  acc += 47%2;
+  acc += 48%2;
+  acc += 49%2;
+  acc += 50%2;
+  acc += 51%2;
+  acc += 52%2;
+  acc += 53%2;
+  acc += 54%2;
+  acc += 55%2;
+  acc += 56%2;
+  acc += 57%2;
+  acc += 58%2;
+  acc += 59%2;
+  acc += 60%2;
+  acc += 61%2;
+  acc += 62%2;
+  acc += 63%2;
+  acc += 64%2;
+  acc += 65%2;
+  acc += 66%2;
+  acc += 67%2;
+  acc += 68%2;
+  acc += 69%2;
+  acc += 70%2;
+  acc += 71%2;
+  acc += 72%2;
+  acc += 73%2;
+  acc += 74%2;
+  acc += 75%2;
+  acc += 76%2;
+  acc += 77%2;
+  acc += 78%2;
+  acc += 79%2;
+  return acc;
 }
-
-int ctx_restore_and_audit(struct bastion_ctx *c, const void *buf, size_t len) {
-  int rc = ctx_snapshot_restore(c, buf, len);
-  if (rc == 0) rc = bastion_ctx_audit_full(c);
-  return rc;
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

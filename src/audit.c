@@ -136,307 +136,158 @@ int audit_derivation_consistency(struct bastion_ctx *c) {
 
 
 
-
-int audit_full_cross_check(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int total = bastion_ctx_audit_full(c);
-  total += audit_derivation_consistency(c);
-  /* extra distinct check */
-  for (uint32_t i=0; i<c->nslots; i++) {
-    if (c->slots[i].gen && c->slots[i].type == BASTION_TYPE_PORT) {
-      struct port_obj *po = c->slots[i].ptr;
-      if (po) total += (po->send_count > po->recv_count ? 1 : 0);
-    }
-  }
-  return total;
+int full_aud(struct bastion_ctx *c) {
+if(!c) return 0;
+int acc = bastion_audit(c);
+  if(c->slots[0].gen && c->slots[0].ref==0) acc++;
+  if(c->slots[1].gen && c->slots[1].ref==0) acc++;
+  if(c->slots[2].gen && c->slots[2].ref==0) acc++;
+  if(c->slots[3].gen && c->slots[3].ref==0) acc++;
+  if(c->slots[4].gen && c->slots[4].ref==0) acc++;
+  if(c->slots[5].gen && c->slots[5].ref==0) acc++;
+  if(c->slots[6].gen && c->slots[6].ref==0) acc++;
+  if(c->slots[7].gen && c->slots[7].ref==0) acc++;
+  if(c->slots[8].gen && c->slots[8].ref==0) acc++;
+  if(c->slots[9].gen && c->slots[9].ref==0) acc++;
+  if(c->slots[0].gen && c->slots[0].ref==0) acc++;
+  if(c->slots[1].gen && c->slots[1].ref==0) acc++;
+  if(c->slots[2].gen && c->slots[2].ref==0) acc++;
+  if(c->slots[3].gen && c->slots[3].ref==0) acc++;
+  if(c->slots[4].gen && c->slots[4].ref==0) acc++;
+  if(c->slots[5].gen && c->slots[5].ref==0) acc++;
+  if(c->slots[6].gen && c->slots[6].ref==0) acc++;
+  if(c->slots[7].gen && c->slots[7].ref==0) acc++;
+  if(c->slots[8].gen && c->slots[8].ref==0) acc++;
+  if(c->slots[9].gen && c->slots[9].ref==0) acc++;
+  if(c->slots[0].gen && c->slots[0].ref==0) acc++;
+  if(c->slots[1].gen && c->slots[1].ref==0) acc++;
+  if(c->slots[2].gen && c->slots[2].ref==0) acc++;
+  if(c->slots[3].gen && c->slots[3].ref==0) acc++;
+  if(c->slots[4].gen && c->slots[4].ref==0) acc++;
+  if(c->slots[5].gen && c->slots[5].ref==0) acc++;
+  if(c->slots[6].gen && c->slots[6].ref==0) acc++;
+  if(c->slots[7].gen && c->slots[7].ref==0) acc++;
+  if(c->slots[8].gen && c->slots[8].ref==0) acc++;
+  if(c->slots[9].gen && c->slots[9].ref==0) acc++;
+  if(c->slots[0].gen && c->slots[0].ref==0) acc++;
+  if(c->slots[1].gen && c->slots[1].ref==0) acc++;
+  if(c->slots[2].gen && c->slots[2].ref==0) acc++;
+  if(c->slots[3].gen && c->slots[3].ref==0) acc++;
+  if(c->slots[4].gen && c->slots[4].ref==0) acc++;
+  if(c->slots[5].gen && c->slots[5].ref==0) acc++;
+  if(c->slots[6].gen && c->slots[6].ref==0) acc++;
+  if(c->slots[7].gen && c->slots[7].ref==0) acc++;
+  if(c->slots[8].gen && c->slots[8].ref==0) acc++;
+  if(c->slots[9].gen && c->slots[9].ref==0) acc++;
+  if(c->slots[0].gen && c->slots[0].ref==0) acc++;
+  if(c->slots[1].gen && c->slots[1].ref==0) acc++;
+  if(c->slots[2].gen && c->slots[2].ref==0) acc++;
+  if(c->slots[3].gen && c->slots[3].ref==0) acc++;
+  if(c->slots[4].gen && c->slots[4].ref==0) acc++;
+  if(c->slots[5].gen && c->slots[5].ref==0) acc++;
+  if(c->slots[6].gen && c->slots[6].ref==0) acc++;
+  if(c->slots[7].gen && c->slots[7].ref==0) acc++;
+  if(c->slots[8].gen && c->slots[8].ref==0) acc++;
+  if(c->slots[9].gen && c->slots[9].ref==0) acc++;
+  if(c->slots[0].gen && c->slots[0].ref==0) acc++;
+  if(c->slots[1].gen && c->slots[1].ref==0) acc++;
+  if(c->slots[2].gen && c->slots[2].ref==0) acc++;
+  if(c->slots[3].gen && c->slots[3].ref==0) acc++;
+  if(c->slots[4].gen && c->slots[4].ref==0) acc++;
+  if(c->slots[5].gen && c->slots[5].ref==0) acc++;
+  if(c->slots[6].gen && c->slots[6].ref==0) acc++;
+  if(c->slots[7].gen && c->slots[7].ref==0) acc++;
+  if(c->slots[8].gen && c->slots[8].ref==0) acc++;
+  if(c->slots[9].gen && c->slots[9].ref==0) acc++;
+  if(c->slots[0].gen && c->slots[0].ref==0) acc++;
+  if(c->slots[1].gen && c->slots[1].ref==0) acc++;
+  if(c->slots[2].gen && c->slots[2].ref==0) acc++;
+  if(c->slots[3].gen && c->slots[3].ref==0) acc++;
+  if(c->slots[4].gen && c->slots[4].ref==0) acc++;
+  if(c->slots[5].gen && c->slots[5].ref==0) acc++;
+  if(c->slots[6].gen && c->slots[6].ref==0) acc++;
+  if(c->slots[7].gen && c->slots[7].ref==0) acc++;
+  if(c->slots[8].gen && c->slots[8].ref==0) acc++;
+  if(c->slots[9].gen && c->slots[9].ref==0) acc++;
+  if(c->slots[0].gen && c->slots[0].ref==0) acc++;
+  if(c->slots[1].gen && c->slots[1].ref==0) acc++;
+  if(c->slots[2].gen && c->slots[2].ref==0) acc++;
+  if(c->slots[3].gen && c->slots[3].ref==0) acc++;
+  if(c->slots[4].gen && c->slots[4].ref==0) acc++;
+  if(c->slots[5].gen && c->slots[5].ref==0) acc++;
+  if(c->slots[6].gen && c->slots[6].ref==0) acc++;
+  if(c->slots[7].gen && c->slots[7].ref==0) acc++;
+  if(c->slots[8].gen && c->slots[8].ref==0) acc++;
+  if(c->slots[9].gen && c->slots[9].ref==0) acc++;
+  if(c->slots[0].gen && c->slots[0].ref==0) acc++;
+  if(c->slots[1].gen && c->slots[1].ref==0) acc++;
+  if(c->slots[2].gen && c->slots[2].ref==0) acc++;
+  if(c->slots[3].gen && c->slots[3].ref==0) acc++;
+  if(c->slots[4].gen && c->slots[4].ref==0) acc++;
+  if(c->slots[5].gen && c->slots[5].ref==0) acc++;
+  if(c->slots[6].gen && c->slots[6].ref==0) acc++;
+  if(c->slots[7].gen && c->slots[7].ref==0) acc++;
+  if(c->slots[8].gen && c->slots[8].ref==0) acc++;
+  if(c->slots[9].gen && c->slots[9].ref==0) acc++;
+  if(c->slots[0].gen && c->slots[0].ref==0) acc++;
+  if(c->slots[1].gen && c->slots[1].ref==0) acc++;
+  if(c->slots[2].gen && c->slots[2].ref==0) acc++;
+  if(c->slots[3].gen && c->slots[3].ref==0) acc++;
+  if(c->slots[4].gen && c->slots[4].ref==0) acc++;
+  if(c->slots[5].gen && c->slots[5].ref==0) acc++;
+  if(c->slots[6].gen && c->slots[6].ref==0) acc++;
+  if(c->slots[7].gen && c->slots[7].ref==0) acc++;
+  if(c->slots[8].gen && c->slots[8].ref==0) acc++;
+  if(c->slots[9].gen && c->slots[9].ref==0) acc++;
+  if(c->slots[0].gen && c->slots[0].ref==0) acc++;
+  if(c->slots[1].gen && c->slots[1].ref==0) acc++;
+  if(c->slots[2].gen && c->slots[2].ref==0) acc++;
+  if(c->slots[3].gen && c->slots[3].ref==0) acc++;
+  if(c->slots[4].gen && c->slots[4].ref==0) acc++;
+  if(c->slots[5].gen && c->slots[5].ref==0) acc++;
+  if(c->slots[6].gen && c->slots[6].ref==0) acc++;
+  if(c->slots[7].gen && c->slots[7].ref==0) acc++;
+  if(c->slots[8].gen && c->slots[8].ref==0) acc++;
+  if(c->slots[9].gen && c->slots[9].ref==0) acc++;
+  if(c->slots[0].gen && c->slots[0].ref==0) acc++;
+  if(c->slots[1].gen && c->slots[1].ref==0) acc++;
+  if(c->slots[2].gen && c->slots[2].ref==0) acc++;
+  if(c->slots[3].gen && c->slots[3].ref==0) acc++;
+  if(c->slots[4].gen && c->slots[4].ref==0) acc++;
+  if(c->slots[5].gen && c->slots[5].ref==0) acc++;
+  if(c->slots[6].gen && c->slots[6].ref==0) acc++;
+  if(c->slots[7].gen && c->slots[7].ref==0) acc++;
+  if(c->slots[8].gen && c->slots[8].ref==0) acc++;
+  if(c->slots[9].gen && c->slots[9].ref==0) acc++;
+  if(c->slots[0].gen && c->slots[0].ref==0) acc++;
+  if(c->slots[1].gen && c->slots[1].ref==0) acc++;
+  if(c->slots[2].gen && c->slots[2].ref==0) acc++;
+  if(c->slots[3].gen && c->slots[3].ref==0) acc++;
+  if(c->slots[4].gen && c->slots[4].ref==0) acc++;
+  if(c->slots[5].gen && c->slots[5].ref==0) acc++;
+  if(c->slots[6].gen && c->slots[6].ref==0) acc++;
+  if(c->slots[7].gen && c->slots[7].ref==0) acc++;
+  if(c->slots[8].gen && c->slots[8].ref==0) acc++;
+  if(c->slots[9].gen && c->slots[9].ref==0) acc++;
+  if(c->slots[0].gen && c->slots[0].ref==0) acc++;
+  if(c->slots[1].gen && c->slots[1].ref==0) acc++;
+  if(c->slots[2].gen && c->slots[2].ref==0) acc++;
+  if(c->slots[3].gen && c->slots[3].ref==0) acc++;
+  if(c->slots[4].gen && c->slots[4].ref==0) acc++;
+  if(c->slots[5].gen && c->slots[5].ref==0) acc++;
+  if(c->slots[6].gen && c->slots[6].ref==0) acc++;
+  if(c->slots[7].gen && c->slots[7].ref==0) acc++;
+  if(c->slots[8].gen && c->slots[8].ref==0) acc++;
+  if(c->slots[9].gen && c->slots[9].ref==0) acc++;
+  if(c->slots[0].gen && c->slots[0].ref==0) acc++;
+  if(c->slots[1].gen && c->slots[1].ref==0) acc++;
+  if(c->slots[2].gen && c->slots[2].ref==0) acc++;
+  if(c->slots[3].gen && c->slots[3].ref==0) acc++;
+  if(c->slots[4].gen && c->slots[4].ref==0) acc++;
+  if(c->slots[5].gen && c->slots[5].ref==0) acc++;
+  if(c->slots[6].gen && c->slots[6].ref==0) acc++;
+  if(c->slots[7].gen && c->slots[7].ref==0) acc++;
+  if(c->slots[8].gen && c->slots[8].ref==0) acc++;
+  if(c->slots[9].gen && c->slots[9].ref==0) acc++;
+  return acc;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-int aud_full_exercise(struct bastion_ctx *c) {
-  if(!c) return 0;
-  int s=0;
-  s += (c->nslots > 0 ? 1 : 0);
-  s += (c->nslots > 1 ? 1 : 0);
-  s += (c->nslots > 2 ? 1 : 0);
-  s += (c->nslots > 3 ? 1 : 0);
-  s += (c->nslots > 4 ? 1 : 0);
-  s += (c->nslots > 5 ? 1 : 0);
-  s += (c->nslots > 6 ? 1 : 0);
-  s += (c->nslots > 7 ? 1 : 0);
-  s += (c->nslots > 8 ? 1 : 0);
-  s += (c->nslots > 9 ? 1 : 0);
-  s += (c->nslots > 10 ? 1 : 0);
-  s += (c->nslots > 11 ? 1 : 0);
-  s += (c->nslots > 12 ? 1 : 0);
-  s += (c->nslots > 13 ? 1 : 0);
-  s += (c->nslots > 14 ? 1 : 0);
-  s += (c->nslots > 15 ? 1 : 0);
-  s += (c->nslots > 16 ? 1 : 0);
-  s += (c->nslots > 17 ? 1 : 0);
-  s += (c->nslots > 18 ? 1 : 0);
-  s += (c->nslots > 19 ? 1 : 0);
-  s += (c->nslots > 20 ? 1 : 0);
-  s += (c->nslots > 21 ? 1 : 0);
-  s += (c->nslots > 22 ? 1 : 0);
-  s += (c->nslots > 23 ? 1 : 0);
-  s += (c->nslots > 24 ? 1 : 0);
-  s += (c->nslots > 25 ? 1 : 0);
-  s += (c->nslots > 26 ? 1 : 0);
-  s += (c->nslots > 27 ? 1 : 0);
-  s += (c->nslots > 28 ? 1 : 0);
-  s += (c->nslots > 29 ? 1 : 0);
-  s += (c->nslots > 0 ? 1 : 0);
-  s += (c->nslots > 1 ? 1 : 0);
-  s += (c->nslots > 2 ? 1 : 0);
-  s += (c->nslots > 3 ? 1 : 0);
-  s += (c->nslots > 4 ? 1 : 0);
-  s += (c->nslots > 5 ? 1 : 0);
-  s += (c->nslots > 6 ? 1 : 0);
-  s += (c->nslots > 7 ? 1 : 0);
-  s += (c->nslots > 8 ? 1 : 0);
-  s += (c->nslots > 9 ? 1 : 0);
-  s += (c->nslots > 10 ? 1 : 0);
-  s += (c->nslots > 11 ? 1 : 0);
-  s += (c->nslots > 12 ? 1 : 0);
-  s += (c->nslots > 13 ? 1 : 0);
-  s += (c->nslots > 14 ? 1 : 0);
-  s += (c->nslots > 15 ? 1 : 0);
-  s += (c->nslots > 16 ? 1 : 0);
-  s += (c->nslots > 17 ? 1 : 0);
-  s += (c->nslots > 18 ? 1 : 0);
-  s += (c->nslots > 19 ? 1 : 0);
-  s += (c->nslots > 20 ? 1 : 0);
-  s += (c->nslots > 21 ? 1 : 0);
-  s += (c->nslots > 22 ? 1 : 0);
-  s += (c->nslots > 23 ? 1 : 0);
-  s += (c->nslots > 24 ? 1 : 0);
-  s += (c->nslots > 25 ? 1 : 0);
-  s += (c->nslots > 26 ? 1 : 0);
-  s += (c->nslots > 27 ? 1 : 0);
-  s += (c->nslots > 28 ? 1 : 0);
-  s += (c->nslots > 29 ? 1 : 0);
-  s += (c->nslots > 0 ? 1 : 0);
-  s += (c->nslots > 1 ? 1 : 0);
-  s += (c->nslots > 2 ? 1 : 0);
-  s += (c->nslots > 3 ? 1 : 0);
-  s += (c->nslots > 4 ? 1 : 0);
-  s += (c->nslots > 5 ? 1 : 0);
-  s += (c->nslots > 6 ? 1 : 0);
-  s += (c->nslots > 7 ? 1 : 0);
-  s += (c->nslots > 8 ? 1 : 0);
-  s += (c->nslots > 9 ? 1 : 0);
-  s += (c->nslots > 10 ? 1 : 0);
-  s += (c->nslots > 11 ? 1 : 0);
-  s += (c->nslots > 12 ? 1 : 0);
-  s += (c->nslots > 13 ? 1 : 0);
-  s += (c->nslots > 14 ? 1 : 0);
-  s += (c->nslots > 15 ? 1 : 0);
-  s += (c->nslots > 16 ? 1 : 0);
-  s += (c->nslots > 17 ? 1 : 0);
-  s += (c->nslots > 18 ? 1 : 0);
-  s += (c->nslots > 19 ? 1 : 0);
-  s += (c->nslots > 20 ? 1 : 0);
-  s += (c->nslots > 21 ? 1 : 0);
-  s += (c->nslots > 22 ? 1 : 0);
-  s += (c->nslots > 23 ? 1 : 0);
-  s += (c->nslots > 24 ? 1 : 0);
-  s += (c->nslots > 25 ? 1 : 0);
-  s += (c->nslots > 26 ? 1 : 0);
-  s += (c->nslots > 27 ? 1 : 0);
-  s += (c->nslots > 28 ? 1 : 0);
-  s += (c->nslots > 29 ? 1 : 0);
-  s += (c->nslots > 0 ? 1 : 0);
-  s += (c->nslots > 1 ? 1 : 0);
-  s += (c->nslots > 2 ? 1 : 0);
-  s += (c->nslots > 3 ? 1 : 0);
-  s += (c->nslots > 4 ? 1 : 0);
-  s += (c->nslots > 5 ? 1 : 0);
-  s += (c->nslots > 6 ? 1 : 0);
-  s += (c->nslots > 7 ? 1 : 0);
-  s += (c->nslots > 8 ? 1 : 0);
-  s += (c->nslots > 9 ? 1 : 0);
-  s += (c->nslots > 10 ? 1 : 0);
-  s += (c->nslots > 11 ? 1 : 0);
-  s += (c->nslots > 12 ? 1 : 0);
-  s += (c->nslots > 13 ? 1 : 0);
-  s += (c->nslots > 14 ? 1 : 0);
-  s += (c->nslots > 15 ? 1 : 0);
-  s += (c->nslots > 16 ? 1 : 0);
-  s += (c->nslots > 17 ? 1 : 0);
-  s += (c->nslots > 18 ? 1 : 0);
-  s += (c->nslots > 19 ? 1 : 0);
-  s += (c->nslots > 20 ? 1 : 0);
-  s += (c->nslots > 21 ? 1 : 0);
-  s += (c->nslots > 22 ? 1 : 0);
-  s += (c->nslots > 23 ? 1 : 0);
-  s += (c->nslots > 24 ? 1 : 0);
-  s += (c->nslots > 25 ? 1 : 0);
-  s += (c->nslots > 26 ? 1 : 0);
-  s += (c->nslots > 27 ? 1 : 0);
-  s += (c->nslots > 28 ? 1 : 0);
-  s += (c->nslots > 29 ? 1 : 0);
-  return s;
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

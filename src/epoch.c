@@ -75,18 +75,3 @@ uint32_t epoch_compute_skew(struct bastion_ctx *c) {
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
