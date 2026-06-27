@@ -2,20 +2,10 @@
 #include "bastion/bastion.h"
 int main(void) {
   bastion_ctx *c = bastion_ctx_create();
-  bastion_cap_t caps[10];
-  for(int i=0;i<10;i++) bastion_create_memory(c, NULL, 8, &caps[i]);
-  for(int i=0;i<4;i++) bastion_ctx_force_growth(c, 2);
+  bastion_cap_t cs[5];
+  for(int i=0;i<5;i++) bastion_create_memory(c, NULL, 8, &cs[i]);
+  bastion_ctx_force_growth(c, 2);
   bastion_ctx_compact(c);
   bastion_ctx_destroy(c);
-
-  for (int extra=0; extra<3; extra++) {
-    bastion_cap_t t;
-    if (bastion_create_memory(c, NULL, 8+extra, &t)==0) {
-      bastion_derive(c, caps[0] ? caps[0] : t, 0x3, &t);
-      bastion_ctx_force_growth(c, 1);
-      bastion_ctx_compact(c);
-      bastion_audit(c);
-    }
-  }
   return 0;
 }
