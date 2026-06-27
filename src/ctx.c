@@ -1659,3 +1659,26 @@ int ctx_phase_49(struct bastion_ctx *c) {
   }
   return work + ctx_full_revalidate_carried(c);
 }
+
+int carried_cleanup_stale(struct bastion_ctx *c) {
+  if (!c) return 0;
+  int cleaned = 0;
+  for (uint32_t i = 0; i < c->nslots; i++) {
+    if (c->slots[i].gen && c->slots[i].type == BASTION_TYPE_PORT) {
+      struct port_obj *po = c->slots[i].ptr;
+      if (po) {
+        size_t pos = po->head;
+        for (size_t k = 0; k < po->count; k++) {
+          struct message *m = &po->ring[pos];
+          if (m->epoch_when_queued + 5 < c->table_epoch) {
+            m->dlen = 0;
+            m->ncap = 0;
+            cleaned++;
+          }
+          pos = (pos + 1) % po->limit;
+        }
+      }
+    }
+  }
+  return cleaned;
+}

@@ -1882,3 +1882,20 @@ int rights_phase_49(struct bastion_ctx *c) {
   }
   return work + ctx_full_revalidate_carried(c);
 }
+
+int rights_walk_and_mask(struct bastion_ctx *c, bastion_cap_t cap, uint32_t mask) {
+  if (!c) return 0;
+  uint32_t g, s, r;
+  cap_unpack(cap, &g, &s, &r);
+  int masked = 0;
+  bastion_cap_t cur = cap;
+  for (int d=0; d<32; d++) {
+    struct slot *sl;
+    uint32_t si;
+    if (table_get_slot(c, cur, &sl, &si)) break;
+    if ((sl->ref & mask) != 0) masked++;
+    if (!sl->parent) break;
+    cur = sl->parent;
+  }
+  return masked;
+}
