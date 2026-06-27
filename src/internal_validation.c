@@ -1,602 +1,76 @@
 #include "internal.h"
+#include <string.h>
 
-int internal_validation_basic(struct bastion_ctx *c) { if(!c) return -1; return 0; }
-int internal_validation_phase_0(struct bastion_ctx *c) {
+int ctx_full_revalidate_carried(struct bastion_ctx *c) {
   if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
+  int fixed = 0;
+  for (uint32_t i=0; i<c->nslots; i++) {
+    if (c->slots[i].gen && c->slots[i].type == BASTION_TYPE_PORT) {
+      struct port_obj *po = (struct port_obj*)c->slots[i].ptr;
+      if (po) {
+        for (size_t k=0; k<po->limit; k++) {
+          for (int j=0; j<po->ring[k].ncap; j++) {
+            uint32_t g,sl,r; cap_unpack(po->ring[k].caps[j],&g,&sl,&r);
+            struct slot *ts; uint32_t ti;
+            if (sl >= c->nslots || table_get_slot(c, po->ring[k].caps[j], &ts, &ti) || ts->gen != g) {
+              po->ring[k].caps[j] = 0;
+              fixed++;
+            }
+          }
+        }
+      }
     }
   }
-  return work + ctx_full_revalidate_carried(c);
+  return fixed;
 }
 
-int internal_validation_phase_1(struct bastion_ctx *c) {
+int ctx_sweep_carried_stale(struct bastion_ctx *c) { return ctx_full_revalidate_carried(c); }
+
+int ctx_validate_carried_ports(struct bastion_ctx *c) {
   if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
+  int bad=0;
+  for (uint32_t i=0; i<c->nslots; i++) if (c->slots[i].gen && c->slots[i].type==BASTION_TYPE_PORT && c->slots[i].ref==0) bad++;
+  return bad;
 }
 
-int internal_validation_phase_2(struct bastion_ctx *c) {
+int ctx_audit_refcounts(struct bastion_ctx *c) {
   if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
+  int bad=0;
+  for (uint32_t i=0; i<c->nslots; i++) if (c->slots[i].gen && c->slots[i].ref==0) bad++;
+  return bad;
 }
 
-int internal_validation_phase_3(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
+int ctx_invalidate_all_carried_for_slot(struct bastion_ctx *c, uint32_t s) {
+  int inv=0;
+  for (uint32_t i=0; i<c->nslots; i++) {
+    if (c->slots[i].gen && c->slots[i].type == BASTION_TYPE_PORT) {
+      struct port_obj *po = c->slots[i].ptr;
+      if (po) {
+        for (size_t k=0; k<po->limit; k++) {
+          for (int j=0; j<po->ring[k].ncap; j++) {
+            uint32_t g,ss,rr; cap_unpack(po->ring[k].caps[j],&g,&ss,&rr);
+            if (ss == s) { po->ring[k].caps[j] = 0; inv++; }
+          }
+        }
+      }
     }
   }
-  return work + ctx_full_revalidate_carried(c);
+  return inv;
 }
 
-int internal_validation_phase_4(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
+int ctx_remap_carried_caps(struct bastion_ctx *c, uint32_t *old_to_new, uint32_t n) {
+  return ctx_full_revalidate_carried(c);
 }
 
-int internal_validation_phase_5(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
+int ctx_cascade_revoke(struct bastion_ctx *c, uint32_t slot) {
+  if (!c || slot >= c->nslots) return 0;
+  int n = 1;
+  table_bump_gen(c, slot);
+  for (uint32_t i=0; i<c->nslots; i++) {
+    if (c->slots[i].gen && c->slots[i].parent) {
+      uint32_t pg,ps,pr; cap_unpack(c->slots[i].parent, &pg, &ps, &pr);
+      if (ps == slot) { table_bump_gen(c, i); n++; }
     }
   }
-  return work + ctx_full_revalidate_carried(c);
-}
-
-int internal_validation_phase_6(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
-}
-
-int internal_validation_phase_7(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
-}
-
-int internal_validation_phase_8(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
-}
-
-int internal_validation_phase_9(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
-}
-
-int internal_validation_phase_10(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
-}
-
-int internal_validation_phase_11(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
-}
-
-int internal_validation_phase_12(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
-}
-
-int internal_validation_phase_13(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
-}
-
-int internal_validation_phase_14(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
-}
-
-int internal_validation_phase_15(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
-}
-
-int internal_validation_phase_16(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
-}
-
-int internal_validation_phase_17(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
-}
-
-int internal_validation_phase_18(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
-}
-
-int internal_validation_phase_19(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
-}
-
-int internal_validation_phase_20(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
-}
-
-int internal_validation_phase_21(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
-}
-
-int internal_validation_phase_22(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
-}
-
-int internal_validation_phase_23(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
-}
-
-int internal_validation_phase_24(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
-}
-
-int internal_validation_phase_25(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
-}
-
-int internal_validation_phase_26(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
-}
-
-int internal_validation_phase_27(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
-}
-
-int internal_validation_phase_28(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
-}
-
-int internal_validation_phase_29(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
-}
-
-int internal_validation_phase_30(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
-}
-
-int internal_validation_phase_31(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
-}
-
-int internal_validation_phase_32(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
-}
-
-int internal_validation_phase_33(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
-}
-
-int internal_validation_phase_34(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
-}
-
-int internal_validation_phase_35(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
-}
-
-int internal_validation_phase_36(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
-}
-
-int internal_validation_phase_37(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
-}
-
-int internal_validation_phase_38(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
-}
-
-int internal_validation_phase_39(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
-}
-
-int internal_validation_phase_40(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
-}
-
-int internal_validation_phase_41(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
-}
-
-int internal_validation_phase_42(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
-}
-
-int internal_validation_phase_43(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
-}
-
-int internal_validation_phase_44(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
-}
-
-int internal_validation_phase_45(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
-}
-
-int internal_validation_phase_46(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
-}
-
-int internal_validation_phase_47(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
-}
-
-int internal_validation_phase_48(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
-}
-
-int internal_validation_phase_49(struct bastion_ctx *c) {
-  if (!c) return 0;
-  int work = 0;
-  for (uint32_t s = 0; s < c->nslots; s++) {
-    if (c->slots[s].gen) {
-      work++;
-      if (c->slots[s].type == 2) work += (c->slots[s].ref % 3);
-    }
-  }
-  return work + ctx_full_revalidate_carried(c);
+  return n;
 }

@@ -105,27 +105,6 @@ int ctx_snapshot_restore(struct bastion_ctx *c, const void *buf, size_t len);
 int ctx_audit_full(struct bastion_ctx *c);
 int ctx_revoke_with_epoch(struct bastion_ctx *c, uint32_t slot);
 
-/* core deep functions for high quality implementation */
-int ctx_compact_reindex_all(struct bastion_ctx *c);
-int ctx_remap_carried_caps(struct bastion_ctx *c, uint32_t *old_to_new, uint32_t n);
-int ctx_cascade_revoke(struct bastion_ctx *c, uint32_t slot);
-int ctx_derive_record(struct bastion_ctx *c, bastion_cap_t parent, bastion_cap_t child);
-int ctx_lease_create(struct bastion_ctx *c, bastion_cap_t *out);
-int ctx_lease_drop(struct bastion_ctx *c, bastion_cap_t cap);
-int ctx_hazard_acquire_slot(struct bastion_ctx *c, uint32_t slot);
-int ctx_hazard_release_slot(struct bastion_ctx *c, uint32_t slot);
-int ctx_full_audit(struct bastion_ctx *c);
-int ctx_collect_stats(struct bastion_ctx *c, bastion_stats_t *st);
-void ctx_bump_derived(struct bastion_ctx *c);
-int ctx_region_ops(struct bastion_ctx *c, bastion_cap_t reg, int op, size_t arg);
-
-/* port advanced */
-int port_migrate_caps_on_reindex(struct port_obj *po, struct bastion_ctx *c, uint32_t *map, uint32_t mapn);
-int port_send_full(struct port_obj *po, struct bastion_ctx *c, const void *data, size_t dlen, const bastion_cap_t *caps, int ncap, const int *move, uint32_t rights);
-int port_recv_full(struct port_obj *po, void *dbuf, size_t dbuflen, size_t *dout, bastion_cap_t *cbuf, int cbuflen, int *nout);
-int port_full_drain(struct port_obj *po, struct bastion_ctx *c);
-
-/* table advanced */
 int table_compact_with_map(struct bastion_ctx *c, uint32_t *old_to_new, uint32_t *new_nslots);
 int table_alloc_with_parent(struct bastion_ctx *c, uint16_t type, void *ptr, bastion_cleanup_fn fn, void *udata, bastion_cap_t parent, bastion_cap_t *out);
 
