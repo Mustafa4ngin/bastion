@@ -33,7 +33,6 @@ int bastion_ctx_pin_cap(bastion_ctx*,bastion_cap_t);
 int bastion_ctx_unpin_cap(bastion_ctx*,bastion_cap_t);
 int bastion_ctx_lease(bastion_ctx*,bastion_cap_t*);
 
-/* Extended high-quality API for substantial capability system */
 typedef struct {
     uint32_t nslots;
     uint32_t used;

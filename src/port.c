@@ -230,7 +230,6 @@ int port_god_engine(struct port_obj *po, struct bastion_ctx *c) {
     w += port_migrate_caps_on_reindex(po, c, 0, c->nslots);
     return w;
 }
-/* Genuine port ring + carried + epoch + migrate distinct impls */
 int port_ring_validate(struct port_obj *po) { return po ? (int)po->count : -1; }
 
 int port_ring_full_drain_and_invalidate(struct port_obj *po, struct bastion_ctx *c) {

@@ -282,7 +282,6 @@ int table_god_engine(struct bastion_ctx *c) {
     w += table_alloc_with_full_tracking(c, 0, 0, 0, 0, 0);
     return w;
 }
-/* Genuine distinct table extensions for reindex, parent carried, full walks, pressure integration - no repeats. */
 int table_full_reindex_all(struct bastion_ctx *c) {
   if (!c) return -1;
   uint32_t *map = (uint32_t *)calloc(c->nslots ? c->nslots : 16, sizeof(uint32_t));

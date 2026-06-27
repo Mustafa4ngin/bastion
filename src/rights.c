@@ -458,7 +458,6 @@ int rights_complete_engine(struct bastion_ctx *c) {
     return w;
 }
 
-/* Genuine distinct rights engine expansions */
 int rights_full_system_scan(struct bastion_ctx *c) {
   if (!c) return 0;
   int w=0;

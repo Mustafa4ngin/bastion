@@ -47,7 +47,6 @@ int audit_complete_engine(struct bastion_ctx *c) {
     w += audit_full_system(c);
     return w;
 }
-/* Genuine multi pass audit distinct */
 /* build_derivation_children provided by core */
 
 

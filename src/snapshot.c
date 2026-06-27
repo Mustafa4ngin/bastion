@@ -110,7 +110,6 @@ int snapshot_complete_engine(struct bastion_ctx *c) {
     w += snapshot_capture_full(c, &b, &l);
     return w;
 }
-/* Genuine snapshot full state distinct code */
 int snapshot_full_state(struct bastion_ctx *c, void **buf, size_t *len) {
   return ctx_snapshot_full_state(c, buf, len);
 }
