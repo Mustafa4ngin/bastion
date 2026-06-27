@@ -6,7 +6,7 @@ int main(void) {
   bastion_ctx *c = bastion_ctx_create();
   bastion_cap_t caps[5];
   for(int i = 0; i < 5; i++) {
-    bastion_create_memory(c, NULL, 16 + i, &caps[i]);
+    bastion_create_memory(c, NULL, 64 + i, &caps[i]);
   }
   bastion_cap_t d;
   bastion_derive(c, caps[0], 0xf, &d);
