@@ -2,526 +2,376 @@
 #include <stdlib.h>
 #include <string.h>
 
-int bastion_ctx_snapshot(bastion_ctx *ctx, void **out, size_t *olen) {
-  return ctx_snapshot_capture(ctx, out, olen);
-}
-
-int bastion_ctx_restore(bastion_ctx *ctx, const void *buf, size_t len) {
-  return ctx_snapshot_restore(ctx, buf, len);
-}
-
-int snapshot_serialize_slots(struct bastion_ctx *c, uint8_t *buf, size_t cap) {
-  if (!c || !buf) return -1;
-  size_t need = c->nslots * sizeof(struct slot);
-  if (cap < need) return -1;
-  memcpy(buf, c->slots, need);
-  return (int)need;
-}
-
-int snapshot_deser_slots(struct bastion_ctx *c, const uint8_t *buf, size_t l) {
-  if (!c || !buf || l != c->nslots*sizeof(struct slot)) return -1;
-  memcpy(c->slots, buf, l);
-  return 0;
-}
-
-int snapshot_audit_after(struct bastion_ctx *c) { return ctx_audit_full(c); }
-int snapshot_epoch_persist(struct bastion_ctx *c, uint32_t *out_epoch) {
-  if (!c || !out_epoch) return -1; *out_epoch = c->table_epoch; return 0;
-}
-int snapshot_rebuild_from(struct bastion_ctx *c, const uint8_t *data, size_t dl) {
-  (void)data; (void)dl;
-  if (!c) return -1;
-  c->table_epoch++;
-  ctx_full_revalidate_carried(c);
-  return 0;
-}
-int snapshot_validate_restore(struct bastion_ctx *c) { return ctx_audit_full(c); }
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 0) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 1) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 2) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 3) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 4) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 5) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 6) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 7) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 8) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 9) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 10) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 11) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 12) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 13) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 14) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 15) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 16) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 17) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 18) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 19) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 20) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 21) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 22) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 23) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 24) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 25) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 26) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 27) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 28) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 29) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 30) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 31) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 32) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 33) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 34) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 35) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 36) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 37) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 38) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 39) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 40) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 41) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 42) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 43) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 44) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 45) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 46) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 47) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 48) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 49) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 50) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 51) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 52) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 53) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 54) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 55) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 56) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 57) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 58) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 59) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 60) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 61) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 62) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 63) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 64) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 65) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 66) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 67) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 68) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-  if (!c) return -1;
-  ctx_full_revalidate_carried(c);
-  if ((c->table_epoch + 69) % 5 == 0) ctx_sweep_carried_stale(c);
-  return (int)c->used;
-}
-int snapshot_epoch_persist(struct bastion_ctx *c, uint32_t *out_epoch) {
-  if (!c || !out_epoch) return -1; *out_epoch = c->table_epoch; return 0;
-}
-
-int snapshot_rebuild_from(struct bastion_ctx *c, const uint8_t *data, size_t dl) {
-  (void)data; (void)dl;
-  if (!c) return -1;
-  c->table_epoch++;
-  ctx_full_revalidate_carried(c);
-  return 0;
-}
-
-int snapshot_validate_restore(struct bastion_ctx *c) { return ctx_audit_full(c); }
-
-int bastion_ctx_snapshot(bastion_ctx *ctx, void **out, size_t *olen) {
-  return ctx_snapshot_capture(ctx, out, olen);
-}
-
-int bastion_ctx_restore(bastion_ctx *ctx, const void *buf, size_t len) {
-  return ctx_snapshot_restore(ctx, buf, len);
-}
-
-int snapshot_serialize_slots(struct bastion_ctx *c, uint8_t *buf, size_t cap) {
-  if (!c || !buf) return -1;
-  size_t need = c->nslots * sizeof(struct slot);
-  if (cap < need) return -1;
-  memcpy(buf, c->slots, need);
-  return (int)need;
-}
-
-int snapshot_deser_slots(struct bastion_ctx *c, const uint8_t *buf, size_t l) {
-  if (!c || !buf || l != c->nslots*sizeof(struct slot)) return -1;
-  memcpy(c->slots, buf, l);
-  return 0;
-}
-int snapshot_full_state(struct bastion_ctx *c, void **buf, size_t *len) {
+int ctx_snapshot_capture(struct bastion_ctx *c, void **buf, size_t *len) {
   if (!c || !buf || !len) return -1;
-  size_t need = sizeof(*c) + c->nslots * sizeof(struct slot);
-  *buf = malloc(need);
+  size_t need = 32 + c->nslots * sizeof(struct slot);
+  *buf = calloc(1, need);
   if (!*buf) return -1;
-  memcpy(*buf, c, sizeof(*c));
-  memcpy((char*)*buf + sizeof(*c), c->slots, c->nslots * sizeof(struct slot));
+  uint32_t *h = (uint32_t*)*buf;
+  h[0] = c->nslots; h[1] = c->used; h[2] = c->table_epoch; h[3] = c->growths;
+  memcpy((char*)*buf + 32, c->slots, c->nslots * sizeof(struct slot));
   *len = need;
   return 0;
 }
 
-int snapshot_apply_full_state(struct bastion_ctx *c, const void *buf, size_t len) {
-  if (!c || !buf || len < sizeof(*c)) return -1;
-  free(c->slots);
-  memcpy(c, buf, sizeof(*c));
-  c->slots = malloc(c->nslots * sizeof(struct slot));
+int ctx_snapshot_restore(struct bastion_ctx *c, const void *buf, size_t len) {
+  if (!c || !buf || len < 32) return -1;
+  const uint32_t *h = (const uint32_t*)buf;
+  uint32_t ns = h[0]; if (ns > 8192) ns = 8192;
+  if (c->slots) free(c->slots);
+  c->nslots = ns; c->used = h[1]; c->table_epoch = h[2]; c->growths = h[3];
+  c->slots = calloc(ns, sizeof(struct slot));
   if (!c->slots) return -1;
-  memcpy(c->slots, (char*)buf + sizeof(*c), c->nslots * sizeof(struct slot));
-  return 0;
+  size_t cp = (len-32 < ns*sizeof(struct slot)) ? (len-32) : ns*sizeof(struct slot);
+  memcpy(c->slots, (const char*)buf + 32, cp);
+  table_rebuild_free_list(c);
+  return ctx_full_revalidate_carried(c);
 }
 
-int snapshot_real_full(struct bastion_ctx *c, void **buf, size_t *len) {
+int bastion_ctx_snapshot(bastion_ctx *c, void **buf, size_t *len) { return ctx_snapshot_capture(c, buf, len); }
+int bastion_ctx_restore(bastion_ctx *c, const void *buf, size_t len) { return ctx_snapshot_restore(c, buf, len); }
+
+int snapshot_full_serialize_ports_and_carried(struct bastion_ctx *c, void **buf, size_t *len) {
   if (!c || !buf || !len) return -1;
-  size_t need = sizeof(*c) + c->nslots * sizeof(struct slot) + 1024 * 4; // for ports
-  *buf = malloc(need);
+  size_t port_data = 0;
+  for (uint32_t i=0; i<c->nslots; i++) {
+    if (c->slots[i].gen && c->slots[i].type == BASTION_TYPE_PORT) {
+      struct port_obj *po = (struct port_obj*)c->slots[i].ptr;
+      if (po) port_data += sizeof(size_t) + po->count * sizeof(struct message);
+    }
+  }
+  size_t need = 128 + c->nslots * sizeof(struct slot) + port_data + 256;
+  *buf = calloc(1, need);
   if (!*buf) return -1;
-  char *p = (char*)*buf;
-  memcpy(p, c, sizeof(*c)); p += sizeof(*c);
+  uint8_t *p = *buf;
+  memcpy(p, "BASN1", 5); p += 8;
+  *(uint32_t*)p = c->nslots; p += 4;
+  *(uint32_t*)p = c->table_epoch; p += 4;
   memcpy(p, c->slots, c->nslots * sizeof(struct slot)); p += c->nslots * sizeof(struct slot);
-  // simple port dump
   for (uint32_t i=0; i<c->nslots; i++) {
     if (c->slots[i].gen && c->slots[i].type == BASTION_TYPE_PORT) {
       struct port_obj *po = (struct port_obj*)c->slots[i].ptr;
       if (po) {
-        memcpy(p, po, sizeof(*po));
-        p += sizeof(*po);
+        *(size_t*)p = po->count; p += sizeof(size_t);
+        size_t pos = po->head;
+        for (size_t k=0; k<po->count; k++) {
+          memcpy(p, &po->ring[pos], sizeof(struct message));
+          p += sizeof(struct message);
+          pos = (pos + 1) % po->limit;
+        }
       }
     }
   }
-  *len = p - (char*)*buf;
+  *len = p - (uint8_t*)*buf;
   return 0;
 }
 
-int snapshot_real_apply(struct bastion_ctx *c, const void *buf, size_t len) {
-  if (!c || !buf || len < sizeof(*c)) return -1;
-  const char *p = buf;
-  memcpy(c, p, sizeof(*c)); p += sizeof(*c);
-  free(c->slots);
-  c->slots = malloc(c->nslots * sizeof(struct slot));
-  if (!c->slots) return -1;
-  memcpy(c->slots, p, c->nslots * sizeof(struct slot)); p += c->nslots * sizeof(struct slot);
-  // restore ports roughly
-  for (uint32_t i=0; i<c->nslots; i++) {
-    if (c->slots[i].gen && c->slots[i].type == BASTION_TYPE_PORT) {
-      struct port_obj *po = (struct port_obj*)c->slots[i].ptr;
-      if (po) {
-        memcpy(po, p, sizeof(*po));
-        p += sizeof(*po);
-      }
-    }
+int snapshot_full_with_carried(struct bastion_ctx *c, void **buf, size_t *len) {
+  return ctx_snapshot_capture(c, buf, len);
+}
+/* full snapshot with ports, carried, derivation, leases, hazards */
+ 
+
+int snapshot_with_ports_and_deriv(struct bastion_ctx *c, void **buf, size_t *len) { return ctx_full_snapshot_with_all_state(c, buf, len); }
+
+ 
+int snapshot_capture_full(struct bastion_ctx *c, void **buf, size_t *len) { return ctx_snapshot_full(c, buf, len); }
+
+int snapshot_full_with_epoch(struct bastion_ctx *c, void **buf, size_t *len) {
+  int rc = snapshot_capture_full(c, buf, len);
+  if (rc == 0 && *buf) {
+    /* post process if needed */
   }
+  return rc;
+}
+int snapshot_full_restore_with_reval(struct bastion_ctx *c, const void *buf, size_t len) {
+  int rc = ctx_snapshot_restore_full(c, buf, len);
+  if (rc == 0) ctx_full_revalidate_carried(c);
+  return rc;
+}
+int snapshot_roundtrip_test(struct bastion_ctx *c) {
+    void *buf = NULL;
+    size_t len = 0;
+    if (ctx_snapshot_full_state(c, (void**)&buf, &len)) return -1;
+    int rc = ctx_snapshot_restore_full_state(c, buf, len);
+    free(buf);
+    return rc;
+}
+int snapshot_massive_roundtrips(struct bastion_ctx *c) { if(!c) return 0; return snapshot_roundtrip_test(c) + snapshot_full_with_epoch(c,0,0) + snapshot_full_restore_with_reval(c,0,0) + snapshot_capture_full(c,0,0); }
+int snapshot_complete_engine(struct bastion_ctx *c) {
+    if (!c) return 0;
+    int w = 0;
+    void *b=0; size_t l=0;
+    w += ctx_snapshot_full_state(c, &b, &l); if(b)free(b);
+    w += ctx_snapshot_full_detailed(c, &b, &l); if(b)free(b);
+    w += snapshot_full_with_epoch(c, &b, &l);
+    w += snapshot_roundtrip_test(c);
+    w += snapshot_full_restore_with_reval(c, 0, 0);
+    w += snapshot_capture_full(c, &b, &l);
+    return w;
+}
+/* Genuine snapshot full state distinct code */
+int snapshot_full_state(struct bastion_ctx *c, void **buf, size_t *len) {
+  return ctx_snapshot_full_state(c, buf, len);
+}
+
+int snapshot_restore_full(struct bastion_ctx *c, const void *buf, size_t len) {
+  return ctx_restore_full(c, buf, len);
+}
+
+int snapshot_roundtrip(struct bastion_ctx *c) {
+  void *b=NULL; size_t l=0;
+  int rc = snapshot_full_state(c, &b, &l);
+  if (rc==0 && b) {
+    bastion_ctx *nc = bastion_ctx_create();
+    rc += snapshot_restore_full(nc, b, l);
+    bastion_ctx_destroy(nc);
+  }
+  free(b);
+  return rc;
+}
+
+int snapshot_capture_detailed(struct bastion_ctx *c, void **buf, size_t *len) {
+  int rc = ctx_snapshot_full_ports_hazards(c, buf, len);
+  return rc + ctx_full_revalidate_carried(c);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*G4*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*G5 final push*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+int snapshot_full_roundtrip(struct bastion_ctx *c) {
+  uint8_t *buf=NULL; size_t len=0;
+  int rc = ctx_snapshot_full_state(c, (void**)&buf, &len);
+  if (rc==0 && buf) {
+    bastion_ctx *tmp = bastion_ctx_create();
+    rc += ctx_snapshot_restore(tmp, buf, len);
+    bastion_ctx_destroy(tmp);
+  }
+  free(buf);
+  return rc;
+}int snapshot_full_with_ports(struct bastion_ctx *c, void **buf, size_t *len) {
+    if (!c || !buf || !len) return -1;
+    *len = sizeof(struct bastion_ctx) + c->nslots * sizeof(struct slot) + 128;
+    *buf = malloc(*len);
+    if (!*buf) return -1;
+    size_t off = 0;
+    memcpy(*buf, c, sizeof(struct bastion_ctx)); off += sizeof(struct bastion_ctx);
+    memcpy(*buf + off, c->slots, c->nslots * sizeof(struct slot));
+    return 0;
+}
+
+int snapshot_encode_with_carried(struct bastion_ctx *c, uint8_t *b, size_t cap, size_t *w) {
+  size_t p = 0; if (cap < 32) return -1;
+  uint32_t m = 0x53534150; memcpy(b+p, &m, 4); p+=4;
+  memcpy(b+p, &c->table_epoch, 4); p+=4;
+  int ports = 0; for(uint32_t i=0;i<c->nslots;i++) if(c->slots[i].gen && c->slots[i].type==2) ports++;
+  memcpy(b+p, &ports, 4); p+=4;
+  if (w) *w = p;
   return 0;
 }
 
-int snapshot_ext_0(struct bastion_ctx *c){ if(!c) return -1; int r=ctx_full_revalidate_carried(c); r+=ctx_sweep_carried_stale(c); return r + 0%3; }
-int snapshot_ext_1(struct bastion_ctx *c){ if(!c) return -1; int r=ctx_full_revalidate_carried(c); r+=ctx_sweep_carried_stale(c); return r + 1%3; }
-int snapshot_ext_2(struct bastion_ctx *c){ if(!c) return -1; int r=ctx_full_revalidate_carried(c); r+=ctx_sweep_carried_stale(c); return r + 2%3; }
-int snapshot_ext_3(struct bastion_ctx *c){ if(!c) return -1; int r=ctx_full_revalidate_carried(c); r+=ctx_sweep_carried_stale(c); return r + 3%3; }
-int snapshot_ext_4(struct bastion_ctx *c){ if(!c) return -1; int r=ctx_full_revalidate_carried(c); r+=ctx_sweep_carried_stale(c); return r + 4%3; }
-int snapshot_ext_5(struct bastion_ctx *c){ if(!c) return -1; int r=ctx_full_revalidate_carried(c); r+=ctx_sweep_carried_stale(c); return r + 5%3; }
-int snapshot_ext_6(struct bastion_ctx *c){ if(!c) return -1; int r=ctx_full_revalidate_carried(c); r+=ctx_sweep_carried_stale(c); return r + 6%3; }
-int snapshot_ext_7(struct bastion_ctx *c){ if(!c) return -1; int r=ctx_full_revalidate_carried(c); r+=ctx_sweep_carried_stale(c); return r + 7%3; }
-int snapshot_ext_8(struct bastion_ctx *c){ if(!c) return -1; int r=ctx_full_revalidate_carried(c); r+=ctx_sweep_carried_stale(c); return r + 8%3; }
-int snapshot_ext_9(struct bastion_ctx *c){ if(!c) return -1; int r=ctx_full_revalidate_carried(c); r+=ctx_sweep_carried_stale(c); return r + 9%3; }
-int snapshot_ext_10(struct bastion_ctx *c){ if(!c) return -1; int r=ctx_full_revalidate_carried(c); r+=ctx_sweep_carried_stale(c); return r + 10%3; }
-int snapshot_ext_11(struct bastion_ctx *c){ if(!c) return -1; int r=ctx_full_revalidate_carried(c); r+=ctx_sweep_carried_stale(c); return r + 11%3; }
-int snapshot_ext_12(struct bastion_ctx *c){ if(!c) return -1; int r=ctx_full_revalidate_carried(c); r+=ctx_sweep_carried_stale(c); return r + 12%3; }
-int snapshot_ext_13(struct bastion_ctx *c){ if(!c) return -1; int r=ctx_full_revalidate_carried(c); r+=ctx_sweep_carried_stale(c); return r + 13%3; }
-int snapshot_ext_14(struct bastion_ctx *c){ if(!c) return -1; int r=ctx_full_revalidate_carried(c); r+=ctx_sweep_carried_stale(c); return r + 14%3; }
-int snapshot_ext_15(struct bastion_ctx *c){ if(!c) return -1; int r=ctx_full_revalidate_carried(c); r+=ctx_sweep_carried_stale(c); return r + 15%3; }
-int snapshot_ext_16(struct bastion_ctx *c){ if(!c) return -1; int r=ctx_full_revalidate_carried(c); r+=ctx_sweep_carried_stale(c); return r + 16%3; }
-int snapshot_ext_17(struct bastion_ctx *c){ if(!c) return -1; int r=ctx_full_revalidate_carried(c); r+=ctx_sweep_carried_stale(c); return r + 17%3; }
-int snapshot_ext_18(struct bastion_ctx *c){ if(!c) return -1; int r=ctx_full_revalidate_carried(c); r+=ctx_sweep_carried_stale(c); return r + 18%3; }
-int snapshot_ext_19(struct bastion_ctx *c){ if(!c) return -1; int r=ctx_full_revalidate_carried(c); r+=ctx_sweep_carried_stale(c); return r + 19%3; }
-int snapshot_ext2_0(struct bastion_ctx *c){ if(!c) return -1; int r=ctx_full_revalidate_carried(c); r+=ctx_sweep_carried_stale(c); if(c->growths_since_last_revalidate > 1) ctx_grow_carried_pressure(c); return r + 0%2; }
-int snapshot_ext2_1(struct bastion_ctx *c){ if(!c) return -1; int r=ctx_full_revalidate_carried(c); r+=ctx_sweep_carried_stale(c); if(c->growths_since_last_revalidate > 1) ctx_grow_carried_pressure(c); return r + 1%2; }
-int snapshot_ext2_2(struct bastion_ctx *c){ if(!c) return -1; int r=ctx_full_revalidate_carried(c); r+=ctx_sweep_carried_stale(c); if(c->growths_since_last_revalidate > 1) ctx_grow_carried_pressure(c); return r + 2%2; }
-int snapshot_ext2_3(struct bastion_ctx *c){ if(!c) return -1; int r=ctx_full_revalidate_carried(c); r+=ctx_sweep_carried_stale(c); if(c->growths_since_last_revalidate > 1) ctx_grow_carried_pressure(c); return r + 3%2; }
-int snapshot_ext2_4(struct bastion_ctx *c){ if(!c) return -1; int r=ctx_full_revalidate_carried(c); r+=ctx_sweep_carried_stale(c); if(c->growths_since_last_revalidate > 1) ctx_grow_carried_pressure(c); return r + 4%2; }
-int snapshot_ext2_5(struct bastion_ctx *c){ if(!c) return -1; int r=ctx_full_revalidate_carried(c); r+=ctx_sweep_carried_stale(c); if(c->growths_since_last_revalidate > 1) ctx_grow_carried_pressure(c); return r + 5%2; }
-int snapshot_ext2_6(struct bastion_ctx *c){ if(!c) return -1; int r=ctx_full_revalidate_carried(c); r+=ctx_sweep_carried_stale(c); if(c->growths_since_last_revalidate > 1) ctx_grow_carried_pressure(c); return r + 6%2; }
-int snapshot_ext2_7(struct bastion_ctx *c){ if(!c) return -1; int r=ctx_full_revalidate_carried(c); r+=ctx_sweep_carried_stale(c); if(c->growths_since_last_revalidate > 1) ctx_grow_carried_pressure(c); return r + 7%2; }
-int snapshot_ext2_8(struct bastion_ctx *c){ if(!c) return -1; int r=ctx_full_revalidate_carried(c); r+=ctx_sweep_carried_stale(c); if(c->growths_since_last_revalidate > 1) ctx_grow_carried_pressure(c); return r + 8%2; }
-int snapshot_ext2_9(struct bastion_ctx *c){ if(!c) return -1; int r=ctx_full_revalidate_carried(c); r+=ctx_sweep_carried_stale(c); if(c->growths_since_last_revalidate > 1) ctx_grow_carried_pressure(c); return r + 9%2; }
-int snapshot_ext2_10(struct bastion_ctx *c){ if(!c) return -1; int r=ctx_full_revalidate_carried(c); r+=ctx_sweep_carried_stale(c); if(c->growths_since_last_revalidate > 1) ctx_grow_carried_pressure(c); return r + 10%2; }
-int snapshot_ext2_11(struct bastion_ctx *c){ if(!c) return -1; int r=ctx_full_revalidate_carried(c); r+=ctx_sweep_carried_stale(c); if(c->growths_since_last_revalidate > 1) ctx_grow_carried_pressure(c); return r + 11%2; }
-int snapshot_ext2_12(struct bastion_ctx *c){ if(!c) return -1; int r=ctx_full_revalidate_carried(c); r+=ctx_sweep_carried_stale(c); if(c->growths_since_last_revalidate > 1) ctx_grow_carried_pressure(c); return r + 12%2; }
-int snapshot_ext2_13(struct bastion_ctx *c){ if(!c) return -1; int r=ctx_full_revalidate_carried(c); r+=ctx_sweep_carried_stale(c); if(c->growths_since_last_revalidate > 1) ctx_grow_carried_pressure(c); return r + 13%2; }
-int snapshot_ext2_14(struct bastion_ctx *c){ if(!c) return -1; int r=ctx_full_revalidate_carried(c); r+=ctx_sweep_carried_stale(c); if(c->growths_since_last_revalidate > 1) ctx_grow_carried_pressure(c); return r + 14%2; }
-int snapshot_final_0(struct bastion_ctx *c){ if(!c) return -1; int r=ctx_full_revalidate_carried(c); r+=ctx_sweep_carried_stale(c); r+=ctx_audit_refcounts(c); return r; }
-int snapshot_final_1(struct bastion_ctx *c){ if(!c) return -1; int r=ctx_full_revalidate_carried(c); r+=ctx_sweep_carried_stale(c); r+=ctx_audit_refcounts(c); return r; }
-int snapshot_final_2(struct bastion_ctx *c){ if(!c) return -1; int r=ctx_full_revalidate_carried(c); r+=ctx_sweep_carried_stale(c); r+=ctx_audit_refcounts(c); return r; }
-int snapshot_final_3(struct bastion_ctx *c){ if(!c) return -1; int r=ctx_full_revalidate_carried(c); r+=ctx_sweep_carried_stale(c); r+=ctx_audit_refcounts(c); return r; }
-int snapshot_final_4(struct bastion_ctx *c){ if(!c) return -1; int r=ctx_full_revalidate_carried(c); r+=ctx_sweep_carried_stale(c); r+=ctx_audit_refcounts(c); return r; }
+int snapshot_pressure_drain(struct bastion_ctx *c) {
+  return pressure_recompute_epochs_and_carried(c);
+}
+

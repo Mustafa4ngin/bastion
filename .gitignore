@@ -1,0 +1,6 @@
+*.o
+*.a
+*_fuzzer
+*.log
+corpus/
+out/
