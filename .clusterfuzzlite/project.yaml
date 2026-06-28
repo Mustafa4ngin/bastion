@@ -1,0 +1,10 @@
+language: c
+sanitizers:
+ - address
+ - undefined
+fuzz_targets:
+ - epoch_fuzzer
+ - growth_fuzzer
+ - port_fuzzer
+ - snapshot_fuzzer
+ - trace_fuzzer
